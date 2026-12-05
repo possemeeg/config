@@ -85,8 +85,28 @@ end, { desc = 'Dump clipboard to quickfix and open' })
 
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "go",
-  callback = function()
+  callback = function(ev)
     vim.opt_local.iskeyword:remove(".")
+
+    -- Runtime ftplugin/go.vim runs `hor term` before restoring `iskeyword`,
+    -- which restores it on the terminal buffer instead of the Go buffer.
+    vim.api.nvim_buf_create_user_command(ev.buf, "GoKeywordPrg", function()
+      local had_dot = vim.tbl_contains(vim.opt_local.iskeyword:get(), ".")
+      if not had_dot then
+        vim.opt_local.iskeyword:append(".")
+      end
+      local ok, word = pcall(vim.fn.expand, "<cword>")
+      if not had_dot then
+        vim.opt_local.iskeyword:remove(".")
+      end
+      if ok and word ~= "" then
+        local dir = vim.fn.expand("%:h")
+        if dir == "" then
+          dir = "."
+        end
+        vim.cmd("hor term go doc -C " .. vim.fn.shellescape(dir) .. " " .. vim.fn.shellescape(word))
+      end
+    end, { nargs = "*" })
   end,
 })
 
@@ -95,10 +115,14 @@ vim.keymap.set("n", "<leader>tw", function()
   local chars = { ".", "-" }
 
   if vim.tbl_contains(isk, ".") or vim.tbl_contains(isk, "-") then
-    vim.opt_local.iskeyword:remove(chars)
+    for _, ch in ipairs(chars) do
+      vim.opt_local.iskeyword:remove(ch)
+    end
     print("'.' and '-' removed from word boundaries")
   else
-    vim.opt_local.iskeyword:append(chars)
+    for _, ch in ipairs(chars) do
+      vim.opt_local.iskeyword:append(ch)
+    end
     print("'.' and '-' added to word boundaries")
   end
 end, { desc = "Toggle '.' and '-' in iskeyword" })

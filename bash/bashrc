@@ -163,3 +163,7 @@ if [ -f '/opt/my-google-cloud-sdk/google-cloud-sdk/completion.bash.inc' ]; then 
 export GOBIN=/opt/go/bin
 export GOPATH=/opt/go/bin
 export PATH=$PATH:/opt/go/bin
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/peter/.local/bin:$PATH"
