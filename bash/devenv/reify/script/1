@@ -1,0 +1,1 @@
+[1]+  Terminated              sudo su k8s${ENV} -c "kubectl port-forward svc/redis-redis-redis-ha -n redis 6379:6379" > /dev/null 2> 1

@@ -1,0 +1,50 @@
+
+Engage: Through premium api
+
+1) Post to to PWD. Ret with status places - create rec n lab.
+2) PWD calls GET /lab/pwn to say accepted. - update accepted. (also create labupdate row)
+3) pateint goes in. PWN calles GET/lab/pwd/id/resulted (for each a labupdate row gets created)
+4) lab update per blood value. More results to come.
+5) Every result creates a labupdate row.
+
+Is denormalasation with lab table order_status
+lab is resulted only when all orders come back.
+
+complete/incomplete = are waiting for another result. 3 result: incomplete incomplete complete (then make as resulted)o
+
+results???
+prem-worker gets results from pwn using their api. uses universerse to pull info - maps pwn id to concept id - post update to patient-api 
+
+
+# Scripts
+
+## My SQL to BigQuery
+
+### lab
+python3 ~/bi_etl/bi_load_mysql_app/main.py --database premium --table lab \
+  --start_date 2020-12-21T09:00:00+00:00 --end_date 2020-12-21T09:30:00+00:00 \
+  --config ~/bi_airflow/utilities/config.yml \
+  --gcp_credpath ~/bi_airflow/utilities/infrastructure_serviceaccount.json
+
+### labupdate
+python3 ~/bi_etl/bi_load_mysql_app/main.py --database premium --table labupdate \
+  --start_date 2020-12-21T09:30:00+00:00 --end_date 2020-12-21T10:00:00+00:00 \
+  --config ~/bi_airflow/utilities/config.yml \
+  --gcp_credpath ~/bi_airflow/utilities/infrastructure_serviceaccount.json
+
+## My SQL to BigQuery
+
+### lab
+python3 ~/bi_etl/bi_load_bigquery_db/backfill.py --target_schema premium_v2 --target_table lab \
+  --query premium_v2_lab --upsert_table True --truncate_table False --start_date 2020-12-11 \
+--config ~/bi_airflow/utilities/config.yml --gcp_credpath ~/bi_airflow/utilities/infrastructure_serviceaccount.json
+
+### labupdate
+python3 ~/bi_etl/bi_load_bigquery_db/backfill.py --target_schema premium_v2 --target_table labupdate \
+  --query premium_v2_labupdate --upsert_table True --truncate_table False --start_date 2020-12-11 \
+--config ~/bi_airflow/utilities/config.yml --gcp_credpath ~/bi_airflow/utilities/infrastructure_serviceaccount.json
+
+### labresult
+python3 ~/bi_etl/bi_load_bigquery_db/backfill.py --target_schema premium_v2 --target_table labresult \
+  --query premium_v2_labresult --upsert_table True --truncate_table False --start_date 2020-12-11 \
+--config ~/bi_airflow/utilities/config.yml --gcp_credpath ~/bi_airflow/utilities/infrastructure_serviceaccount.json

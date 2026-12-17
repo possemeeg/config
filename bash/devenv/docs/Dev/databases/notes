@@ -1,0 +1,13 @@
+# databses
+## staging mysql
+start cloud sql proxy: csp-stag-mysql
+connect:               mysql -h 127.0.0.1 --port 33061 -p
+
+## prod mysql
+start cloud sql proxy: csp-prod-mysql
+connect:               mysql -h 127.0.0.1 --port 33062 -p
+
+## staging / main reporting
+start cloud sql proxy: csp-stag-bi-platform
+connect              : psql -h 127.0.0.1 -p 54321 -d emerson
+connect with priv    : psql -h 127.0.0.1 -p 54321 -d emerson -U etl

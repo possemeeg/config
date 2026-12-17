@@ -1,0 +1,25 @@
+#
+
+
+# Airflow
+docker-compose -f Antidote-Airflow-Celery-Production.yml restart scheduler
+docker-compose -f Antidote-Airflow-Celery-Production.yml scale worker=3
+
+
+etl@bi-etl:~/bi_etl$ cd ../bi_airflow/
+etl@bi-etl:~/bi_airflow$ docker-compose -f Antidote-Airflow-Celery-Production.yml ps 
+
+ssh
+sudo su etl
+cd ~/bi_etl
+source ~/bi_etl/bi_etl_venv/bin/activate
+python3  ./bi_bulkload_mysql/main.py --database premium --table labupdate --config ~/bi_airflow/utilities/config.yml --gcp_credpath ~/bi_airflow/utilities/infrastructure_serviceaccount.json
+
+# ETL
+## Connecting
+ssh-bi-etl
+sudo su etl
+
+## running things
+python3 ./bi_load_bigquery_db/main.py --target_schema premium_v2 --target_table app_id_map --query premium_v2_app_id_map --upsert_table True --truncate_table False --start_date 2020-12-08 --end_date 2020-12-09 --config ../bi_airflow/utilities/config.yml --gcp_credpath ../bi_airflow/utilities/infrastructure_serviceaccount.json
+

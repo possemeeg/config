@@ -1,0 +1,18 @@
+{
+    "index": "trial-store",
+    "body":
+    {
+        "from" : 0, "size" : 2,
+        "query": {
+            "exists": {
+                "field": "bridge.protocol.attributes.brief_title"
+            }
+        },
+        "_source": [
+            "id_info.nct_id",
+            "brief_title",
+            "bridge.protocol.attributes.brief_title"
+        ]
+    }
+}
+

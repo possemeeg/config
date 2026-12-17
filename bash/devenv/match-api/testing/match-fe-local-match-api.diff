@@ -1,0 +1,101 @@
+diff --git a/chart/match-fe/values.yaml b/chart/match-fe/values.yaml
+index d0d1b11..bc8cd88 100644
+--- a/chart/match-fe/values.yaml
++++ b/chart/match-fe/values.yaml
+@@ -50,55 +50,55 @@ cacheTTL:
+ 
+ services:
+   sulaco:
+-    default: http://localhost:9100
++    default: http://sulaco:80
+     demo: http://sulaco:80
+     staging: http://sulaco:80
+     production: http://sulaco:80
+     test: http://sulaco:80
+   betty:
+-    default: http://localhost:9101
++    default: http://betty:80
+     demo: http://betty:80
+     staging: http://betty:80
+     production: http://betty:80
+     test: http://betty:80
+   userApi:
+-    default: http://localhost:9102
++    default: http://user-api:80
+     demo: http://user-api:80
+     staging: http://user-api:80
+     production: http://user-api:80
+     test: http://user-api:80
+   siteApi:
+-    default: http://localhost:9105
++    default: http://site-api:80
+     demo: http://site-api:80
+     staging: http://site-api:80
+     production: http://site-api:80
+     test: http://site-api:80
+   patientApi:
+-    default: http://localhost:9103
++    default: http://patient-api:80
+     demo: http://patient-api:80
+     staging: http://patient-api:80
+     production: http://patient-api:80
+     test: http://patient-api:80
+   universeApi:
+-    default: http://localhost:9104
++    default: http://universe-api:80
+     demo: http://universe-api:80
+     staging: http://universe-api:80
+     production: http://universe-api:80
+     test: http://universe-api:80
+   premiumApi:
+-    default: http://localhost:9107
++    default: http://premium-api:80
+     demo: http://premium-api:80
+     staging: http://premium-api:80
+     production: http://premium-api:80
+     test: http://premium-api:80
+   matchApi:
+-    default: http://localhost:9106
++    default: http://match-ts:80
+     demo: http://match-ts:80
+     staging: http://match-ts:80
+     production: http://match-ts:80
+     test: http://match-ts:80
+   baseApi:
+-    default: http://localhost:9108
++    default: http://base:80
+     demo: http://base:80
+     staging: http://base:80
+     production: http://base:80
+@@ -123,22 +123,26 @@ matchFE:
+     staging: 0
+     production: 2
+   matchRootUrl:
+-    default: http://localhost:9000
++    default: http://local.antidote.me/match
+     staging: https://staging.antidote.me/match
+     demo: https://demo.antidote.me/match
+     production: https://antidote.me/match
+   endpoints:
+     matchAPIRoot:
+-      default: https://api.staging.antidote.me/match
++      default: http://api.local.antidote.me/match
++      staging: https://api.staging.antidote.me/match
+       production: https://api.antidote.me/match
+     antidoteRecord:
+-      default: https://api.staging.antidote.me/new-user/user
++      default: http://api.local.antidote.me/new-user/user
++      staging: https://api.staging.antidote.me/new-user/user
+       production: https://api.antidote.me/new-user/user
+     referrer:
+-      default: https://api.staging.antidote.me/referrer
++      default: http://api.local.antidote.me/referrer
++      staging: https://api.staging.antidote.me/referrer
+       production: https://api.antidote.me/referrer
+     fetchContent:
+-      default: https://api.staging.antidote.me/content
++      default: http://api.local.antidote.me/content
++      staging: https://api.staging.antidote.me/content
+       production: https://api.antidote.me/content
+   snowplow:
+     endpoint:

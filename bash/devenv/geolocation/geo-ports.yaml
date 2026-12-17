@@ -1,0 +1,9 @@
+---
+namespace: 'default'
+ports:
+  - svc: atlas
+    port: 3306:3306
+  - svc: atlas
+    port: 6379:6379
+  - svc: atlas
+    port: 8085:8085

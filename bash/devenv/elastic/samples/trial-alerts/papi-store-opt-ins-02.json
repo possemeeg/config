@@ -1,0 +1,36 @@
+{
+  "index": "papi-store",
+  "body": {
+    "from": 0,
+    "size": 1000,
+    "query": {
+      "nested": {
+        "path": "account.channels",
+        "query": {
+          "bool": {
+            "must": [
+              {
+                "term": {
+                  "account.channels.name": "trial_alerts"
+                }
+              },
+              {
+                "term": {
+                  "account.channels.type": "email"
+                }
+              },
+              {
+                "term": {
+                  "account.channels.opt_in": true
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "sort": [
+        {"account.account_id": "asc"}
+    ]
+  }
+}

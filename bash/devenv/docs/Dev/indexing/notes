@@ -1,0 +1,35 @@
+to update an index
+
+PUT papi-store/_mapping/doc
+{
+  "properties": { .... new field definition .... }
+}
+(edited)
+
+
+
+
+
+2:23
+to extract the relevant bits:
+2:23
+(patient-store-lib)$ print-mappings | jq .mappings.doc
+{
+  "properties": {
+    "account": {
+      "properties": {
+        "account_id": {
+          "type": "keyword"
+        },
+(edited)
+2:26
+my git 'aliases'
+2:26
+cat ~/.gitconfig 
+[alias]
+br =  branch
+ci = commit
+co = checkout
+st = status
+hist = log --pretty=format:\"%h %ad | %s%d [%an]\" --graph --date=short
+    d = difftool

@@ -1,0 +1,460 @@
+ALTER TABLE premium_v2.marketing
+ADD COLUMN first_medical_records_review date,
+ADD COLUMN has_medical_records_review smallint,
+ADD COLUMN first_medical_records_review_week date,
+ADD COLUMN first_medical_records_review_month date;
+
+ALTER TABLE premium_v2.marketing
+ADD COLUMN has_medical_records_review smallint;
+
+
+ALTER TABLE premium_v2.contracts
+ADD COLUMN price_phone_validated_usd double precision,
+ADD COLUMN target_phone_validated integer,
+ADD COLUMN price_lab_confirmed_usd double precision,
+ADD COLUMN target_lab_confirmed integer;
+
+ALTER TABLE premium_v2.contracts
+DROP COLUMN price_medical_records_review_usd,
+DROP COLUMN target_medical_records_review;
+
+
+
+select email, antidote_staff from profiles where universe_id = '61e4019b-6621-40f0-a87f-b8f0ee234e3f';
+update profiles set antidote_staff = false where universe_id = '61e4019b-6621-40f0-a87f-b8f0ee234e3f';
+
+
+
+INSERT INTO contracts (
+  contract,
+  start_date, completion_date,
+  setup_fee,
+  price_phone_validated_usd, target_phone_validated,
+  price_lab_confirmed_usd, target_lab_confirmed,
+  price_consented_usd, target_consented,
+  price_randomized_usd, target_randomized,
+  service_sfu_fee)
+VALUES(
+  'GSK 134 - COPD',
+  '12-01-2021', '12-01-2022',
+  0,
+  245, 5700,
+  800, 800,
+  1000, 200,
+  10000, 100,
+  0);
+
+update contracts set
+  start_date = '01-01-2019',
+  completion_date = '01-01-2023'
+where contract = 'GSK 134 - COPD';
+
+select * from contracts
+where contract = 'GSK 134 - COPD';
+
+
+
+
+select distinct profile_id from profiles where universe_id = '61e4019b-6621-40f0-a87f-b8f0ee234e3f';
+              profile_id
+--------------------------------------
+ 6d654fe1-d3d3-50ff-b101-8b40a700fc10
+ dad406f9-8c79-58d3-8a4f-f3db57be1aab
+ ef33f91e-69ef-5ca7-81b7-e94822e618dc
+ 3d603585-9e6c-589d-bfd2-5517ddfb0d44
+ 2e4890fb-94bd-50d9-80ed-65d3fc6d4e86
+ 1c53f133-be66-5b11-bb16-44579a6640d6
+ 661ccb3a-3e70-537c-b3c4-a8298021074e
+ 43c02751-3fa6-5d38-9f38-bdb07d1df077
+ 7d29a14b-9c09-5064-8f0a-b4a9b90477ed
+ c52dbc82-e11b-5288-a490-338ff929befa
+ 11663d49-d009-5d54-ba2c-233cf82dd156
+ 725bf0f4-72e1-5c39-84d9-0bc2f7e33a3e
+
+
+select * from agg_steps
+where profile_id in
+  (select distinct profile_id from profiles where universe_id = '61e4019b-6621-40f0-a87f-b8f0ee234e3f')
+
+
+
+              profile_id
+--------------------------------------
+ c52dbc82-e11b-5288-a490-338ff929befa
+ 11663d49-d009-5d54-ba2c-233cf82dd156
+ 661ccb3a-3e70-537c-b3c4-a8298021074e
+ 6d654fe1-d3d3-50ff-b101-8b40a700fc10
+ 725bf0f4-72e1-5c39-84d9-0bc2f7e33a3e
+ 7d29a14b-9c09-5064-8f0a-b4a9b90477ed
+ 2e4890fb-94bd-50d9-80ed-65d3fc6d4e86
+ 43c02751-3fa6-5d38-9f38-bdb07d1df077
+ 1c53f133-be66-5b11-bb16-44579a6640d6
+
+ 3d603585-9e6c-589d-bfd2-5517ddfb0d44
+ dad406f9-8c79-58d3-8a4f-f3db57be1aab
+ ef33f91e-69ef-5ca7-81b7-e94822e618dc
+(12 rows)
+
+
+              profile_id              |             universe_id              |     created_at      | eligibility | initial_eligibility | antidote_staff |     agency      |    contract    |                         description                          | current_step |   raw_current_event   |     current_event     |           raw_reason           |             reason             |     site_name      | has_lab | lab_passed
+--------------------------------------+--------------------------------------+---------------------+-------------+---------------------+----------------+-----------------+----------------+--------------------------------------------------------------+--------------+-----------------------+-----------------------+--------------------------------+--------------------------------+--------------------+---------+------------
+ ef33f91e-69ef-5ca7-81b7-e94822e618dc | 61e4019b-6621-40f0-a87f-b8f0ee234e3f | 2021-01-09 13:27:40 | eligible    | eligible            | f              | GlaxoSmithKline | GSK 134 - COPD | GSK - Matinee - Chronic obstructive pulmonary disease (COPD) | rejected     | unresponsive          | Unresponsive          | no_contact                     | No Contact                     |                    | f       |
+ dad406f9-8c79-58d3-8a4f-f3db57be1aab | 61e4019b-6621-40f0-a87f-b8f0ee234e3f | 2021-01-11 19:36:39 | ineligible  | ineligible          | f              | GlaxoSmithKline | GSK 134 - COPD | GSK - Matinee - Chronic obstructive pulmonary disease (COPD) | rejected     | completed_prescreener | Completed Prescreener | failed                         | Failed                         |                    | f       |
+ 3d603585-9e6c-589d-bfd2-5517ddfb0d44 | 61e4019b-6621-40f0-a87f-b8f0ee234e3f | 2021-01-11 19:35:33 | ineligible  | ineligible          | f              | GlaxoSmithKline | GSK 134 - COPD | GSK - Matinee - Chronic obstructive pulmonary disease (COPD) | rejected     | completed_prescreener | Completed Prescreener | failed                         | Failed                         |                    | f       |
+
+ 
+select * from premium_v2.view_marketing_universes where profile_id in ('ef33f91e-69ef-5ca7-81b7-e94822e618dc', 'dad406f9-8c79-58d3-8a4f-f3db57be1aab', '3d603585-9e6c-589d-bfd2-5517ddfb0d44');
+              profile_id              | short_id |             universe_id              |    contract    |                         prescreener                          | eligible | utm_campaign | utm_source | utm_medium | created_at | created_at_week | created_at_month | first_medical_records_review | has_medical_records_review | first_medical_records_review_week | first_medical_records_review_month | first_accepted | has_accepted | first_accepted_week | first_accepted_month | first_consented | has_consented | first_consented_week | first_consented_month | randomized | has_randomized | randomized_week | randomized_month |               reject_reason               | dropped_out_reason |   current_step   | last_status_change | latitude | longitude |           friendly_reject_reason            | initial_eligible | lab_order_status
+--------------------------------------+----------+--------------------------------------+----------------+--------------------------------------------------------------+----------+--------------+------------+------------+------------+-----------------+------------------+------------------------------+----------------------------+-----------------------------------+------------------------------------+----------------+--------------+---------------------+----------------------+-----------------+---------------+----------------------+-----------------------+------------+----------------+-----------------+------------------+-------------------------------------------+--------------------+------------------+--------------------+----------+-----------+---------------------------------------------+------------------+------------------
+ 43c02751-3fa6-5d38-9f38-bdb07d1df077 |   303442 | 61e4019b-6621-40f0-a87f-b8f0ee234e3f | GSK 134 - COPD | GSK - Matinee - Chronic obstructive pulmonary disease (COPD) |        1 |              |            |            | 2021-01-11 | 2021-01-11      | 2021-01-01       | 2021-01-19                   |                          1 | 2021-01-18                        | 2021-01-01                         |                |            0 |                     |                      |                 |             0 |                      |                       |            |              0 |                 |                  | ineligible/eosinophil_values_out_of_range |                    | rejected         | 2021-01-19         |  40.7473 |  -73.9801 | Ineligible - Eosinophil Values Out Of Range |                1 |
+ 2e4890fb-94bd-50d9-80ed-65d3fc6d4e86 |   302998 | 61e4019b-6621-40f0-a87f-b8f0ee234e3f | GSK 134 - COPD | GSK - Matinee - Chronic obstructive pulmonary disease (COPD) |        0 |              |            |            | 2021-01-09 | 2021-01-04      | 2021-01-01       | 2021-01-21                   |                          1 | 2021-01-18                        | 2021-01-01                         |                |            0 |                     |                      |                 |             0 |                      |                       |            |              0 |                 |                  |                                           |                    | phone validation | 2021-01-21         |  40.7553 |  -73.9933 |                                             |                0 |
+ 1c53f133-be66-5b11-bb16-44579a6640d6 |   303441 | 61e4019b-6621-40f0-a87f-b8f0ee234e3f | GSK 134 - COPD | GSK - Matinee - Chronic obstructive pulmonary disease (COPD) |        1 |              |            |            | 2021-01-11 | 2021-01-11      | 2021-01-01       |                              |                          0 |                                   |                                    |                |            0 |                     |                      |                 |             0 |                      |                       |            |              0 |                 |                  | unresponsive/no_contact                   |                    | rejected         | 2021-01-19         |  40.7473 |  -73.9801 | Unresponsive - No Contact                   |                1 |
+(3 rows)
+
+
+
+emerson=> select profile_id from premium_v2.view_marketing_universes where contract = 'GSK 134 - COPD';
+              profile_id
+--------------------------------------
+ c52dbc82-e11b-5288-a490-338ff929befa
+ 7d29a14b-9c09-5064-8f0a-b4a9b90477ed
+ 725bf0f4-72e1-5c39-84d9-0bc2f7e33a3e
+ 6d654fe1-d3d3-50ff-b101-8b40a700fc10
+ 661ccb3a-3e70-537c-b3c4-a8298021074e
+ 11663d49-d009-5d54-ba2c-233cf82dd156
+ 1c53f133-be66-5b11-bb16-44579a6640d6
+ 43c02751-3fa6-5d38-9f38-bdb07d1df077
+ 2e4890fb-94bd-50d9-80ed-65d3fc6d4e86
+(9 rows)
+
+
+ ef33f91e-69ef-5ca7-81b7-e94822e618dc
+ 2e4890fb-94bd-50d9-80ed-65d3fc6d4e86
+ 1c53f133-be66-5b11-bb16-44579a6640d6
+ 43c02751-3fa6-5d38-9f38-bdb07d1df077
+ 3d603585-9e6c-589d-bfd2-5517ddfb0d44
+ dad406f9-8c79-58d3-8a4f-f3db57be1aab
+ 11663d49-d009-5d54-ba2c-233cf82dd156
+ 6d654fe1-d3d3-50ff-b101-8b40a700fc10
+ 725bf0f4-72e1-5c39-84d9-0bc2f7e33a3e
+ 7d29a14b-9c09-5064-8f0a-b4a9b90477ed
+ 661ccb3a-3e70-537c-b3c4-a8298021074e
+ c52dbc82-e11b-5288-a490-338ff929befa
+
+
+
+
+
+view: premium_v2_marketing_universes {
+  label: "Marketing Universes"
+  derived_table: {
+    sql:
+    SELECT 
+      view_marketing_universes.profile_id,
+      view_marketing_universes.short_id,
+      view_marketing_universes.created_at,
+      view_marketing_universes.contract,
+      view_marketing_universes.initial_eligible,
+      view_marketing_universes.eligible,
+      view_marketing_universes.has_medical_records_review,
+      view_marketing_universes.has_accepted,
+      view_marketing_universes.has_consented,
+      view_marketing_universes.has_randomized,
+      universes.description as universe_description
+    FROM premium_v2.view_marketing_universes view_marketing_universes
+    LEFT JOIN premium_v2.universes universes
+    ON universes.id = view_marketing_universes.universe_id
+    ;;
+  }
+  dimension: short_id {
+    description: "Patient Id"
+    sql: ${TABLE}.short_id ;;
+  }
+  dimension: created_at {
+    description: "Creation Date"
+    type: date
+    sql: ${TABLE}.created_at ;;
+  }
+  dimension: contract {
+    description: "Contract"
+    sql: ${TABLE}.contract ;;
+  }
+  dimension: universe_description {
+    description: "Universe Description"
+    sql: ${TABLE}.universe_description ;;
+  }
+  dimension: initial_eligible {
+    description: "Initial Eligible"
+    sql: ${TABLE}.initial_eligible ;;
+  }
+  dimension: eligible {
+    description: "Eligible"
+    sql: ${TABLE}.eligible ;;
+  }
+  dimension: has_medical_records_review {
+    description: "Phone Validated"
+    sql: ${TABLE}.has_medical_records_review ;;
+  }
+  dimension: has_accepted {
+    description: "Passed Medical records review"
+    sql: ${TABLE}.has_accepted ;;
+  }
+  dimension: has_consented {
+    description: "Sent to sites"
+    sql: ${TABLE}.has_consented ;;
+  }
+  dimension: has_randomized {
+    description: "Randomized"
+    sql: ${TABLE}.has_randomized ;;
+  }
+  measure: profiles_all  {
+    label: "Completed pre-screener"
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+  }
+  measure: profiles_initial_eligible  {
+    label: "Original pre-screener eligiblity"
+    filters: [initial_eligible: "1"]
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+  }
+  measure: profiles_eligible {
+    label: "Eligible patients"
+    filters: [initial_eligible: "1"]
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+  }
+  measure: profiles_has_medical_records_review {
+    label: "Phone Validated"
+    filters: [has_medical_records_review: "1"]
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+  }
+  measure: profiles_has_accepted {
+    label: "Patients accepted"
+    filters: [has_accepted: "1"]
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+  }
+  measure: profiles_has_consented {
+    label: "Patients sent to sites"
+    filters: [has_consented: "1"]
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+  }
+  measure: profiles_has_randomized {
+    label: "Patients randomized"
+    filters: [has_randomized: "1"]
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+  }
+}
+
+
+
+
+### danger zone
+
+INSERT INTO premium_v2.marketing as marketing (profile_id, short_id, universe_id, eligible, utm_campaign,
+    utm_source, utm_medium, created_at, created_at_week, created_at_month,
+    first_medical_records_review, has_medical_records_review, first_medical_records_review_week, first_medical_records_review_month,
+    first_accepted, has_accepted, first_accepted_week, first_accepted_month,
+    first_consented, has_consented, first_consented_week, first_consented_month,
+    randomized, has_randomized, randomized_week, randomized_month,
+    reject_reason, dropped_out_reason, current_step, last_status_change, latitude,
+    longitude, dwh_created_at, dwh_updated_at, initial_eligible)
+WITH patients AS (
+SELECT
+  DISTINCT p.profile_id,
+  p.short_id,
+  p.universe_id,
+  p.eligibility,
+  p.initial_eligibility,
+  p.utm_campaign,
+  p.utm_source,
+  p.utm_medium,
+  -- prescreener filled in
+  p.created_at,
+  -- medical records reveiw
+  MIN(CASE
+    WHEN s.step_name = 'medical_records_review' THEN s.step_date::date 
+    ELSE NULL
+  END) as first_medical_records_review,
+  -- accepted
+  MIN(CASE
+    WHEN s.step_name = 'site_review' THEN s.step_date::date 
+    ELSE NULL
+  END) as first_accepted,
+  -- consented
+  MIN(CASE
+    WHEN e.event_name = 'consented' THEN e.event_date::date 
+    ELSE NULL
+  END) as first_consented,
+  -- randomized
+  MIN(CASE
+    WHEN s.step_name = 'randomized' THEN s.step_date::date 
+    ELSE NULL
+  END) as randomized,
+  -- TODO reasons
+  MIN(CASE
+    WHEN a.last_step = 'rejected' AND a.last_event IS NULL THEN a.reason
+    WHEN a.last_step = 'dropped_out' AND a.last_event IS NULL THEN a.reason
+    WHEN a.last_step = 'rejected' THEN CONCAT(a.last_event, '/', a.reason) 
+    WHEN a.last_step = 'dropped_out' THEN CONCAT(a.last_event, '/', a.reason)
+    ELSE NULL
+  END) as reject_reason,
+  NULL as dropped_out_reason,
+  MIN(CASE 
+    WHEN a.last_step = 'in_review' THEN 'phone validation'
+    WHEN a.last_step = 'site_review' THEN 'site (accepted)'
+    ELSE REPLACE(a.last_step, '_', ' ')
+  END
+  ) AS current_step,
+  MIN(a.last_date::date) AS last_status_change,
+  p.latitude,
+  p.longitude
+  FROM
+    premium_v2.profiles p
+  LEFT JOIN
+    premium_v2.steps s
+  ON
+    p.profile_id = s.profile_id
+  LEFT JOIN
+    premium_v2.siteevent e
+  ON
+    p.profile_id = e.profile_id
+  LEFT JOIN
+    premium_v2.agg_steps a
+  ON
+    p.profile_id = a.profile_id
+  WHERE p.universe_id = '61e4019b-6621-40f0-a87f-b8f0ee234e3f'
+  GROUP BY 1
+)
+SELECT
+  profile_id,
+  short_id,
+  universe_id,
+  CASE 
+    WHEN eligibility = 'eligible' THEN 1
+    ELSE 0
+  END AS eligible,
+  utm_campaign,
+  utm_source,
+  utm_medium,
+  created_at::date,
+  date_trunc('week', created_at::timestamp with time zone)::date,
+  date_trunc('month', created_at::timestamp with time zone)::date,
+  -- medical_records_review
+  first_medical_records_review,
+  CASE
+    WHEN first_medical_records_review IS NOT NULL THEN 1
+    ELSE 0
+  END AS has_medical_records_review,
+  CASE 
+    WHEN first_medical_records_review IS NOT NULL
+        THEN date_trunc('week', first_medical_records_review::timestamp with time zone)::date
+    ELSE NULL
+  END AS first_medical_records_review_week,
+  CASE 
+    WHEN first_medical_records_review IS NOT NULL
+        THEN date_trunc('month', first_medical_records_review::timestamp with time zone)::date
+    ELSE NULL
+  END AS first_medical_records_review_month,
+  -- accepted
+  first_accepted,
+  CASE
+    WHEN first_accepted IS NOT NULL THEN 1
+    ELSE 0
+  END AS has_accepted,
+  CASE 
+    WHEN first_accepted IS NOT NULL THEN date_trunc('week', first_accepted::timestamp with time zone)::date
+    ELSE NULL
+  END AS first_accepted_week,
+  CASE 
+    WHEN first_accepted IS NOT NULL THEN date_trunc('month', first_accepted::timestamp with time zone)::date
+    ELSE NULL
+  END AS first_accepted_month,
+  -- consented
+  first_consented,
+  CASE
+    WHEN first_consented IS NOT NULL THEN 1
+    ELSE 0
+  END AS has_consented,
+  CASE 
+    WHEN first_consented IS NOT NULL THEN date_trunc('week', first_consented::timestamp with time zone)::date
+    ELSE NULL
+  END AS first_consented_week,
+  CASE 
+    WHEN first_consented IS NOT NULL THEN date_trunc('month', first_consented::timestamp with time zone)::date
+    ELSE NULL
+  END AS first_consented_month,
+  -- randomized
+  randomized,
+  CASE
+    WHEN randomized IS NOT NULL THEN 1
+    ELSE 0
+  END AS has_randomized,
+  CASE 
+    WHEN randomized IS NOT NULL THEN date_trunc('week', randomized::timestamp with time zone)::date
+    ELSE NULL
+  END AS randomized_week,
+  CASE 
+    WHEN randomized IS NOT NULL THEN date_trunc('month', randomized::timestamp with time zone)::date
+    ELSE NULL
+  END AS randomized_month,
+  reject_reason,
+  dropped_out_reason,
+  current_step,
+  last_status_change,
+  latitude,
+  longitude,
+  now() as dwh_created_at,
+  now() as dwh_updated_at,
+  CASE 
+    WHEN initial_eligibility = 'eligible' THEN 1
+    ELSE 0
+  END AS initial_eligible
+FROM
+  patients
+ON CONFLICT ON CONSTRAINT marketing_pkey DO 	-- primary key conflict
+UPDATE SET
+  short_id = excluded.short_id,
+  eligible = excluded.eligible, 
+  initial_eligible = excluded.initial_eligible, 
+  -- provenance
+  utm_campaign = excluded.utm_campaign,
+  utm_source = excluded.utm_source,
+  utm_medium = excluded.utm_medium,
+  -- accepted aka referred to site
+  first_accepted = excluded.first_accepted,
+  has_accepted = excluded.has_accepted,
+  first_accepted_week = excluded.first_accepted_week,
+  first_accepted_month = excluded.first_accepted_month,
+  -- medical_records_review aka referred to site
+  first_medical_records_review = excluded.first_medical_records_review,
+  has_medical_records_review = excluded.has_medical_records_review,
+  first_medical_records_review_week = excluded.first_medical_records_review_week,
+  first_medical_records_review_month = excluded.first_medical_records_review_month,
+  -- consented
+  first_consented = excluded.first_consented,
+  has_consented = excluded.has_consented,
+  first_consented_week = excluded.first_consented_week,
+  first_consented_month = excluded.first_consented_month,
+  -- randomized
+  randomized = excluded.randomized,
+  has_randomized = excluded.has_randomized,
+  randomized_week = excluded.randomized_week,
+  randomized_month = excluded.randomized_month,
+  -- reasons
+  reject_reason = excluded.reject_reason,
+  dropped_out_reason = excluded.dropped_out_reason,
+  -- misc
+  current_step = excluded.current_step,
+  last_status_change = excluded.last_status_change,
+  -- geolocation
+  latitude = excluded.latitude,
+  longitude = excluded.longitude,
+  dwh_updated_at = now()
+
+
+update profiles set antidote_staff = False where universe_id = '61e4019b-6621-40f0-a87f-b8f0ee234e3f';

@@ -1,0 +1,11 @@
+---
+namespace: 'staging'
+ports:
+  - svc: concept-graph
+    port: '7687'
+  - svc: encounter-api
+    port: 8001:80
+  - svc: universe-api
+    port: 8002:80
+  - svc: redis-redis-redis-ha
+    port: '6379'

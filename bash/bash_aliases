@@ -10,6 +10,8 @@ alias now="date '+%Y-%m-%d %H:%M:%S'"
 . ~/config/bash/kenv.sh
 . ~/config/bash/esenv_v1.sh
 
+. ~/config/bash/bash_aliases
+. ~/config/bash/devenv/aliases.env
 # alias gh="/home/peter/config/venv/opt_gh_g
 # istintime/bin/gh"
 # alias ght="/home/peter/config/venv/opt_gh_ghistintime/bin/gh 100000 '[{t}] {c}'"

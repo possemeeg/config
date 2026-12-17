@@ -1,0 +1,689 @@
+
+{
+    "index": "trial-store",
+    "body":
+    {
+        "from" : 0,
+        "size": 900,
+    "query": {
+        "bool": {
+            "minimum_should_match": 1,
+            "should": [
+                {
+                    "bool": {
+                        "must_not": {
+                            "nested": {
+                                "path": "patient_attributes",
+                                "query": {
+                                    "exists": {
+                                        "field": "patient_attributes.code"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "bool": {
+                        "must": [
+                            {
+                                "bool": {
+                                    "minimum_should_match": 1,
+                                    "should": [
+                                        {
+                                            "bool": {
+                                                "must": [
+                                                    {
+                                                        "bool": {
+                                                            "minimum_should_match": 1,
+                                                            "should": [
+                                                                {
+                                                                    "bool": {
+                                                                        "must": {
+                                                                            "nested": {
+                                                                                "path": "patient_attributes",
+                                                                                "query": {
+                                                                                    "bool": {
+                                                                                        "must": [
+                                                                                            {
+                                                                                                "term": {
+                                                                                                    "patient_attributes.ontology": "agreement"
+                                                                                                }
+                                                                                            },
+                                                                                            {
+                                                                                                "term": {
+                                                                                                    "patient_attributes.code": "001"
+                                                                                                }
+                                                                                            },
+                                                                                            {
+                                                                                                "term": {
+                                                                                                    "patient_attributes.tense": "present"
+                                                                                                }
+                                                                                            },
+                                                                                            {
+                                                                                                "term": {
+                                                                                                    "patient_attributes.value": "true"
+                                                                                                }
+                                                                                            }
+                                                                                        ]
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "bool": {
+                                                                        "must_not": {
+                                                                            "nested": {
+                                                                                "path": "patient_attributes",
+                                                                                "query": {
+                                                                                    "bool": {
+                                                                                        "must": [
+                                                                                            {
+                                                                                                "term": {
+                                                                                                    "patient_attributes.ontology": "agreement"
+                                                                                                }
+                                                                                            },
+                                                                                            {
+                                                                                                "term": {
+                                                                                                    "patient_attributes.code": "001"
+                                                                                                }
+                                                                                            },
+                                                                                            {
+                                                                                                "term": {
+                                                                                                    "patient_attributes.tense": "present"
+                                                                                                }
+                                                                                            }
+                                                                                        ]
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            ]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "bool": {
+                                    "minimum_should_match": 1,
+                                    "should": [
+                                        {
+                                            "bool": {
+                                                "must": {
+                                                    "nested": {
+                                                        "path": "patient_attributes",
+                                                        "query": {
+                                                            "bool": {
+                                                                "must": [
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.ontology": "patient"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.code": "A01"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.tense": "present"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "range": {
+                                                                            "patient_attributes.qty": {
+                                                                                "gte": 18.0
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "bool": {
+                                                "must_not": {
+                                                    "nested": {
+                                                        "path": "patient_attributes",
+                                                        "query": {
+                                                            "bool": {
+                                                                "must": [
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.ontology": "patient"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.code": "A01"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.tense": "present"
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "bool": {
+                                    "minimum_should_match": 1,
+                                    "should": [
+                                        {
+                                            "bool": {
+                                                "must": {
+                                                    "nested": {
+                                                        "path": "patient_attributes",
+                                                        "query": {
+                                                            "bool": {
+                                                                "must": [
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.ontology": "patient"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.code": "A01"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.tense": "present"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "range": {
+                                                                            "patient_attributes.qty": {
+                                                                                "lte": 150.0
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "bool": {
+                                                "must_not": {
+                                                    "nested": {
+                                                        "path": "patient_attributes",
+                                                        "query": {
+                                                            "bool": {
+                                                                "must": [
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.ontology": "patient"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.code": "A01"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.tense": "present"
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "bool": {
+                                    "minimum_should_match": 1,
+                                    "should": [
+                                        {
+                                            "bool": {
+                                                "must": {
+                                                    "nested": {
+                                                        "path": "patient_attributes",
+                                                        "query": {
+                                                            "bool": {
+                                                                "must": [
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.ontology": "icd"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.code": "I_RDM01"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.tense": "past"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.value": "false"
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "bool": {
+                                                "must_not": {
+                                                    "nested": {
+                                                        "path": "patient_attributes",
+                                                        "query": {
+                                                            "bool": {
+                                                                "must": [
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.ontology": "icd"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.code": "I_RDM01"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.tense": "past"
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "bool": {
+                                    "minimum_should_match": 1,
+                                    "should": [
+                                        {
+                                            "bool": {
+                                                "must": {
+                                                    "nested": {
+                                                        "path": "patient_attributes",
+                                                        "query": {
+                                                            "bool": {
+                                                                "must": [
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.ontology": "icd"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.code": "G80"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.tense": "past"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.value": "false"
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "bool": {
+                                                "must_not": {
+                                                    "nested": {
+                                                        "path": "patient_attributes",
+                                                        "query": {
+                                                            "bool": {
+                                                                "must": [
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.ontology": "icd"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.code": "G80"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.tense": "past"
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "bool": {
+                                    "minimum_should_match": 1,
+                                    "should": [
+                                        {
+                                            "bool": {
+                                                "must": {
+                                                    "nested": {
+                                                        "path": "patient_attributes",
+                                                        "query": {
+                                                            "bool": {
+                                                                "must": [
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.ontology": "injury"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.code": "T14.9"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.tense": "past"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.value": "false"
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "bool": {
+                                                "must_not": {
+                                                    "nested": {
+                                                        "path": "patient_attributes",
+                                                        "query": {
+                                                            "bool": {
+                                                                "must": [
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.ontology": "injury"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.code": "T14.9"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.tense": "past"
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "bool": {
+                                    "minimum_should_match": 1,
+                                    "should": [
+                                        {
+                                            "bool": {
+                                                "must": [
+                                                    {
+                                                        "bool": {
+                                                            "must_not": {
+                                                                "nested": {
+                                                                    "path": "patient_attributes",
+                                                                    "query": {
+                                                                        "bool": {
+                                                                            "must": [
+                                                                                {
+                                                                                    "term": {
+                                                                                        "patient_attributes.ontology": "icd"
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "term": {
+                                                                                        "patient_attributes.code": "M79.7"
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "term": {
+                                                                                        "patient_attributes.tense": "present"
+                                                                                    }
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        {
+                                            "bool": {
+                                                "must_not": {
+                                                    "bool": {
+                                                        "minimum_should_match": 1,
+                                                        "must": [
+                                                            {
+                                                                "bool": {
+                                                                    "must": [
+                                                                        {
+                                                                            "bool": {
+                                                                                "minimum_should_match": 1,
+                                                                                "should": [
+                                                                                    {
+                                                                                        "bool": {
+                                                                                            "must": {
+                                                                                                "nested": {
+                                                                                                    "path": "patient_attributes",
+                                                                                                    "query": {
+                                                                                                        "bool": {
+                                                                                                            "must": [
+                                                                                                                {
+                                                                                                                    "term": {
+                                                                                                                        "patient_attributes.ontology": "icd"
+                                                                                                                    }
+                                                                                                                },
+                                                                                                                {
+                                                                                                                    "term": {
+                                                                                                                        "patient_attributes.code": "M79.7"
+                                                                                                                    }
+                                                                                                                },
+                                                                                                                {
+                                                                                                                    "term": {
+                                                                                                                        "patient_attributes.tense": "present"
+                                                                                                                    }
+                                                                                                                },
+                                                                                                                {
+                                                                                                                    "term": {
+                                                                                                                        "patient_attributes.value": "true"
+                                                                                                                    }
+                                                                                                                }
+                                                                                                            ]
+                                                                                                        }
+                                                                                                    }
+                                                                                                }
+                                                                                            }
+                                                                                        }
+                                                                                    },
+                                                                                    {
+                                                                                        "bool": {
+                                                                                            "must_not": {
+                                                                                                "nested": {
+                                                                                                    "path": "patient_attributes",
+                                                                                                    "query": {
+                                                                                                        "bool": {
+                                                                                                            "must": [
+                                                                                                                {
+                                                                                                                    "term": {
+                                                                                                                        "patient_attributes.ontology": "icd"
+                                                                                                                    }
+                                                                                                                },
+                                                                                                                {
+                                                                                                                    "term": {
+                                                                                                                        "patient_attributes.code": "M79.7"
+                                                                                                                    }
+                                                                                                                },
+                                                                                                                {
+                                                                                                                    "term": {
+                                                                                                                        "patient_attributes.tense": "present"
+                                                                                                                    }
+                                                                                                                }
+                                                                                                            ]
+                                                                                                        }
+                                                                                                    }
+                                                                                                }
+                                                                                            }
+                                                                                        }
+                                                                                    }
+                                                                                ]
+                                                                            }
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "bool": {
+                                    "minimum_should_match": 1,
+                                    "should": [
+                                        {
+                                            "bool": {
+                                                "must": {
+                                                    "nested": {
+                                                        "path": "patient_attributes",
+                                                        "query": {
+                                                            "bool": {
+                                                                "must": [
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.ontology": "atc"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.code": "B01A"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.tense": "present"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.value": "false"
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "bool": {
+                                                "must_not": {
+                                                    "nested": {
+                                                        "path": "patient_attributes",
+                                                        "query": {
+                                                            "bool": {
+                                                                "must": [
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.ontology": "atc"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.code": "B01A"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "term": {
+                                                                            "patient_attributes.tense": "present"
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+    }
+}

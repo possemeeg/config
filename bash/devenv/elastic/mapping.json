@@ -1,0 +1,2284 @@
+{
+  "trial-store-2020-09-18": {
+    "mappings": {
+      "doc": {
+        "properties": {
+          "acronym": {
+            "type": "keyword"
+          },
+          "antidote_last_updated": {
+            "type": "date"
+          },
+          "antidote_trial_code": {
+            "type": "keyword",
+            "normalizer": "keyword_normalizer_lowercase"
+          },
+          "arm_group": {
+            "properties": {
+              "arm_group_label": {
+                "type": "keyword"
+              },
+              "arm_group_type": {
+                "type": "keyword"
+              },
+              "description": {
+                "type": "keyword"
+              }
+            }
+          },
+          "biospec_descr": {
+            "properties": {
+              "textblock": {
+                "type": "text",
+                "analyzer": "default_analyzer"
+              }
+            }
+          },
+          "biospec_retention": {
+            "type": "keyword"
+          },
+          "bridge": {
+            "properties": {
+              "annotations": {
+                "type": "nested",
+                "properties": {
+                  "attributes": {
+                    "properties": {
+                      "attachment": {
+                        "properties": {
+                          "alt": {
+                            "type": "text"
+                          },
+                          "href": {
+                            "type": "text"
+                          },
+                          "md5_checksum": {
+                            "type": "keyword"
+                          },
+                          "title": {
+                            "type": "text"
+                          },
+                          "type": {
+                            "type": "text"
+                          }
+                        }
+                      },
+                      "content": {
+                        "type": "text"
+                      },
+                      "content_type": {
+                        "type": "text"
+                      },
+                      "external": {
+                        "properties": {
+                          "alt": {
+                            "type": "text"
+                          },
+                          "href": {
+                            "type": "text"
+                          },
+                          "title": {
+                            "type": "text"
+                          },
+                          "type": {
+                            "type": "text"
+                          }
+                        }
+                      },
+                      "lastchanged_date": {
+                        "properties": {
+                          "value": {
+                            "type": "date"
+                          }
+                        }
+                      },
+                      "type_ns": {
+                        "type": "keyword"
+                      },
+                      "version": {
+                        "type": "long"
+                      }
+                    }
+                  },
+                  "id": {
+                    "type": "keyword"
+                  },
+                  "relationships": {
+                    "properties": {
+                      "annotates": {
+                        "properties": {
+                          "data": {
+                            "properties": {
+                              "id": {
+                                "type": "keyword",
+                                "normalizer": "keyword_normalizer_lowercase"
+                              },
+                              "type": {
+                                "type": "keyword",
+                                "normalizer": "keyword_normalizer_lowercase"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "version_history": {
+                        "properties": {
+                          "data": {
+                            "properties": {
+                              "id": {
+                                "type": "keyword",
+                                "normalizer": "keyword_normalizer_lowercase"
+                              },
+                              "type": {
+                                "type": "keyword",
+                                "normalizer": "keyword_normalizer_lowercase"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "type": {
+                    "type": "keyword"
+                  }
+                }
+              },
+              "has_protocol": {
+                "type": "boolean"
+              },
+              "lastchanged_date": {
+                "type": "date"
+              },
+              "nct_id": {
+                "type": "keyword"
+              },
+              "protocol": {
+                "properties": {
+                  "attributes": {
+                    "properties": {
+                      "brief_summary": {
+                        "type": "text"
+                      },
+                      "brief_title": {
+                        "type": "text"
+                      },
+                      "drug_administered_by": {
+                        "type": "text"
+                      },
+                      "eligibility": {
+                        "properties": {
+                          "who": {
+                            "type": "text"
+                          }
+                        }
+                      },
+                      "financial_compensation": {
+                        "type": "boolean"
+                      },
+                      "involvement_duration": {
+                        "properties": {
+                          "follow_up": {
+                            "properties": {
+                              "end": {
+                                "type": "long"
+                              },
+                              "qualifier": {
+                                "type": "text"
+                              },
+                              "start": {
+                                "type": "long"
+                              },
+                              "unit": {
+                                "type": "text"
+                              }
+                            }
+                          },
+                          "screening": {
+                            "properties": {
+                              "end": {
+                                "type": "long"
+                              },
+                              "qualifier": {
+                                "type": "text"
+                              },
+                              "start": {
+                                "type": "long"
+                              },
+                              "unit": {
+                                "type": "text"
+                              }
+                            }
+                          },
+                          "treatment": {
+                            "properties": {
+                              "end": {
+                                "type": "long"
+                              },
+                              "qualifier": {
+                                "type": "text"
+                              },
+                              "start": {
+                                "type": "long"
+                              },
+                              "unit": {
+                                "type": "text"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "lastchanged_date": {
+                        "properties": {
+                          "value": {
+                            "type": "date"
+                          }
+                        }
+                      },
+                      "overall_contact": {
+                        "properties": {
+                          "degrees": {
+                            "type": "text"
+                          },
+                          "email": {
+                            "type": "keyword",
+                            "normalizer": "keyword_normalizer_lowercase"
+                          },
+                          "first_name": {
+                            "type": "text"
+                          },
+                          "last_name": {
+                            "type": "text"
+                          },
+                          "middle_name": {
+                            "type": "text"
+                          },
+                          "phone": {
+                            "type": "text"
+                          }
+                        }
+                      },
+                      "overall_contact_backup": {
+                        "properties": {
+                          "degrees": {
+                            "type": "text"
+                          },
+                          "email": {
+                            "type": "keyword",
+                            "normalizer": "keyword_normalizer_lowercase"
+                          },
+                          "first_name": {
+                            "type": "text"
+                          },
+                          "last_name": {
+                            "type": "text"
+                          },
+                          "middle_name": {
+                            "type": "text"
+                          },
+                          "phone": {
+                            "type": "text"
+                          }
+                        }
+                      },
+                      "overnight_stays": {
+                        "properties": {
+                          "follow_up": {
+                            "properties": {
+                              "end": {
+                                "type": "long"
+                              },
+                              "qualifier": {
+                                "type": "text"
+                              },
+                              "start": {
+                                "type": "long"
+                              },
+                              "unit": {
+                                "type": "text"
+                              }
+                            }
+                          },
+                          "screening": {
+                            "properties": {
+                              "end": {
+                                "type": "long"
+                              },
+                              "qualifier": {
+                                "type": "text"
+                              },
+                              "start": {
+                                "type": "long"
+                              },
+                              "unit": {
+                                "type": "text"
+                              }
+                            }
+                          },
+                          "treatment": {
+                            "properties": {
+                              "end": {
+                                "type": "long"
+                              },
+                              "qualifier": {
+                                "type": "text"
+                              },
+                              "start": {
+                                "type": "long"
+                              },
+                              "unit": {
+                                "type": "text"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "patients_continue_taking_study_drug": {
+                        "type": "text"
+                      },
+                      "placebo": {
+                        "type": "text"
+                      },
+                      "procedure_descriptions": {
+                        "properties": {
+                          "biopsy": {
+                            "properties": {
+                              "definition": {
+                                "type": "text"
+                              },
+                              "icon_id": {
+                                "type": "text"
+                              },
+                              "name": {
+                                "type": "text"
+                              },
+                              "source": {
+                                "type": "object"
+                              }
+                            }
+                          },
+                          "blood_test": {
+                            "properties": {
+                              "definition": {
+                                "type": "text"
+                              },
+                              "icon_id": {
+                                "type": "text"
+                              },
+                              "name": {
+                                "type": "text"
+                              },
+                              "source": {
+                                "type": "object"
+                              }
+                            }
+                          },
+                          "cat_scan": {
+                            "properties": {
+                              "definition": {
+                                "type": "text"
+                              },
+                              "icon_id": {
+                                "type": "text"
+                              },
+                              "name": {
+                                "type": "text"
+                              },
+                              "source": {
+                                "type": "object"
+                              }
+                            }
+                          },
+                          "colonoscopy": {
+                            "properties": {
+                              "definition": {
+                                "type": "text"
+                              },
+                              "icon_id": {
+                                "type": "text"
+                              },
+                              "name": {
+                                "type": "text"
+                              },
+                              "source": {
+                                "type": "object"
+                              }
+                            }
+                          },
+                          "ecg": {
+                            "properties": {
+                              "definition": {
+                                "type": "text"
+                              },
+                              "icon_id": {
+                                "type": "text"
+                              },
+                              "name": {
+                                "type": "text"
+                              },
+                              "source": {
+                                "type": "object"
+                              }
+                            }
+                          },
+                          "eeg": {
+                            "properties": {
+                              "definition": {
+                                "type": "text"
+                              },
+                              "icon_id": {
+                                "type": "text"
+                              },
+                              "name": {
+                                "type": "text"
+                              },
+                              "source": {
+                                "type": "object"
+                              }
+                            }
+                          },
+                          "keeping_a_diary": {
+                            "properties": {
+                              "definition": {
+                                "type": "text"
+                              },
+                              "icon_id": {
+                                "type": "text"
+                              },
+                              "name": {
+                                "type": "text"
+                              },
+                              "source": {
+                                "type": "object"
+                              }
+                            }
+                          },
+                          "laser_treatment": {
+                            "properties": {
+                              "definition": {
+                                "type": "text"
+                              },
+                              "icon_id": {
+                                "type": "text"
+                              },
+                              "name": {
+                                "type": "text"
+                              },
+                              "source": {
+                                "type": "object"
+                              }
+                            }
+                          },
+                          "mri": {
+                            "properties": {
+                              "definition": {
+                                "type": "text"
+                              },
+                              "icon_id": {
+                                "type": "text"
+                              },
+                              "name": {
+                                "type": "text"
+                              },
+                              "source": {
+                                "type": "object"
+                              }
+                            }
+                          },
+                          "other": {
+                            "properties": {
+                              "definition": {
+                                "type": "text"
+                              },
+                              "icon_id": {
+                                "type": "text"
+                              },
+                              "name": {
+                                "type": "text"
+                              },
+                              "source": {
+                                "type": "object"
+                              }
+                            }
+                          },
+                          "physical_examination": {
+                            "properties": {
+                              "definition": {
+                                "type": "text"
+                              },
+                              "icon_id": {
+                                "type": "text"
+                              },
+                              "name": {
+                                "type": "text"
+                              },
+                              "source": {
+                                "type": "object"
+                              }
+                            }
+                          },
+                          "questionnaire": {
+                            "properties": {
+                              "definition": {
+                                "type": "text"
+                              },
+                              "icon_id": {
+                                "type": "text"
+                              },
+                              "name": {
+                                "type": "text"
+                              },
+                              "source": {
+                                "type": "object"
+                              }
+                            }
+                          },
+                          "spirometry": {
+                            "properties": {
+                              "definition": {
+                                "type": "text"
+                              },
+                              "icon_id": {
+                                "type": "text"
+                              },
+                              "name": {
+                                "type": "text"
+                              },
+                              "source": {
+                                "type": "object"
+                              }
+                            }
+                          },
+                          "stool_test": {
+                            "properties": {
+                              "definition": {
+                                "type": "text"
+                              },
+                              "icon_id": {
+                                "type": "text"
+                              },
+                              "name": {
+                                "type": "text"
+                              },
+                              "source": {
+                                "type": "object"
+                              }
+                            }
+                          },
+                          "ultrasound": {
+                            "properties": {
+                              "definition": {
+                                "type": "text"
+                              },
+                              "icon_id": {
+                                "type": "text"
+                              },
+                              "name": {
+                                "type": "text"
+                              },
+                              "source": {
+                                "type": "object"
+                              }
+                            }
+                          },
+                          "urine_test": {
+                            "properties": {
+                              "definition": {
+                                "type": "text"
+                              },
+                              "icon_id": {
+                                "type": "text"
+                              },
+                              "name": {
+                                "type": "text"
+                              },
+                              "source": {
+                                "type": "object"
+                              }
+                            }
+                          },
+                          "vital_signs_and_measurements": {
+                            "properties": {
+                              "definition": {
+                                "type": "text"
+                              },
+                              "icon_id": {
+                                "type": "text"
+                              },
+                              "name": {
+                                "type": "text"
+                              },
+                              "source": {
+                                "type": "object"
+                              }
+                            }
+                          },
+                          "x_rays": {
+                            "properties": {
+                              "definition": {
+                                "type": "text"
+                              },
+                              "icon_id": {
+                                "type": "text"
+                              },
+                              "name": {
+                                "type": "text"
+                              },
+                              "source": {
+                                "type": "object"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "procedures": {
+                        "type": "text"
+                      },
+                      "site_visits": {
+                        "properties": {
+                          "follow_up": {
+                            "properties": {
+                              "end": {
+                                "type": "long"
+                              },
+                              "qualifier": {
+                                "type": "text"
+                              },
+                              "start": {
+                                "type": "long"
+                              },
+                              "unit": {
+                                "type": "text"
+                              }
+                            }
+                          },
+                          "screening": {
+                            "properties": {
+                              "end": {
+                                "type": "long"
+                              },
+                              "qualifier": {
+                                "type": "text"
+                              },
+                              "start": {
+                                "type": "long"
+                              },
+                              "unit": {
+                                "type": "text"
+                              }
+                            }
+                          },
+                          "treatment": {
+                            "properties": {
+                              "end": {
+                                "type": "long"
+                              },
+                              "qualifier": {
+                                "type": "text"
+                              },
+                              "start": {
+                                "type": "long"
+                              },
+                              "unit": {
+                                "type": "text"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "study_drug_approved_in_other_countries_or_indications": {
+                        "type": "text"
+                      },
+                      "website": {
+                        "type": "text"
+                      }
+                    }
+                  },
+                  "id": {
+                    "type": "keyword"
+                  },
+                  "relationships": {
+                    "properties": {
+                      "trial": {
+                        "properties": {
+                          "data": {
+                            "properties": {
+                              "id": {
+                                "type": "keyword",
+                                "normalizer": "keyword_normalizer_lowercase"
+                              },
+                              "type": {
+                                "type": "keyword",
+                                "normalizer": "keyword_normalizer_lowercase"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "version_history": {
+                        "properties": {
+                          "data": {
+                            "properties": {
+                              "id": {
+                                "type": "keyword",
+                                "normalizer": "keyword_normalizer_lowercase"
+                              },
+                              "type": {
+                                "type": "keyword",
+                                "normalizer": "keyword_normalizer_lowercase"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "type": {
+                    "type": "keyword"
+                  }
+                }
+              },
+              "version": {
+                "type": "long"
+              }
+            }
+          },
+          "brief_summary": {
+            "properties": {
+              "textblock": {
+                "type": "text",
+                "analyzer": "default_analyzer"
+              }
+            }
+          },
+          "brief_title": {
+            "type": "text"
+          },
+          "completion_date": {
+            "properties": {
+              "attributes": {
+                "properties": {
+                  "type": {
+                    "type": "keyword"
+                  }
+                }
+              },
+              "raw": {
+                "type": "keyword"
+              },
+              "value": {
+                "type": "date"
+              }
+            }
+          },
+          "condition": {
+            "type": "text",
+            "analyzer": "default_analyzer"
+          },
+          "condition_browse": {
+            "properties": {
+              "mesh_term": {
+                "type": "text",
+                "fields": {
+                  "keyword": {
+                    "type": "keyword",
+                    "normalizer": "keyword_normalizer_lowercase"
+                  }
+                }
+              }
+            }
+          },
+          "derived_fields": {
+            "properties": {
+              "drug_names": {
+                "type": "nested",
+                "properties": {
+                  "name": {
+                    "type": "keyword",
+                    "normalizer": "keyword_normalizer_lowercase"
+                  },
+                  "synonyms": {
+                    "type": "keyword",
+                    "normalizer": "keyword_normalizer_lowercase"
+                  }
+                }
+              },
+              "last_patient_in": {
+                "type": "nested",
+                "properties": {
+                  "raw_text": {
+                    "type": "text"
+                  },
+                  "values": {
+                    "type": "keyword"
+                  }
+                }
+              },
+              "updated_at": {
+                "type": "date"
+              },
+              "updated_by": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              }
+            }
+          },
+          "detailed_description": {
+            "properties": {
+              "textblock": {
+                "type": "text",
+                "analyzer": "default_analyzer"
+              }
+            }
+          },
+          "disposition_first_posted": {
+            "properties": {
+              "attributes": {
+                "properties": {
+                  "type": {
+                    "type": "keyword"
+                  }
+                }
+              },
+              "raw": {
+                "type": "keyword"
+              },
+              "value": {
+                "type": "date"
+              }
+            }
+          },
+          "disposition_first_submitted": {
+            "properties": {
+              "attributes": {
+                "properties": {
+                  "type": {
+                    "type": "keyword"
+                  }
+                }
+              },
+              "raw": {
+                "type": "keyword"
+              },
+              "value": {
+                "type": "date"
+              }
+            }
+          },
+          "disposition_first_submitted_qc": {
+            "properties": {
+              "attributes": {
+                "properties": {
+                  "type": {
+                    "type": "keyword"
+                  }
+                }
+              },
+              "raw": {
+                "type": "keyword"
+              },
+              "value": {
+                "type": "date"
+              }
+            }
+          },
+          "eligibility": {
+            "properties": {
+              "criteria": {
+                "properties": {
+                  "textblock": {
+                    "type": "text",
+                    "analyzer": "default_analyzer"
+                  }
+                }
+              },
+              "gender": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              },
+              "gender_based": {
+                "type": "keyword"
+              },
+              "gender_description": {
+                "type": "text"
+              },
+              "healthy_volunteers": {
+                "type": "keyword"
+              },
+              "maximum_age": {
+                "type": "keyword"
+              },
+              "minimum_age": {
+                "type": "keyword"
+              },
+              "sampling_method": {
+                "type": "keyword"
+              },
+              "study_pop": {
+                "properties": {
+                  "textblock": {
+                    "type": "text",
+                    "analyzer": "default_analyzer"
+                  }
+                }
+              }
+            }
+          },
+          "enrollment": {
+            "properties": {
+              "attributes": {
+                "properties": {
+                  "type": {
+                    "type": "keyword"
+                  }
+                }
+              },
+              "value": {
+                "type": "integer"
+              }
+            }
+          },
+          "expanded_access_info": {
+            "properties": {
+              "expanded_access_type_individual": {
+                "type": "keyword"
+              },
+              "expanded_access_type_intermediate": {
+                "type": "keyword"
+              },
+              "expanded_access_type_treatment": {
+                "type": "keyword"
+              }
+            }
+          },
+          "firstreceived_date": {
+            "properties": {
+              "attributes": {
+                "properties": {
+                  "type": {
+                    "type": "keyword"
+                  }
+                }
+              },
+              "raw": {
+                "type": "keyword"
+              },
+              "value": {
+                "type": "date"
+              }
+            }
+          },
+          "has_expanded_access": {
+            "type": "keyword"
+          },
+          "id_info": {
+            "properties": {
+              "nct_alias": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              },
+              "nct_id": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              },
+              "org_study_id": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              },
+              "secondary_id": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              }
+            }
+          },
+          "intervention": {
+            "properties": {
+              "arm_group_label": {
+                "type": "keyword"
+              },
+              "description": {
+                "type": "text",
+                "analyzer": "default_analyzer"
+              },
+              "intervention_name": {
+                "type": "text",
+                "analyzer": "default_analyzer"
+              },
+              "intervention_type": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              },
+              "other_name": {
+                "type": "keyword"
+              }
+            }
+          },
+          "intervention_browse": {
+            "properties": {
+              "mesh_term": {
+                "type": "text",
+                "fields": {
+                  "keyword": {
+                    "type": "keyword",
+                    "normalizer": "keyword_normalizer_lowercase"
+                  }
+                }
+              }
+            }
+          },
+          "keyword": {
+            "type": "text",
+            "analyzer": "default_analyzer"
+          },
+          "last_known_status": {
+            "type": "keyword",
+            "normalizer": "keyword_normalizer_lowercase"
+          },
+          "last_update_posted": {
+            "properties": {
+              "attributes": {
+                "properties": {
+                  "type": {
+                    "type": "keyword"
+                  }
+                }
+              },
+              "raw": {
+                "type": "keyword"
+              },
+              "value": {
+                "type": "date"
+              }
+            }
+          },
+          "last_update_submitted": {
+            "properties": {
+              "attributes": {
+                "properties": {
+                  "type": {
+                    "type": "keyword"
+                  }
+                }
+              },
+              "raw": {
+                "type": "keyword"
+              },
+              "value": {
+                "type": "date"
+              }
+            }
+          },
+          "last_update_submitted_qc": {
+            "properties": {
+              "attributes": {
+                "properties": {
+                  "type": {
+                    "type": "keyword"
+                  }
+                }
+              },
+              "raw": {
+                "type": "keyword"
+              },
+              "value": {
+                "type": "date"
+              }
+            }
+          },
+          "lastchanged_date": {
+            "properties": {
+              "values": {
+                "type": "text",
+                "fields": {
+                  "keyword": {
+                    "type": "keyword"
+                  },
+                  "value": {
+                    "type": "date"
+                  }
+                }
+              }
+            }
+          },
+          "link": {
+            "properties": {
+              "description": {
+                "type": "text",
+                "index": false
+              },
+              "url": {
+                "type": "text",
+                "index": false
+              }
+            }
+          },
+          "location": {
+            "properties": {
+              "contact": {
+                "properties": {
+                  "auth0_id": {
+                    "type": "keyword"
+                  },
+                  "degrees": {
+                    "type": "keyword"
+                  },
+                  "email": {
+                    "type": "keyword",
+                    "normalizer": "keyword_normalizer_lowercase"
+                  },
+                  "first_name": {
+                    "type": "keyword",
+                    "normalizer": "keyword_normalizer_lowercase"
+                  },
+                  "last_name": {
+                    "type": "keyword",
+                    "normalizer": "keyword_normalizer_lowercase"
+                  },
+                  "middle_name": {
+                    "type": "keyword",
+                    "normalizer": "keyword_normalizer_lowercase"
+                  },
+                  "phone": {
+                    "type": "keyword"
+                  },
+                  "phone_ext": {
+                    "type": "keyword"
+                  },
+                  "title": {
+                    "type": "keyword",
+                    "normalizer": "keyword_normalizer_lowercase"
+                  }
+                }
+              },
+              "contact_backup": {
+                "properties": {
+                  "auth0_id": {
+                    "type": "keyword"
+                  },
+                  "degrees": {
+                    "type": "keyword"
+                  },
+                  "email": {
+                    "type": "keyword",
+                    "normalizer": "keyword_normalizer_lowercase"
+                  },
+                  "first_name": {
+                    "type": "keyword",
+                    "normalizer": "keyword_normalizer_lowercase"
+                  },
+                  "last_name": {
+                    "type": "keyword",
+                    "normalizer": "keyword_normalizer_lowercase"
+                  },
+                  "middle_name": {
+                    "type": "keyword",
+                    "normalizer": "keyword_normalizer_lowercase"
+                  },
+                  "phone": {
+                    "type": "keyword"
+                  },
+                  "phone_ext": {
+                    "type": "keyword"
+                  },
+                  "title": {
+                    "type": "keyword",
+                    "normalizer": "keyword_normalizer_lowercase"
+                  }
+                }
+              },
+              "facility": {
+                "properties": {
+                  "address": {
+                    "properties": {
+                      "address_extra": {
+                        "type": "keyword",
+                        "normalizer": "keyword_normalizer_lowercase"
+                      },
+                      "city": {
+                        "type": "keyword",
+                        "normalizer": "keyword_normalizer_lowercase"
+                      },
+                      "country": {
+                        "type": "keyword",
+                        "normalizer": "keyword_normalizer_lowercase"
+                      },
+                      "country_code": {
+                        "type": "keyword",
+                        "normalizer": "keyword_normalizer_lowercase"
+                      },
+                      "formatted_address": {
+                        "type": "keyword",
+                        "normalizer": "keyword_normalizer_lowercase"
+                      },
+                      "state": {
+                        "type": "keyword",
+                        "normalizer": "keyword_normalizer_lowercase"
+                      },
+                      "street_address": {
+                        "type": "keyword",
+                        "normalizer": "keyword_normalizer_lowercase"
+                      },
+                      "zip": {
+                        "type": "keyword",
+                        "normalizer": "keyword_normalizer_lowercase"
+                      }
+                    }
+                  },
+                  "antidote_geo": {
+                    "type": "geo_point"
+                  },
+                  "antidote_resolution": {
+                    "type": "keyword",
+                    "normalizer": "keyword_normalizer_lowercase"
+                  },
+                  "name": {
+                    "type": "text",
+                    "fields": {
+                      "keyword": {
+                        "type": "keyword",
+                        "normalizer": "keyword_normalizer_lowercase"
+                      }
+                    }
+                  }
+                }
+              },
+              "group_id": {
+                "type": "keyword"
+              },
+              "investigator": {
+                "properties": {
+                  "affiliation": {
+                    "type": "text",
+                    "fields": {
+                      "keyword": {
+                        "type": "keyword",
+                        "normalizer": "keyword_normalizer_lowercase"
+                      }
+                    }
+                  },
+                  "degrees": {
+                    "type": "keyword"
+                  },
+                  "email": {
+                    "type": "keyword",
+                    "normalizer": "keyword_normalizer_lowercase"
+                  },
+                  "first_name": {
+                    "type": "keyword",
+                    "normalizer": "keyword_normalizer_lowercase"
+                  },
+                  "last_name": {
+                    "type": "keyword",
+                    "normalizer": "keyword_normalizer_lowercase"
+                  },
+                  "middle_name": {
+                    "type": "keyword",
+                    "normalizer": "keyword_normalizer_lowercase"
+                  },
+                  "role": {
+                    "type": "keyword",
+                    "normalizer": "keyword_normalizer_lowercase"
+                  }
+                }
+              },
+              "irb_approval_type": {
+                "type": "keyword"
+              },
+              "is_active": {
+                "type": "boolean"
+              },
+              "parent_group_id": {
+                "type": "keyword"
+              },
+              "site_code": {
+                "type": "keyword"
+              },
+              "site_id": {
+                "type": "keyword"
+              },
+              "site_type": {
+                "type": "keyword"
+              },
+              "status": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              },
+              "supported_languages": {
+                "type": "keyword"
+              }
+            }
+          },
+          "location_countries": {
+            "properties": {
+              "country": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              }
+            }
+          },
+          "match": {
+            "properties": {
+              "annotation_filepath": {
+                "type": "text",
+                "fields": {
+                  "keyword": {
+                    "type": "keyword",
+                    "ignore_above": 256
+                  }
+                }
+              },
+              "antidote_last_updated": {
+                "type": "date"
+              },
+              "patient_conditions": {
+                "type": "nested",
+                "properties": {
+                  "code": {
+                    "type": "keyword"
+                  },
+                  "cui": {
+                    "type": "keyword"
+                  },
+                  "ontology": {
+                    "type": "keyword"
+                  }
+                }
+              },
+              "premium": {
+                "type": "boolean"
+              },
+              "propositions": {
+                "type": "nested",
+                "properties": {
+                  "inferred": {
+                    "type": "float"
+                  },
+                  "numeric_answers": {
+                    "properties": {
+                      "max": {
+                        "type": "double"
+                      },
+                      "min": {
+                        "type": "double"
+                      }
+                    }
+                  },
+                  "string_answers": {
+                    "type": "keyword"
+                  },
+                  "value": {
+                    "type": "keyword"
+                  }
+                }
+              },
+              "query": {
+                "type": "percolator"
+              },
+              "trial_conditions": {
+                "type": "nested",
+                "properties": {
+                  "code": {
+                    "type": "keyword"
+                  },
+                  "cui": {
+                    "type": "keyword"
+                  },
+                  "ontology": {
+                    "type": "keyword"
+                  }
+                }
+              },
+              "updated_at": {
+                "type": "date"
+              },
+              "updated_by": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              },
+              "uses_annotation": {
+                "type": "boolean"
+              }
+            }
+          },
+          "number_of_arms": {
+            "type": "integer"
+          },
+          "number_of_groups": {
+            "type": "integer"
+          },
+          "official_title": {
+            "type": "keyword"
+          },
+          "other_outcome": {
+            "properties": {
+              "description": {
+                "type": "text",
+                "analyzer": "default_analyzer"
+              },
+              "measure": {
+                "type": "text",
+                "analyzer": "default_analyzer"
+              },
+              "time_frame": {
+                "type": "text"
+              }
+            }
+          },
+          "overall_contact": {
+            "properties": {
+              "auth0_id": {
+                "type": "keyword"
+              },
+              "degrees": {
+                "type": "keyword"
+              },
+              "email": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              },
+              "first_name": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              },
+              "last_name": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              },
+              "middle_name": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              },
+              "phone": {
+                "type": "keyword"
+              },
+              "phone_ext": {
+                "type": "keyword"
+              },
+              "title": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              }
+            }
+          },
+          "overall_contact_backup": {
+            "properties": {
+              "auth0_id": {
+                "type": "keyword"
+              },
+              "degrees": {
+                "type": "keyword"
+              },
+              "email": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              },
+              "first_name": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              },
+              "last_name": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              },
+              "middle_name": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              },
+              "phone": {
+                "type": "keyword"
+              },
+              "phone_ext": {
+                "type": "keyword"
+              },
+              "title": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              }
+            }
+          },
+          "overall_official": {
+            "properties": {
+              "affiliation": {
+                "type": "text",
+                "fields": {
+                  "keyword": {
+                    "type": "keyword",
+                    "normalizer": "keyword_normalizer_lowercase"
+                  }
+                }
+              },
+              "degrees": {
+                "type": "keyword"
+              },
+              "email": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              },
+              "first_name": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              },
+              "last_name": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              },
+              "middle_name": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              },
+              "role": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              }
+            }
+          },
+          "overall_status": {
+            "type": "keyword",
+            "normalizer": "keyword_normalizer_lowercase"
+          },
+          "oversight_info": {
+            "properties": {
+              "has_dmc": {
+                "type": "keyword"
+              },
+              "is_fda_regulated_device": {
+                "type": "keyword"
+              },
+              "is_fda_regulated_drug": {
+                "type": "keyword"
+              },
+              "is_ppsd": {
+                "type": "keyword"
+              },
+              "is_unapproved_device": {
+                "type": "keyword"
+              },
+              "is_us_export": {
+                "type": "keyword"
+              }
+            }
+          },
+          "patient_attributes": {
+            "type": "nested",
+            "properties": {
+              "code": {
+                "type": "keyword"
+              },
+              "date": {
+                "type": "date"
+              },
+              "ontology": {
+                "type": "keyword"
+              },
+              "qty": {
+                "type": "double"
+              },
+              "tense": {
+                "type": "keyword"
+              },
+              "value": {
+                "type": "keyword"
+              }
+            }
+          },
+          "patient_data": {
+            "properties": {
+              "ipd_access_criteria": {
+                "type": "keyword"
+              },
+              "ipd_description": {
+                "type": "keyword"
+              },
+              "ipd_info_type": {
+                "type": "keyword"
+              },
+              "ipd_time_frame": {
+                "type": "keyword"
+              },
+              "ipd_url": {
+                "type": "keyword"
+              },
+              "sharing_ipd": {
+                "type": "keyword"
+              }
+            }
+          },
+          "pending_results": {
+            "properties": {
+              "returned": {
+                "properties": {
+                  "attributes": {
+                    "properties": {
+                      "type": {
+                        "type": "keyword"
+                      }
+                    }
+                  },
+                  "raw": {
+                    "type": "keyword"
+                  },
+                  "value": {
+                    "type": "date"
+                  }
+                }
+              },
+              "submission_canceled": {
+                "properties": {
+                  "attributes": {
+                    "properties": {
+                      "type": {
+                        "type": "keyword"
+                      }
+                    }
+                  },
+                  "raw": {
+                    "type": "keyword"
+                  },
+                  "value": {
+                    "type": "date"
+                  }
+                }
+              },
+              "submitted": {
+                "properties": {
+                  "attributes": {
+                    "properties": {
+                      "type": {
+                        "type": "keyword"
+                      }
+                    }
+                  },
+                  "raw": {
+                    "type": "keyword"
+                  },
+                  "value": {
+                    "type": "date"
+                  }
+                }
+              }
+            }
+          },
+          "phase": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              }
+            },
+            "analyzer": "index_trial_phase",
+            "search_analyzer": "search_trial_phase"
+          },
+          "primary_completion_date": {
+            "properties": {
+              "attributes": {
+                "properties": {
+                  "type": {
+                    "type": "keyword"
+                  }
+                }
+              },
+              "raw": {
+                "type": "keyword"
+              },
+              "value": {
+                "type": "date"
+              }
+            }
+          },
+          "primary_outcome": {
+            "properties": {
+              "description": {
+                "type": "text",
+                "analyzer": "default_analyzer"
+              },
+              "measure": {
+                "type": "text",
+                "analyzer": "default_analyzer"
+              },
+              "time_frame": {
+                "type": "text"
+              }
+            }
+          },
+          "provided_document_section": {
+            "properties": {
+              "provided_document": {
+                "properties": {
+                  "document_date": {
+                    "type": "date"
+                  },
+                  "document_has_icf": {
+                    "type": "keyword"
+                  },
+                  "document_has_protocol": {
+                    "type": "keyword"
+                  },
+                  "document_has_sap": {
+                    "type": "keyword"
+                  },
+                  "document_type": {
+                    "type": "keyword"
+                  },
+                  "document_url": {
+                    "type": "keyword"
+                  }
+                }
+              }
+            }
+          },
+          "reference": {
+            "properties": {
+              "PMID": {
+                "type": "text",
+                "index": false
+              },
+              "citation": {
+                "type": "text",
+                "index": false
+              }
+            }
+          },
+          "removed_countries": {
+            "properties": {
+              "country": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              }
+            }
+          },
+          "required_header": {
+            "properties": {
+              "download_date": {
+                "type": "text"
+              },
+              "link_text": {
+                "type": "text"
+              },
+              "url": {
+                "type": "keyword"
+              }
+            }
+          },
+          "responsible_party": {
+            "properties": {
+              "investigator_affiliation": {
+                "type": "keyword"
+              },
+              "investigator_full_name": {
+                "type": "keyword"
+              },
+              "investigator_title": {
+                "type": "keyword"
+              },
+              "name_title": {
+                "type": "keyword"
+              },
+              "organization": {
+                "type": "keyword"
+              },
+              "responsible_party_type": {
+                "type": "keyword"
+              }
+            }
+          },
+          "results_first_posted": {
+            "properties": {
+              "attributes": {
+                "properties": {
+                  "type": {
+                    "type": "keyword"
+                  }
+                }
+              },
+              "raw": {
+                "type": "keyword"
+              },
+              "value": {
+                "type": "date"
+              }
+            }
+          },
+          "results_first_submitted": {
+            "properties": {
+              "attributes": {
+                "properties": {
+                  "type": {
+                    "type": "keyword"
+                  }
+                }
+              },
+              "raw": {
+                "type": "keyword"
+              },
+              "value": {
+                "type": "date"
+              }
+            }
+          },
+          "results_first_submitted_qc": {
+            "properties": {
+              "attributes": {
+                "properties": {
+                  "type": {
+                    "type": "keyword"
+                  }
+                }
+              },
+              "raw": {
+                "type": "keyword"
+              },
+              "value": {
+                "type": "date"
+              }
+            }
+          },
+          "results_reference": {
+            "properties": {
+              "PMID": {
+                "type": "text",
+                "index": false
+              },
+              "citation": {
+                "type": "text",
+                "index": false
+              }
+            }
+          },
+          "secondary_outcome": {
+            "properties": {
+              "description": {
+                "type": "text",
+                "analyzer": "default_analyzer"
+              },
+              "measure": {
+                "type": "text",
+                "analyzer": "default_analyzer"
+              },
+              "time_frame": {
+                "type": "text"
+              }
+            }
+          },
+          "sites": {
+            "properties": {
+              "location": {
+                "type": "nested",
+                "properties": {
+                  "contact": {
+                    "properties": {
+                      "auth0_id": {
+                        "type": "keyword"
+                      },
+                      "degrees": {
+                        "type": "keyword"
+                      },
+                      "email": {
+                        "type": "keyword",
+                        "normalizer": "keyword_normalizer_lowercase"
+                      },
+                      "first_name": {
+                        "type": "keyword",
+                        "normalizer": "keyword_normalizer_lowercase"
+                      },
+                      "last_name": {
+                        "type": "keyword",
+                        "normalizer": "keyword_normalizer_lowercase"
+                      },
+                      "middle_name": {
+                        "type": "keyword",
+                        "normalizer": "keyword_normalizer_lowercase"
+                      },
+                      "phone": {
+                        "type": "keyword"
+                      },
+                      "phone_ext": {
+                        "type": "keyword"
+                      },
+                      "title": {
+                        "type": "keyword",
+                        "normalizer": "keyword_normalizer_lowercase"
+                      }
+                    }
+                  },
+                  "contact_backup": {
+                    "properties": {
+                      "auth0_id": {
+                        "type": "keyword"
+                      },
+                      "degrees": {
+                        "type": "keyword"
+                      },
+                      "email": {
+                        "type": "keyword",
+                        "normalizer": "keyword_normalizer_lowercase"
+                      },
+                      "first_name": {
+                        "type": "keyword",
+                        "normalizer": "keyword_normalizer_lowercase"
+                      },
+                      "last_name": {
+                        "type": "keyword",
+                        "normalizer": "keyword_normalizer_lowercase"
+                      },
+                      "middle_name": {
+                        "type": "keyword",
+                        "normalizer": "keyword_normalizer_lowercase"
+                      },
+                      "phone": {
+                        "type": "keyword"
+                      },
+                      "phone_ext": {
+                        "type": "keyword"
+                      },
+                      "title": {
+                        "type": "keyword",
+                        "normalizer": "keyword_normalizer_lowercase"
+                      }
+                    }
+                  },
+                  "facility": {
+                    "properties": {
+                      "address": {
+                        "properties": {
+                          "address_extra": {
+                            "type": "keyword",
+                            "normalizer": "keyword_normalizer_lowercase"
+                          },
+                          "city": {
+                            "type": "keyword",
+                            "normalizer": "keyword_normalizer_lowercase"
+                          },
+                          "country": {
+                            "type": "keyword",
+                            "normalizer": "keyword_normalizer_lowercase"
+                          },
+                          "country_code": {
+                            "type": "keyword",
+                            "normalizer": "keyword_normalizer_lowercase"
+                          },
+                          "formatted_address": {
+                            "type": "keyword",
+                            "normalizer": "keyword_normalizer_lowercase"
+                          },
+                          "state": {
+                            "type": "keyword",
+                            "normalizer": "keyword_normalizer_lowercase"
+                          },
+                          "street_address": {
+                            "type": "keyword",
+                            "normalizer": "keyword_normalizer_lowercase"
+                          },
+                          "zip": {
+                            "type": "keyword",
+                            "normalizer": "keyword_normalizer_lowercase"
+                          }
+                        }
+                      },
+                      "antidote_geo": {
+                        "type": "geo_point"
+                      },
+                      "antidote_resolution": {
+                        "type": "keyword",
+                        "normalizer": "keyword_normalizer_lowercase"
+                      },
+                      "name": {
+                        "type": "text",
+                        "fields": {
+                          "keyword": {
+                            "type": "keyword",
+                            "normalizer": "keyword_normalizer_lowercase"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "group_id": {
+                    "type": "keyword"
+                  },
+                  "investigator": {
+                    "properties": {
+                      "affiliation": {
+                        "type": "text",
+                        "fields": {
+                          "keyword": {
+                            "type": "keyword",
+                            "normalizer": "keyword_normalizer_lowercase"
+                          }
+                        }
+                      },
+                      "degrees": {
+                        "type": "keyword"
+                      },
+                      "email": {
+                        "type": "keyword",
+                        "normalizer": "keyword_normalizer_lowercase"
+                      },
+                      "first_name": {
+                        "type": "keyword",
+                        "normalizer": "keyword_normalizer_lowercase"
+                      },
+                      "last_name": {
+                        "type": "keyword",
+                        "normalizer": "keyword_normalizer_lowercase"
+                      },
+                      "middle_name": {
+                        "type": "keyword",
+                        "normalizer": "keyword_normalizer_lowercase"
+                      },
+                      "role": {
+                        "type": "keyword",
+                        "normalizer": "keyword_normalizer_lowercase"
+                      }
+                    }
+                  },
+                  "irb_approval_type": {
+                    "type": "keyword"
+                  },
+                  "is_active": {
+                    "type": "boolean"
+                  },
+                  "parent_group_id": {
+                    "type": "keyword"
+                  },
+                  "site_code": {
+                    "type": "keyword"
+                  },
+                  "site_id": {
+                    "type": "keyword"
+                  },
+                  "site_type": {
+                    "type": "keyword"
+                  },
+                  "status": {
+                    "type": "keyword",
+                    "normalizer": "keyword_normalizer_lowercase"
+                  },
+                  "supported_languages": {
+                    "type": "keyword"
+                  }
+                }
+              },
+              "updated_at": {
+                "type": "date"
+              },
+              "updated_by": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              }
+            }
+          },
+          "source": {
+            "type": "keyword"
+          },
+          "sponsors": {
+            "properties": {
+              "collaborator": {
+                "properties": {
+                  "agency": {
+                    "type": "text",
+                    "fields": {
+                      "keyword": {
+                        "type": "keyword",
+                        "normalizer": "keyword_normalizer_lowercase"
+                      }
+                    }
+                  },
+                  "agency_class": {
+                    "type": "keyword",
+                    "normalizer": "keyword_normalizer_lowercase"
+                  }
+                }
+              },
+              "lead_sponsor": {
+                "properties": {
+                  "agency": {
+                    "type": "text",
+                    "fields": {
+                      "keyword": {
+                        "type": "keyword",
+                        "normalizer": "keyword_normalizer_lowercase"
+                      }
+                    }
+                  },
+                  "agency_class": {
+                    "type": "keyword",
+                    "normalizer": "keyword_normalizer_lowercase"
+                  }
+                }
+              }
+            }
+          },
+          "start_date": {
+            "properties": {
+              "attributes": {
+                "properties": {
+                  "type": {
+                    "type": "keyword"
+                  }
+                }
+              },
+              "raw": {
+                "type": "keyword"
+              },
+              "value": {
+                "type": "date"
+              }
+            }
+          },
+          "status_category": {
+            "type": "keyword",
+            "normalizer": "keyword_normalizer_lowercase"
+          },
+          "study_design": {
+            "type": "text"
+          },
+          "study_design_info": {
+            "properties": {
+              "allocation": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              },
+              "intervention_model": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              },
+              "intervention_model_description": {
+                "type": "text"
+              },
+              "masking": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              },
+              "masking_description": {
+                "type": "text"
+              },
+              "observational_model": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              },
+              "primary_purpose": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              },
+              "time_perspective": {
+                "type": "keyword",
+                "normalizer": "keyword_normalizer_lowercase"
+              }
+            }
+          },
+          "study_docs": {
+            "properties": {
+              "study_doc": {
+                "properties": {
+                  "doc_comment": {
+                    "type": "text"
+                  },
+                  "doc_id": {
+                    "type": "keyword"
+                  },
+                  "doc_type": {
+                    "type": "keyword"
+                  },
+                  "doc_url": {
+                    "type": "keyword"
+                  }
+                }
+              }
+            }
+          },
+          "study_first_posted": {
+            "properties": {
+              "attributes": {
+                "properties": {
+                  "type": {
+                    "type": "keyword"
+                  }
+                }
+              },
+              "raw": {
+                "type": "keyword"
+              },
+              "value": {
+                "type": "date"
+              }
+            }
+          },
+          "study_first_submitted": {
+            "properties": {
+              "attributes": {
+                "properties": {
+                  "type": {
+                    "type": "keyword"
+                  }
+                }
+              },
+              "raw": {
+                "type": "keyword"
+              },
+              "value": {
+                "type": "date"
+              }
+            }
+          },
+          "study_first_submitted_qc": {
+            "properties": {
+              "attributes": {
+                "properties": {
+                  "type": {
+                    "type": "keyword"
+                  }
+                }
+              },
+              "raw": {
+                "type": "keyword"
+              },
+              "value": {
+                "type": "date"
+              }
+            }
+          },
+          "study_type": {
+            "type": "keyword",
+            "normalizer": "keyword_normalizer_lowercase"
+          },
+          "target_duration": {
+            "type": "keyword"
+          },
+          "updated_at": {
+            "type": "date"
+          },
+          "updated_by": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "verification_date": {
+            "properties": {
+              "attributes": {
+                "properties": {
+                  "type": {
+                    "type": "keyword"
+                  }
+                }
+              },
+              "raw": {
+                "type": "keyword"
+              },
+              "value": {
+                "type": "date"
+              }
+            }
+          },
+          "why_stopped": {
+            "type": "keyword"
+          }
+        }
+      }
+    }
+  }
+}

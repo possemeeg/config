@@ -1,0 +1,7 @@
+topic_name: patient-events
+payload:
+  data:
+    object_type: profile
+    action: created
+    object_id: cf5331be-8b15-5512-80e7-ebef3934a54d
+

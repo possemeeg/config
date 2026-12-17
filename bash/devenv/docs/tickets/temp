@@ -1,0 +1,1870 @@
+view: premium_v2_cached_universe_names {
+# cache table to load universe names via Looker's auto-suggest
+  derived_table: {
+    sql:
+      SELECT
+        distinct description
+      FROM
+        premium_v2.universes
+    ;;
+    indexes: ["description"]
+    sql_trigger_value: select date_trunc('hour', now());;
+  }
+
+  dimension: universe_description {
+    sql:  ${TABLE}.description ;;
+  }
+}
+
+view: premium_v2_cached_universe_contracts {
+# cache table to load universe contracts via Looker's auto-suggest
+  derived_table: {
+    sql:
+      SELECT
+        distinct contract
+      FROM
+        premium_v2.universes
+      WHERE contract is not null
+    ;;
+    indexes: ["contract"]
+    sql_trigger_value: select date_trunc('hour', now());;
+  }
+
+  dimension: universe_contract {
+    sql:  ${TABLE}.contract ;;
+  }
+}
+
+view: premium_v2_cached_universe_contracts_labs {
+# cache table to load universe labs contracts via Looker's auto-suggest
+  derived_table: {
+    sql:
+      SELECT
+        distinct contract
+      FROM
+        premium_v2.universes
+      WHERE contract is not null
+      AND id IN (SELECT id universe_id FROM premiumstep inner join premiumcomponent pc on pc.step_id = ps.id where pc.type = 'pwn_lab')
+    ;;
+    indexes: ["contract"]
+    sql_trigger_value: select date_trunc('hour', now());;
+  }
+
+  dimension: universe_contract {
+    sql:  ${TABLE}.contract ;;
+  }
+}
+
+view: premium_v2_profiles {
+  label: "(Beta) Premium Profiles"
+  derived_table: {
+    sql:SELECT
+        profiles.profile_id as profile_id,
+        profiles.short_id as short_id,
+        profiles.universe_id as universe_id,
+        profiles.antidote_staff as antidote_staff,
+        universes.agency as agency,
+        universes.contract as contract,
+        universes.description as description,
+        profiles.age as age,
+        profiles.sex as sex,
+        profiles.eligibility as eligibility,
+        profiles.initial_eligibility as initial_eligibility,
+        profiles.latitude as latitude,
+        profiles.longitude as longitude,
+        profiles.created_at as created_at,
+        profiles.first_name,
+        profiles.last_name,
+        profiles.dob,
+        profiles.email,
+        lab_view.order_status as lab_order_status,
+        lab_view.eosinophil_value as eosinophil_value,
+        lab_view.eosinophil_taken_at as eosinophil_taken_at,
+        lab_view.lab_pending as lab_pending,
+        lab_view.lab_complete as lab_complete,
+        lab_view.lab_passed as lab_passed
+      FROM
+        premium_v2.profiles AS profiles
+      JOIN
+        premium_v2.universes AS universes
+      ON
+        profiles.universe_id = universes.id
+      LEFT JOIN
+        premium_v2.view_profile_lab AS lab_view
+      ON lab_view.profile_id = profiles.profile_id
+      WHERE profiles.antidote_staff is false
+            ;;
+  }
+  dimension: short_id {
+    label: "Patient Id"
+    sql: ${TABLE}.short_id ;;
+  }
+  dimension: universe_id {
+    group_label: "Prescreeners"
+    description: "Universe ID"
+    type: string
+    sql: ${TABLE}.universe_id ;;
+  }
+
+  dimension: universe_agency {
+    group_label: "Prescreeners"
+    description: "Agency"
+    type: string
+    sql: ${TABLE}.agency ;;
+  }
+
+  dimension: universe_contract {
+    group_label: "Prescreeners"
+    description: "Contract"
+    suggest_explore: premium_v2_cached_universe_contracts
+    suggest_dimension: universe_contract
+    type: string
+    sql: ${TABLE}.contract ;;
+  }
+
+  dimension: universe_description {
+    group_label: "Prescreeners"
+    description: "Name / Description"
+    type: string
+    suggest_explore: premium_v2_cached_universe_names
+    suggest_dimension: universe_description
+    sql: ${TABLE}.description ;;
+  }
+
+  dimension_group: created {
+    group_label: "Patient Profiles"
+    description: "Creation Timeframe"
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.created_at ;;
+  }
+
+  dimension: created_at {
+    group_label: "Patient Profiles"
+    description: "Creation Date"
+    type: date
+    sql: ${TABLE}.created_at ;;
+  }
+
+  dimension: eligibility {
+    group_label: "Patient Profiles"
+    description: "Eligibility"
+    type: string
+    sql:${TABLE}.eligibility ;;
+  }
+
+  dimension: initial_eligibility {
+    group_label: "Patient Profiles"
+    description: "Original pre-screener eligibility"
+    type: string
+    sql:${TABLE}.initial_eligibility ;;
+  }
+
+  dimension: sex {
+    group_label: "Patient Profiles"
+    description: "Sex"
+    type: string
+    sql:${TABLE}.sex ;;
+  }
+
+  dimension: age {
+    group_label: "Patient Profiles"
+    description: "Age"
+    type: number
+    sql: ${TABLE}.age ;;
+  }
+
+  dimension: first_name {
+    group_label: "Patient Profiles"
+    description: "First Name"
+    sql: ${TABLE}.first_name ;;
+    type: string
+  }
+
+  dimension: last_name {
+    group_label: "Patient Profiles"
+    description: "Last Name"
+    sql: ${TABLE}.last_name ;;
+    type: string
+  }
+
+  dimension: email {
+    group_label: "Patient Profiles"
+    description: "Email"
+    sql: ${TABLE}.email ;;
+    type: string
+  }
+
+  dimension: age_tiers {
+    description: "Age tiers"
+    group_label: "Patient Profiles"
+    type: tier
+    tiers: [0,10,20,30,40,50,60,70,80,90]
+    style: integer
+    sql: ${TABLE}.age;;
+  }
+
+  dimension: location  {
+    group_label: "Patient Profiles"
+    description: "Location"
+    type: location
+    sql_latitude: ${TABLE}.latitude;;
+    sql_longitude: ${TABLE}.longitude ;;
+  }
+
+  dimension: antidote_staff {
+    group_label: "Patient Profiles"
+    description: "Antidote staff"
+    type: yesno
+    sql: ${TABLE}.antidote_staff ;;
+  }
+
+  dimension: lab_order_status {
+    group_label: "Lab"
+    description: "Lab Order Status"
+    type: string
+    sql: ${TABLE}.lab_order_status ;;
+  }
+
+  dimension: eosinophil_value {
+    group_label: "Lab"
+    description: "Eosinophil Value"
+    type: number
+    sql: ${TABLE}.eosinophil_value ;;
+  }
+
+  dimension_group: eosinophil_taken_at {
+    type: time
+    timeframes: [date, week, month, year]
+    sql: ${TABLE}.eosinophil_taken_at ;;
+  }
+
+  dimension: lab_pending {
+    sql: ${TABLE}.lab_pending ;;
+  }
+
+  dimension: lab_complete {
+    sql: ${TABLE}.lab_complete ;;
+  }
+
+  dimension: lab_failed {
+    sql: ${TABLE}.lab_failed ;;
+  }
+
+  dimension: lab_passed {
+    sql: ${TABLE}.lab_passed ;;
+  }
+
+  measure: first_patient {
+    description: "First patient"
+    type: date_time
+    sql: MIN(${TABLE}.created_at);;
+  }
+
+  measure: last_patient {
+    description: "Last patient"
+    type: date_time
+    sql: MAX(${TABLE}.created_at) ;;
+  }
+
+  measure: count_distinct_profile {
+    description: "Count distinct profiles"
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+  }
+
+  measure: eosinophil_median {
+    description: "Eosinophil Median"
+    type: median
+    sql: ${TABLE}.eosinophil_value;;
+    drill_fields: [user_details*]
+  }
+
+  measure: total {
+    type: count
+    drill_fields: [user_details*]
+  }
+
+  measure: total_lab_pending {
+    description: "Total lab pending"
+    filters: {
+      field: lab_pending
+      value: "true"
+    }
+    type: count
+    drill_fields: [user_details*]
+    }
+
+  measure: total_lab_complete {
+    description: "Total lab complete"
+    filters: {
+      field: lab_complete
+      value: "true"
+    }
+    type: count
+    drill_fields: [user_details*]
+  }
+
+  measure: total_lab_passed {
+    description: "Total lab passed"
+    filters: {
+      field: lab_passed
+      value: "true"
+    }
+    type: count
+    drill_fields: [user_details*]
+  }
+
+  measure: total_lab_failed {
+    description: "Total lab failed"
+    filters: {
+      field: lab_passed
+      value: "false"
+    }
+    type: count
+    drill_fields: [user_details*]
+  }
+
+  set: user_details {
+    fields: [short_id, first_name, last_name]
+  }
+
+}
+
+view: premium_v2_attribution {
+  label: "(Beta) Premium Attribution"
+  derived_table: {
+    sql:SELECT
+        profiles.profile_id as profile_id,
+        profiles.universe_id as universe_id,
+        profiles.created_at as created_at,
+        profiles.antidote_staff as antidote_staff,
+        universes.agency as agency,
+        universes.contract as contract,
+        universes.description as description,
+        profiles.eligibility as eligibility,
+        profiles.utm_source as utm_source,
+        profiles.utm_campaign as utm_campaign,
+        profiles.utm_medium as utm_medium,
+        profiles.utm_content as utm_content,
+        profiles.http_referrer as http_referrer
+      FROM
+        premium_v2.profiles AS profiles
+      JOIN
+        premium_v2.universes AS universes
+      ON
+        profiles.universe_id = universes.id
+      WHERE antidote_staff is false
+            ;;
+  }
+
+  # Define your dimensions and measures here, like this:
+  dimension: universe_id {
+    group_label: "Prescreeners"
+    description: "Universe ID"
+    type: string
+    sql: ${TABLE}.universe_id ;;
+  }
+
+  dimension: universe_agency {
+    group_label: "Prescreeners"
+    description: "Agency"
+    type: string
+    sql: ${TABLE}.agency ;;
+  }
+
+  dimension: universe_contract {
+    group_label: "Prescreeners"
+    description: "Contract"
+    type: string
+    suggest_explore: premium_v2_cached_universe_contracts
+    suggest_dimension: universe_contract
+    sql: ${TABLE}.contract ;;
+  }
+
+  dimension: universe_description {
+    group_label: "Prescreeners"
+    description: "Name / Description"
+    type: string
+    suggest_explore: premium_v2_cached_universe_names
+    suggest_dimension: universe_description
+    sql: ${TABLE}.description ;;
+  }
+
+  dimension: eligibility {
+    group_label: "Patient Profiles"
+    description: "Initial eligibility"
+    type: string
+    sql:${TABLE}.eligibility ;;
+  }
+
+  dimension: utm_source {
+    group_label: "Attribution"
+    description: "UTM Source"
+    type: string
+    sql: ${TABLE}.utm_source ;;
+  }
+
+  dimension: utm_campaign {
+    group_label: "Attribution"
+    description: "UTM Campaign"
+    type: string
+    sql: ${TABLE}.utm_campaign ;;
+  }
+
+  dimension: utm_medium {
+    group_label: "Attribution"
+    description: "UTM Medium"
+    type: string
+    sql: ${TABLE}.utm_medium ;;
+  }
+
+  dimension: utm_content {
+    group_label: "Attribution"
+    description: "UTM Content"
+    type: string
+    sql: ${TABLE}.utm_content ;;
+  }
+
+  dimension: http_referrer {
+    group_label: "Attribution"
+    description: "Referrer"
+    type: string
+    sql: ${TABLE}.http_referrer ;;
+  }
+
+  dimension_group: created {
+    group_label: "Profiles"
+    description: "Timeframe"
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.created_at ;;
+  }
+
+  measure: count_distinct_profile {
+    description: "Count distinct profiles"
+    html: {% if value > 10%} <font color='red'>{{rendered_value}}</font>{% else %}<font color='green'>{{rendered_value}}</font>{% endif %} ;;
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+  }
+
+  measure: count_distinct_el_profile {
+    description: "Count distinct eligible profiles"
+    type: count_distinct
+    filters: {
+      field: eligibility
+      value: "eligible"
+    }
+    sql:  ${TABLE}.profile_id ;;
+  }
+
+}
+
+view: premium_v2_piis {
+  label: "(Beta) Premium PIIs"
+  derived_table: {
+    sql:SELECT
+        profiles.profile_id as profile_id,
+        profiles.universe_id as universe_id,
+        universes.agency as agency,
+        universes.contract as contract,
+        universes.description as description,
+        substring(profiles.preferred_language,1,2) as preferred_language,
+        profiles.first_name,
+        profiles.last_name,
+        profiles.dob,
+        profiles.email
+      FROM
+        premium_v2.profiles AS profiles
+      JOIN
+        premium_v2.universes AS universes
+      ON
+        profiles.universe_id = universes.id
+            ;;
+  }
+
+  # Define your dimensions and measures here, like this:
+  dimension: universe_id {
+    group_label: "Prescreeners"
+    description: "Universe ID"
+    type: string
+    sql: ${TABLE}.universe_id ;;
+  }
+
+  dimension: universe_agency {
+    group_label: "Prescreeners"
+    description: "Agency"
+    type: string
+    sql: ${TABLE}.agency ;;
+  }
+
+  dimension: universe_contract {
+    group_label: "Prescreeners"
+    description: "Contract"
+    type: string
+    suggest_explore: premium_v2_cached_universe_contracts
+    suggest_dimension: universe_contract
+    sql: ${TABLE}.contract ;;
+  }
+
+  dimension: universe_description {
+    group_label: "Prescreeners"
+    description: "Name / Description"
+    type: string
+    suggest_explore: premium_v2_cached_universe_names
+    suggest_dimension: universe_description
+    sql: ${TABLE}.description ;;
+  }
+
+  dimension: language {
+    group_label: "PIIs"
+    description: "Language"
+    type: string
+    sql: ${TABLE}.preferred_language ;;
+  }
+
+  dimension: first_name {
+    group_label: "PIIs"
+    description: "First name"
+    type: string
+    sql: ${TABLE}.first_name ;;
+  }
+
+  dimension: last_name {
+    group_label: "PIIs"
+    description: "Last name"
+    type: string
+    sql: ${TABLE}.last_name ;;
+  }
+
+  dimension: email {
+    group_label: "PIIs"
+    description: "Email"
+    type: string
+    sql: ${TABLE}.email ;;
+  }
+
+  dimension: dob {
+    group_label: "PIIs"
+    description: "Date of birth"
+    type: date
+    sql: ${TABLE}.dob ;;
+  }
+
+  measure: profile_count {
+    description: "Profile count"
+    type: count_distinct
+    sql: ${TABLE}.profile_id ;;
+  }
+}
+
+
+view: premium_v2_answers {
+  label: "(Beta) Premium Answers"
+  derived_table: {
+    sql:SELECT
+        pa.profile_id as profile_id,
+        profiles.email as email,
+        pa.universe_id as universe_id,
+        universes.description as universe_name,
+        pa.parent_concept_id as parent_concept_id,
+        pa.concept_id as concept_id,
+        concepts.concept_name as concept_name,
+        concepts.question_wording as question_wording,
+        pa.answer as answer,
+        pa.answer_wording as answer_wording,
+        pa.concept_type as concept_type,
+        pa.concept_unit as concept_unit,
+        pa.curated as curated,
+        pa.inferred as inferred,
+        -- pa.hard_coded as hard_coded,
+        pa.question_index as question_index,
+        pa.created_at as created_at
+      FROM
+        premium_v2.answers AS pa
+      JOIN premium_v2.profiles AS profiles
+        ON pa.profile_id = profiles.profile_id
+      JOIN premium_v2.universes as universes
+        ON pa.universe_id = universes.id
+      LEFT JOIN premium_v2.concepts as concepts
+        ON pa.universe_id = concepts.universe_id
+        AND pa.concept_id = concepts.concept_id
+        AND pa.parent_concept_id = concepts.question_id
+      WHERE
+        pa.hard_coded is false;;
+  }
+
+  # Precreeners / Universes
+  dimension: universe_name {
+    group_label: "Prescreeners"
+    description: "Prescreener"
+    type: string
+    sql: ${TABLE}.universe_name ;;
+  }
+
+  dimension: universe_id {
+    group_label: "Prescreeners"
+    description: "Universe ID"
+    type: string
+    sql: ${TABLE}.universe_id ;;
+  }
+
+  # PIIs
+  dimension: email {
+    group_label: "Patient PIIs"
+    description: "Email"
+    type: string
+    sql:  ${TABLE}.email ;;
+  }
+
+  # Qs & As
+  dimension: question_wording {
+    group_label: "Patient Answers"
+    description: "Question"
+    type: string
+    sql: ${TABLE}.question_wording ;;
+  }
+
+  dimension: concept_name {
+    group_label: "Patient Answers"
+    description: "Concept"
+    type: string
+    sql: ${TABLE}.concept_name ;;
+  }
+
+
+  dimension: parent_concept_id {
+    group_label: "Patient Answers"
+    description: "Parent Question ID"
+    type: string
+    sql: ${TABLE}.parent_concept_id ;;
+  }
+
+  dimension: concept_id {
+    group_label: "Patient Answers"
+    description: "Question ID"
+    type: string
+    sql: ${TABLE}.concept_id ;;
+  }
+
+  dimension: answer {
+    group_label: "Patient Answers"
+    description: "Answer (raw)"
+    type: string
+    sql: ${TABLE}.answer ;;
+  }
+
+  dimension: answer_wording {
+    group_label: "Patient Answers"
+    description: "Answer"
+    type: string
+    sql: ${TABLE}.answer_wording ;;
+  }
+
+  dimension: question_index {
+    group_label: "Patient Answers"
+    description: "Question number"
+    type: string
+    sql: ${TABLE}.question_index ;;
+  }
+
+  dimension: profile_id {
+    group_label: "Profiles"
+    description: "Profile ID"
+    type: string
+    sql: ${TABLE}.profile_id ;;
+  }
+
+  dimension: created_at {
+    group_label: "Profiles"
+    description: "Creation Date"
+    type: date
+    sql: ${TABLE}.created_at ;;
+  }
+
+
+  measure: answer_wording_measure {
+    description: "Answer (measure)"
+    type: list
+    list_field: answer_wording
+  }
+
+  measure: profile_count {
+    description: "Profile count"
+    type: count_distinct
+    sql: ${TABLE}.profile_id ;;
+  }
+
+}
+
+view: premium_v2_question_eligibility {
+  derived_table: {
+    sql: SELECT
+            el.profile_id,
+            el.universe_id,
+            universes.description as universe_name,
+            universes.contract as contract,
+            el.concept_id,
+            t.question_index,
+            el.answer,
+            el.eligible_answer,
+            CASE
+              WHEN el.parent_concept_id = el.concept_id THEN concepts.question_wording
+              ELSE concepts.concept_name
+            END as question_wording
+          FROM
+            premium_v2.tmp_universe_questions t
+          JOIN premium_v2.eligibility el
+            ON t.universe_id = el.universe_id
+            AND t.parent_concept_id = el.parent_concept_id
+            AND t.concept_id = el.concept_id
+          JOIN premium_v2.universes as universes
+            ON el.universe_id = universes.id
+          LEFT JOIN premium_v2.concepts as concepts
+            ON el.universe_id = concepts.universe_id
+            AND el.concept_id = concepts.concept_id
+            AND el.parent_concept_id = concepts.question_id
+          ;;
+  }
+
+
+  dimension: universe_id {
+    group_label: "Prescreeners"
+    description: "Universe ID"
+    type: string
+    sql: ${TABLE}.universe_id ;;
+  }
+
+  dimension: universe_name {
+    group_label: "Prescreeners"
+    description: "Prescreener"
+    type: string
+    sql: ${TABLE}.universe_name ;;
+  }
+
+  dimension: universe_contract {
+    group_label: "Prescreeners"
+    description: "Contract"
+    type: string
+    suggest_explore: premium_v2_cached_universe_contracts
+    suggest_dimension: universe_contract
+    sql: ${TABLE}.contract ;;
+  }
+
+  dimension: question_index {
+    group_label: "Questionnaires"
+    label: "Index"
+    type: number
+    sql:  ${TABLE}.question_index ;;
+  }
+  dimension: question_wording {
+    group_label: "Questionnaires"
+    label: "Question"
+    type: string
+    sql: ${TABLE}.question_wording ;;
+  }
+
+  dimension: answer {
+    group_label: "Questionnaires"
+    label: "Answer"
+    type: string
+    sql: ${TABLE}.answer ;;
+  }
+
+  dimension: answer_value {
+    group_label: "Questionnaires"
+    label: "Raw answer"
+    type: string
+    sql: ${TABLE}.answer_value ;;
+  }
+
+  dimension: question_eligible {
+    group_label: "Questionnaires"
+    label: "Question eligible"
+    description: "Eligiblity as determined by the question logic (mainly for any of many or one of many type criteria"
+    type: string
+    sql: ${TABLE}.eligible_answer ;;
+  }
+
+  dimension: profile_id {
+    hidden:  yes
+    type: string
+    sql: ${TABLE}.profile_id ;;
+  }
+
+  measure: count_distinct_profile {
+    description: "Count distinct profiles"
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+  }
+}
+
+view: premium_v2_profile_eligibility {
+  derived_table: {
+    sql:
+        SELECT
+          el.profile_id,
+          el.created_at,
+          el.universe_id,
+          universes.description as universe_name,
+          universes.contract as contract,
+          el.eligible,
+          CASE
+                WHEN el.question_wording_override IS NOT NULL THEN el.question_wording_override
+                WHEN el.parent_concept_id = el.concept_id THEN q.question_wording
+                ELSE q.concept_wording
+              END as question_wording
+        FROM
+          premium_v2.profile_eligibility el
+        LEFT JOIN
+          premium_v2.profiles p
+        ON el.profile_id = p.profile_id
+        LEFT JOIN
+          premium_v2.universes universes
+        ON el.universe_id = universes.id
+        LEFT JOIN premium_v2.questionnaires q
+        ON el.universe_id = q.universe_id
+        AND el.concept_id = q.concept_id
+        AND el.parent_concept_id = q.parent_concept_id
+        WHERE p.antidote_staff is false
+    ;;
+  }
+
+  dimension: universe_id {
+    group_label: "Prescreeners"
+    description: "Universe ID"
+    type: string
+    sql: ${TABLE}.universe_id ;;
+  }
+
+  dimension: universe_name {
+    group_label: "Prescreeners"
+    description: "Prescreener"
+    type: string
+    sql: ${TABLE}.universe_name ;;
+  }
+
+  dimension: universe_contract {
+    group_label: "Prescreeners"
+    description: "Contract"
+    type: string
+    suggest_explore: premium_v2_cached_universe_contracts
+    suggest_dimension: universe_contract
+    sql: ${TABLE}.contract ;;
+  }
+
+  dimension: question_wording {
+    group_label: "Questionnaires"
+    label: "Question"
+    type: string
+    sql: ${TABLE}.question_wording ;;
+  }
+
+  dimension: question_eligible {
+    group_label: "Questionnaires"
+    label: "Question eligible"
+    description: "Eligiblity as determined by the question logic (mainly for any of many or one of many type criteria"
+    type: string
+    sql: ${TABLE}.eligible ;;
+  }
+
+  dimension: profile_id {
+    hidden:  yes
+    type: string
+    sql: ${TABLE}.profile_id ;;
+  }
+
+  dimension: created_at {
+    group_label: "Profiles"
+    description: "Creation Date"
+    type: date
+    sql: ${TABLE}.created_at ;;
+  }
+
+  measure: count_distinct_profile {
+    description: "Count distinct profiles"
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+  }
+}
+
+
+
+
+
+
+view: premium_v2_statuses {
+  label: "(Beta) Premium Statuses (S/E/R)"
+  derived_table: {
+    sql:SELECT
+        steps.profile_id as profile_id,
+        steps.universe_id as universe_id,
+        profiles.created_at as created_at,
+        profiles.eligibility,
+        profiles.initial_eligibility,
+        profiles.antidote_staff as antidote_staff,
+        universes.agency as agency,
+        universes.contract as contract,
+        universes.description as description,
+        steps.last_step as current_step,
+        steps.last_event as raw_current_event,
+        initcap(replace(steps.last_event, '_', ' ')) as current_event,
+        steps.reason as raw_reason,
+        initcap(replace(steps.reason, '_', ' ')) as reason,
+        sites.site_name,
+        lab_view.profile_id IS NOT NULL AS has_lab,
+        lab_view.lab_passed AS lab_passed
+      FROM
+        premium_v2.agg_steps AS steps
+      LEFT JOIN premium_v2.profiles AS profiles
+      ON steps.profile_id = profiles.profile_id
+      JOIN
+        premium_v2.universes AS universes
+      ON
+        steps.universe_id = universes.id
+      LEFT JOIN premium_v2.sites sites
+      ON
+        steps.site_id = sites.site_id
+      LEFT JOIN
+        premium_v2.view_profile_lab AS lab_view
+      ON lab_view.profile_id = profiles.profile_id
+      WHERE profiles.antidote_staff is false
+            ;;
+  }
+
+  # Define your dimensions and measures here, like this:
+  dimension: universe_id {
+    group_label: "Prescreeners"
+    description: "Universe ID"
+    type: string
+    sql: ${TABLE}.universe_id ;;
+  }
+
+  dimension: universe_agency {
+    group_label: "Prescreeners"
+    description: "Agency"
+    type: string
+    sql: ${TABLE}.agency ;;
+  }
+
+  dimension: universe_contract {
+    group_label: "Prescreeners"
+    description: "Contract"
+    type: string
+    suggest_explore: premium_v2_cached_universe_contracts
+    suggest_dimension: universe_contract
+    sql: ${TABLE}.contract ;;
+  }
+
+  dimension: universe_description {
+    group_label: "Prescreeners"
+    description: "Name / Description"
+    type: string
+    suggest_explore: premium_v2_cached_universe_names
+    suggest_dimension: universe_description
+    sql: ${TABLE}.description ;;
+  }
+
+  dimension: eligibility {
+    group_label: "Profiles"
+    description: "Eligibility"
+    type: string
+    sql:${TABLE}.eligibility ;;
+  }
+
+  dimension: initial_eligibility {
+    group_label: "Profiles"
+    description: "Original pre-screener eligiblity"
+    type: string
+    sql:${TABLE}.initial_eligibility ;;
+  }
+
+  dimension: current_step {
+    group_label: "Profiles"
+    description: "Current step"
+    type: string
+    sql:${TABLE}.current_step ;;
+  }
+
+  # used for filtering only
+  dimension: raw_current_event {
+    hidden: yes
+    type: string
+    sql:${TABLE}.raw_current_event ;;
+  }
+
+  dimension: current_event {
+    group_label: "Profiles"
+    description: "Current event"
+    type: string
+    sql:${TABLE}.current_event ;;
+  }
+
+  dimension: reason {
+    group_label: "Profiles"
+    description: "Reason"
+    type: string
+    sql:${TABLE}.reason  ;;
+  }
+
+  dimension: site_name {
+    group_label: "Profiles"
+    description: "Site"
+    type: string
+    sql:${TABLE}.site_name ;;
+  }
+
+  dimension: lab_okay {
+    sql: NOT premium_v2_statuses.has_lab OR premium_v2_statuses.lab_passed;;
+  }
+
+  measure: profiles  {
+    label: "Completed pre-screeners"
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+  }
+
+  measure: profiles_in_review  {
+    filters: {
+      field: current_step
+      value: "in_review"
+    }
+    label: "Patients awaiting validation"
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+  }
+
+  measure: profiles_eligible  {
+    filters: {
+      field: eligibility
+      value: "eligible"
+    }
+    label: "Eligible patients"
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+  }
+
+  measure: profiles_initial_eligible  {
+    filters: {
+      field: initial_eligibility
+      value: "eligible"
+    }
+    label: "Original pre-screener eligiblity"
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+  }
+
+  measure: profiles_awaiting_medical_records_review {
+    filters: {
+      field: current_step
+      value: "medical_records_review"
+    }
+    label: "Patients awaiting medical records review"
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+  }
+
+  measure: profiles_phone_validated {
+    filters: {
+      field: current_step
+      value: "medical_records_review,site_review,on_hold,dropped_out,randomized"
+    }
+    label: "Phone validated"
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+  }
+
+  measure: profiles_site_review  {
+    filters: {
+      field: current_step
+      value: "site_review,on_hold,dropped_out,randomized"
+    }
+    label: "Patients sent to sites"
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+  }
+
+  measure: profiles_randomized  {
+    filters: {
+      field: current_step
+      value: "randomized"
+    }
+    label: "Patients randomized"
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+  }
+
+  # note on hold at site
+  measure: profiles_on_hold  {
+    filters: {
+      field: current_step
+      value: "on_hold"
+    }
+    label: "Patients on hold"
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+  }
+
+  measure: profiles_failed_in_review  {
+    filters: {
+      field: current_step
+      value: "rejected"
+    }
+    filters: {
+      field: raw_current_event
+      value: "-completed_prescreener"
+    }
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+  }
+
+  measure: profiles_failed_site_review  {
+    filters: {
+      field: current_step
+      value: "dropped_out"
+    }
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+  }
+
+  measure: profiles_through_lab_test  {
+    label: "Through lab test"
+    filters: {
+      field: eligibility
+      value: "eligible"
+    }
+    filters: {
+      field: lab_okay
+      value: "true"
+    }
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+    }
+
+  dimension: created_at {
+    group_label: "Profiles"
+    description: "Creation Date"
+    type: date
+    sql: ${TABLE}.created_at ;;
+  }
+}
+
+view: premium_v2_siteevent {
+  label: "(Beta) Premium Site Events"
+  derived_table: {
+    sql:SELECT
+        events.profile_id as profile_id,
+        events.universe_id as universe_id,
+        universes.agency as agency,
+        universes.contract as contract,
+        universes.description as description,
+        events.event_name,
+        events.event_date,
+        steps.last_step as current_step,
+        events.reason as raw_reason,
+        initcap(replace(events.reason, '_', ' ')) as reason,
+        events.deleted,
+        sites.site_name
+      FROM
+        premium_v2.siteevent AS events
+      LEFT JOIN
+        premium_v2.agg_steps AS steps
+      ON
+        events.profile_id = steps.profile_id AND events.deleted is false
+      JOIN
+        premium_v2.universes AS universes
+      ON
+        events.universe_id = universes.id
+      LEFT JOIN premium_v2.sites sites
+      ON
+        events.site_id = sites.site_id
+            ;;
+  }
+
+  # Define your dimensions and measures here, like this:
+  dimension: universe_id {
+    group_label: "Prescreeners"
+    description: "Universe ID"
+    type: string
+    sql: ${TABLE}.universe_id ;;
+  }
+
+  dimension: universe_agency {
+    group_label: "Prescreeners"
+    description: "Agency"
+    type: string
+    sql: ${TABLE}.agency ;;
+  }
+
+  dimension: universe_contract {
+    group_label: "Prescreeners"
+    description: "Contract"
+    type: string
+    suggest_explore: premium_v2_cached_universe_contracts
+    suggest_dimension: universe_contract
+    sql: ${TABLE}.contract ;;
+  }
+
+  dimension: universe_description {
+    group_label: "Prescreeners"
+    description: "Name / Description"
+    type: string
+    suggest_explore: premium_v2_cached_universe_names
+    suggest_dimension: universe_description
+    sql: ${TABLE}.description ;;
+  }
+
+  dimension: event_name {
+    group_label: "Profiles"
+    description: "Event"
+    type: string
+    sql: ${TABLE}.event_name ;;
+  }
+
+  dimension: current_step {
+    hidden: yes
+    group_label: "Profiles"
+    description: "Current step"
+    type: string
+    sql: ${TABLE}.current_step;;
+  }
+
+  dimension: reason {
+    group_label: "Profiles"
+    description: "Reason"
+    type: string
+    sql: ${TABLE}.reason ;;
+  }
+
+  dimension: site_name {
+    group_label: "Profiles"
+    description: "Site"
+    type: string
+    sql:${TABLE}.site_name ;;
+  }
+
+  measure: profiles  {
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+  }
+
+  measure: profiles_contacting_referral {
+    label: "Contacting referral"
+    filters: {
+      field: event_name
+      value: "contacting_referral"
+    }
+    filters: {
+      field: current_step
+      value: "site_review,on_hold"
+    }
+    type: count_distinct
+    sql: ${TABLE}.profile_id  ;;
+  }
+
+  measure: profiles_run_in {
+    label: "Run in"
+    filters: {
+      field: event_name
+      value: "run_in"
+    }
+    filters: {
+      field: current_step
+      value: "site_review,on_hold"
+    }
+    type: count_distinct
+    sql: ${TABLE}.profile_id  ;;
+
+  }
+
+  measure: profiles_booked_screening {
+    label: "Booked screening"
+    filters: {
+      field: event_name
+      value: "booked_screening"
+    }
+    filters: {
+      field: current_step
+      value: "site_review"
+    }
+    type: count_distinct
+    sql: ${TABLE}.profile_id  ;;
+  }
+
+  measure: profiles_consented {
+    label: "Consented"
+    filters: {
+      field: event_name
+      value: "consented"
+    }
+    filters: {
+      field: current_step
+      value: "site_review,on_hold"
+    }
+    type: count_distinct
+    sql: ${TABLE}.profile_id  ;;
+  }
+
+  measure: profiles_attended_screening {
+    label: "Attended screening"
+    filters: {
+      field: event_name
+      value: "attended_screening"
+    }
+    type: count_distinct
+    sql: ${TABLE}.profile_id  ;;
+  }
+}
+
+
+
+
+view: premium_v2_sites {
+  derived_table: {
+    sql: SELECT
+            sites.site_id,
+            sites.universe_id,
+            universes.agency as agency,
+            universes.contract as contract,
+            universes.description as description,
+            sites.site_type,
+            sites.site_status,
+            sites.country,
+            sites.latitude,
+            sites.longitude
+          FROM
+            premium_v2.sites sites
+          JOIN
+            premium_v2.universes universes
+          ON
+            sites.universe_id = universes.id
+      ;;
+  }
+
+  dimension: universe_id {
+    group_label: "Prescreeners"
+    description: "Universe ID"
+    type: string
+    sql: ${TABLE}.universe_id ;;
+  }
+
+  dimension: universe_agency {
+    group_label: "Prescreeners"
+    description: "Agency"
+    type: string
+    sql: ${TABLE}.agency ;;
+  }
+
+  dimension: universe_contract {
+    group_label: "Prescreeners"
+    description: "Contract"
+    type: string
+    suggest_explore: premium_v2_cached_universe_contracts
+    suggest_dimension: universe_contract
+    sql: ${TABLE}.contract ;;
+  }
+
+  dimension: universe_description {
+    group_label: "Prescreeners"
+    description: "Name / Description"
+    type: string
+    sql: ${TABLE}.description ;;
+  }
+
+  dimension: site_status{
+    description: "Site status"
+    type: string
+    sql: ${TABLE}.site_status ;;
+  }
+
+  dimension: location  {
+    description: "Sites Location"
+    type: location
+    sql_latitude: ${TABLE}.latitude;;
+    sql_longitude: ${TABLE}.longitude ;;
+  }
+
+  measure: count_distinct_sites {
+    description: "Count distinct sites"
+    type: count_distinct
+    sql:  ${TABLE}.site_id ;;
+  }
+}
+
+view: premium_v2_finances {
+  label: "(Beta) Premium / Finances"
+  derived_table: {
+    sql:SELECT
+        profiles.profile_id as profile_id,
+        profiles.short_id as short_id,
+        profiles.universe_id as universe_id,
+        universes.agency as agency,
+        universes.contract as contract,
+        universes.description as description,
+        profiles.created_at as created_at,
+        steps.step_name as step_name,
+        steps.step_date as step_date,
+        sites.site_name as site_name,
+        sites.site_code as site_code,
+        sites.site_status as site_status,
+        aggs.last_step as current_step,
+        profiles.utm_source as utm_source
+      FROM
+        premium_v2.profiles AS profiles
+      JOIN
+        premium_v2.universes AS universes
+      ON
+        profiles.universe_id = universes.id
+      LEFT JOIN
+        premium_v2.steps AS steps
+      ON
+        steps.profile_id = profiles.profile_id
+      LEFT JOIN
+        premium_v2.agg_steps AS aggs
+      ON
+        aggs.profile_id = profiles.profile_id
+      LEFT JOIN
+        premium_v2.sites AS sites
+      ON
+        steps.site_id = sites.site_id
+            ;;
+  }
+
+  dimension: short_id {
+    group_label: "Profiles"
+    description: "ID"
+    type: string
+    sql: ${TABLE}.short_id ;;
+  }
+
+  dimension: universe_id {
+    group_label: "Prescreeners"
+    description: "Universe ID"
+    type: string
+    sql: ${TABLE}.universe_id ;;
+  }
+
+  dimension: universe_agency {
+    group_label: "Prescreeners"
+    description: "Agency"
+    type: string
+    sql: ${TABLE}.agency ;;
+  }
+
+  dimension: universe_contract {
+    group_label: "Prescreeners"
+    description: "Contract"
+    type: string
+    suggest_explore: premium_v2_cached_universe_contracts
+    suggest_dimension: universe_contract
+    sql: ${TABLE}.contract ;;
+  }
+
+  dimension: universe_description {
+    group_label: "Prescreeners"
+    description: "Name / Description"
+    type: string
+    suggest_explore: premium_v2_cached_universe_names
+    suggest_dimension: universe_description
+    sql: ${TABLE}.description ;;
+  }
+
+  dimension: site_name {
+    group_label: "Sites"
+    description: "Name"
+    type: string
+    sql:  ${TABLE}.site_name ;;
+  }
+
+  dimension: site_code {
+    group_label: "Sites"
+    description: "Code"
+    type: string
+    sql:  ${TABLE}.site_code ;;
+  }
+
+  dimension: site_status {
+    group_label: "Sites"
+    description: "Status"
+    type: string
+    sql:  ${TABLE}.site_status ;;
+  }
+
+  dimension: step {
+    group_label: "Profiles"
+    description: "Step"
+    type: string
+    sql: ${TABLE}.step_name ;;
+  }
+
+  dimension_group: step_date {
+    group_label: "Profiles"
+    description: "Step date"
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.step_date ;;
+  }
+
+  dimension: utm_source {
+    group_label: "Attribution"
+    description: "UTM Source"
+    type: string
+    sql: ${TABLE}.utm_source ;;
+  }
+
+  measure: count_profiles {
+    description: "Profiles"
+    type: count
+    filters: {
+      field: step
+      value: "site_review,on_hold,dropped_out"
+    }
+  }
+
+  measure: count_distinct_profiles {
+    description: "Distinct profiles"
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+  }
+
+}
+
+view: premium_v2_durations {
+  label: "(Beta) Step durations"
+  derived_table: {
+    sql:SELECT
+        durations.profile_id as profile_id,
+        durations.universe_id as universe_id,
+        universes.agency as agency,
+        universes.contract as contract,
+        universes.description as description,
+        durations.in_review_duration,
+        durations.site_review_duration,
+        durations.on_hold_duration,
+        durations.rejected_reason,
+        durations.dropped_out_reason,
+        durations.on_hold_reason
+      FROM
+        premium_v2.durations AS durations
+      JOIN
+        premium_v2.universes AS universes
+      ON
+        durations.universe_id = universes.id
+            ;;
+  }
+
+  # Define your dimensions and measures here, like this:
+  dimension: universe_id {
+    group_label: "Prescreeners"
+    description: "Universe ID"
+    type: string
+    sql: ${TABLE}.universe_id ;;
+  }
+
+  dimension: universe_agency {
+    group_label: "Prescreeners"
+    description: "Agency"
+    type: string
+    sql: ${TABLE}.agency ;;
+  }
+
+  dimension: universe_contract {
+    group_label: "Prescreeners"
+    description: "Contract"
+    type: string
+    suggest_explore: premium_v2_cached_universe_contracts
+    suggest_dimension: universe_contract
+    sql: ${TABLE}.contract ;;
+  }
+
+  dimension: universe_description {
+    group_label: "Prescreeners"
+    description: "Name / Description"
+    type: string
+    suggest_explore: premium_v2_cached_universe_names
+    suggest_dimension: universe_description
+    sql: ${TABLE}.description ;;
+  }
+
+  measure: in_review_duration {
+    description: "Time spent being phone validated"
+    type: percentile
+    percentile: 50
+    sql: ${TABLE}.in_review_duration/86400;;
+  }
+
+  measure: max_in_review {
+    description: "Maxium time being phone validated"
+    type: max
+    sql: ${TABLE}.in_review_duration/86400 ;;
+  }
+
+  measure: site_review_duration {
+    description: "Time spent in Site review"
+    type: percentile
+    percentile: 50
+    sql: ${TABLE}.site_review_duration/86400;;
+  }
+
+  measure: on_hold_duration {
+    description: "Time spent on hold"
+    type: percentile
+    percentile: 50
+    sql: ${TABLE}.on_hold_duration/86400;;
+  }
+
+}
+
+view: premium_v2_events {
+  label: "Premium Site Events"
+  derived_table: {
+    sql:WITH site_events_view AS (SELECT
+        distinct agg.profile_id,
+        first_value(profiles.created_at) over by_profile as created_at,
+        first_value(profiles.antidote_staff) over by_profile as antidote_staff,
+        last_value(se.event_name) over by_event_profile as event_name,
+        universes.agency as agency,
+        universes.contract as contract,
+        universes.description as description
+        FROM
+          premium_v2.agg_steps agg
+        LEFT JOIN
+          premium_v2.siteevent se
+        ON
+          agg.profile_id = se.profile_id
+        AND
+          agg.site_id = se.site_id
+        AND
+          se.deleted is false
+        LEFT JOIN
+          premium_v2.profiles profiles
+        ON
+          agg.profile_id = profiles.profile_id
+        LEFT JOIN
+          premium_v2.universes universes
+        ON
+          agg.universe_id = universes.id
+        WHERE
+          agg.last_step = 'site_review'
+        WINDOW by_event_profile AS (
+          PARTITION BY se.profile_id ORDER BY se.event_date,se.id ASC ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
+        ),
+        by_profile AS (
+          PARTITION BY profiles.profile_id ORDER BY profiles.created_at ASC ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
+        ))
+          SELECT
+            profile_id,
+            created_at,
+            antidote_staff,
+            COALESCE(event_name, 'new') as event_name,
+            agency,
+            contract,
+            description
+          FROM
+            site_events_view;;
+  }
+
+  dimension: universe_agency {
+    group_label: "Prescreeners"
+    description: "Agency"
+    type: string
+    sql: ${TABLE}.agency ;;
+  }
+
+  dimension: universe_contract {
+    group_label: "Prescreeners"
+    description: "Contract"
+    type: string
+    suggest_explore: premium_v2_cached_universe_contracts
+    suggest_dimension: universe_contract
+    sql: ${TABLE}.contract ;;
+  }
+
+  dimension: universe_description {
+    group_label: "Prescreeners"
+    description: "Name / Description"
+    type: string
+    suggest_explore: premium_v2_cached_universe_names
+    suggest_dimension: universe_description
+    sql: ${TABLE}.description ;;
+  }
+
+  dimension: event_name {
+    group_label: "Profiles"
+    description: "Current Site Event"
+    type: string
+    sql: ${TABLE}.event_name ;;
+  }
+
+  dimension: antidote_staff {
+    group_label: "Profiles"
+    description: "Antidote staff"
+    type: yesno
+    sql: ${TABLE}.antidote_staff ;;
+  }
+
+  dimension: created_at {
+    group_label: "Profiles"
+    description: "Creation Date"
+    type: date
+    sql: ${TABLE}.created_at ;;
+  }
+
+  measure: profiles  {
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+  }
+}
+
+view: premium_v2_marketing_universes {
+  label: "Marketing Universes"
+  derived_table: {
+    sql:
+    SELECT
+      view_marketing_universes.profile_id,
+      view_marketing_universes.short_id,
+      view_marketing_universes.created_at,
+      view_marketing_universes.contract,
+      view_marketing_universes.initial_eligible,
+      view_marketing_universes.eligible,
+      view_marketing_universes.has_medical_records_review,
+      view_marketing_universes.has_accepted,
+      view_marketing_universes.has_consented,
+      view_marketing_universes.has_randomized,
+      universes.description as universe_description,
+      profiles.first_name,
+      profiles.last_name
+    FROM premium_v2.view_marketing_universes view_marketing_universes
+    LEFT JOIN premium_v2.universes universes
+    ON universes.id = view_marketing_universes.universe_id
+    LEFT JOIN premium_v2.profiles profiles
+    ON profiles.profile_id = view_marketing_universes.profile_id
+    ;;
+  }
+  dimension: profile_id {
+    description: "Profile Id"
+    sql: ${TABLE}.profile_id ;;
+  }
+  dimension: short_id {
+    label: "Patient Id"
+    sql: ${TABLE}.short_id ;;
+  }
+  dimension: created_at {
+    description: "Creation Date"
+    type: date
+    sql: ${TABLE}.created_at ;;
+  }
+  dimension: contract {
+    description: "Contract"
+    sql: ${TABLE}.contract ;;
+  }
+  dimension: universe_description {
+    description: "Universe Description"
+    sql: ${TABLE}.universe_description ;;
+  }
+  dimension: initial_eligible {
+    description: "Initial Eligible"
+    sql: ${TABLE}.initial_eligible ;;
+  }
+  dimension: eligible {
+    description: "Eligible"
+    sql: ${TABLE}.eligible ;;
+  }
+  dimension: has_medical_records_review {
+    description: "Phone Validated"
+    sql: ${TABLE}.has_medical_records_review ;;
+  }
+  dimension: has_accepted {
+    description: "Passed Medical records review"
+    sql: ${TABLE}.has_accepted ;;
+  }
+  dimension: has_consented {
+    description: "Sent to sites"
+    sql: ${TABLE}.has_consented ;;
+  }
+  dimension: has_randomized {
+    description: "Randomized"
+    sql: ${TABLE}.has_randomized ;;
+  }
+  dimension: first_name {
+    label: : "First Name"
+    sql: ${TABLE}.first_name ;;
+  }
+  dimension: last_name {
+    label: "Last Name"
+    sql: ${TABLE}.last_name ;;
+  }
+  measure: profiles_all  {
+    label: "Completed pre-screener"
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+    drill_fields: [user_details*]
+  }
+  measure: profiles_initial_eligible  {
+    label: "Original pre-screener eligiblity"
+    filters: [initial_eligible: "1"]
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+    drill_fields: [user_details*]
+  }
+  measure: profiles_eligible {
+    label: "Eligible patients"
+    filters: [initial_eligible: "1"]
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+    drill_fields: [user_details*]
+  }
+  measure: profiles_has_medical_records_review {
+    label: "Phone Validated"
+    filters: [has_medical_records_review: "1"]
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+    drill_fields: [user_details*]
+  }
+  measure: profiles_has_accepted {
+    label: "Patients sent to sites"
+    filters: [has_accepted: "1"]
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+    drill_fields: [user_details*]
+  }
+  measure: profiles_has_consented {
+    label: "Patients consented"
+    filters: [has_consented: "1"]
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+    drill_fields: [user_details*]
+  }
+  measure: profiles_has_randomized {
+    label: "Patients randomized"
+    filters: [has_randomized: "1"]
+    type: count_distinct
+    sql:  ${TABLE}.profile_id ;;
+    drill_fields: [user_details*]
+  }
+  set: user_details {
+    fields: [short_id, first_name, last_name]
+  }
+  
+}

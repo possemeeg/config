@@ -1,0 +1,488 @@
+{
+    "_index": "trial-alerts",
+    "_type": "_doc",
+    "_id": "new_NCT04871698",
+    "_version": 1,
+    "_seq_no": 91,
+    "_primary_term": 1,
+    "found": true,
+    "_source": {
+        "match": {
+            "premium": false,
+            "uses_annotation": true,
+            "updated_at": "2021-05-12T03:02:31.200986",
+            "propositions": [
+                {
+                    "inferred": 2,
+                    "string_answers": [
+                        "m",
+                        "f"
+                    ],
+                    "value": "patient:A02:present"
+                },
+                {
+                    "numeric_answers": [
+                        {
+                            "min": 65.0
+                        },
+                        {
+                            "max": 150.0
+                        }
+                    ],
+                    "inferred": 2,
+                    "value": "patient:A01:present"
+                }
+            ],
+            "query": {
+                "bool": {
+                    "should": [
+                        {
+                            "bool": {
+                                "must_not": {
+                                    "nested": {
+                                        "path": "patient_attributes",
+                                        "query": {
+                                            "exists": {
+                                                "field": "patient_attributes.code"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "bool": {
+                                "must": [
+                                    {
+                                        "bool": {
+                                            "should": [
+                                                {
+                                                    "bool": {
+                                                        "must": {
+                                                            "nested": {
+                                                                "path": "patient_attributes",
+                                                                "query": {
+                                                                    "bool": {
+                                                                        "must": [
+                                                                            {
+                                                                                "term": {
+                                                                                    "patient_attributes.ontology": "patient"
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "term": {
+                                                                                    "patient_attributes.code": "A01"
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "term": {
+                                                                                    "patient_attributes.tense": "present"
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "range": {
+                                                                                    "patient_attributes.qty": {
+                                                                                        "gte": 65.0
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                {
+                                                    "bool": {
+                                                        "must_not": {
+                                                            "nested": {
+                                                                "path": "patient_attributes",
+                                                                "query": {
+                                                                    "bool": {
+                                                                        "must": [
+                                                                            {
+                                                                                "term": {
+                                                                                    "patient_attributes.ontology": "patient"
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "term": {
+                                                                                    "patient_attributes.code": "A01"
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "term": {
+                                                                                    "patient_attributes.tense": "present"
+                                                                                }
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            ],
+                                            "minimum_should_match": 1
+                                        }
+                                    },
+                                    {
+                                        "bool": {
+                                            "should": [
+                                                {
+                                                    "bool": {
+                                                        "must": {
+                                                            "nested": {
+                                                                "path": "patient_attributes",
+                                                                "query": {
+                                                                    "bool": {
+                                                                        "must": [
+                                                                            {
+                                                                                "term": {
+                                                                                    "patient_attributes.ontology": "patient"
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "term": {
+                                                                                    "patient_attributes.code": "A01"
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "term": {
+                                                                                    "patient_attributes.tense": "present"
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "range": {
+                                                                                    "patient_attributes.qty": {
+                                                                                        "lte": 150.0
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                {
+                                                    "bool": {
+                                                        "must_not": {
+                                                            "nested": {
+                                                                "path": "patient_attributes",
+                                                                "query": {
+                                                                    "bool": {
+                                                                        "must": [
+                                                                            {
+                                                                                "term": {
+                                                                                    "patient_attributes.ontology": "patient"
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "term": {
+                                                                                    "patient_attributes.code": "A01"
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "term": {
+                                                                                    "patient_attributes.tense": "present"
+                                                                                }
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            ],
+                                            "minimum_should_match": 1
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "minimum_should_match": 1
+                }
+            },
+            "updated_by": "buildbot",
+            "patient_conditions": [
+                {
+                    "code": "M0005797",
+                    "cui": "UNKNOWN",
+                    "ontology": "mesh"
+                },
+                {
+                    "code": "M0000842",
+                    "cui": "UNKNOWN",
+                    "ontology": "mesh"
+                }
+            ],
+            "trial_conditions": [
+                {
+                    "code": "M0005797",
+                    "cui": "UNKNOWN",
+                    "ontology": "mesh"
+                },
+                {
+                    "code": "M0000842",
+                    "cui": "UNKNOWN",
+                    "ontology": "mesh"
+                }
+            ]
+        },
+        "sites": {
+            "updated_at": "2021-05-05T10:52:39.306705",
+            "updated_by": "geolocation",
+            "location": [
+                {
+                    "is_active": true,
+                    "contact": {
+                        "phone": "254-742-6030",
+                        "last_name": "Melissa SoRelle",
+                        "email": "melissa.sorelle@birkelandcurrent.com"
+                    },
+                    "facility": {
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "76704",
+                            "country": "United States",
+                            "country_code": "US",
+                            "city": "Waco",
+                            "state": "Texas"
+                        },
+                        "antidote_geo": {
+                            "lon": -97.1069787,
+                            "lat": 31.57080869999999
+                        },
+                        "name": "Birkeland Current"
+                    },
+                    "status": "Recruiting",
+                    "contact_backup": {
+                        "phone": "254-742-6034",
+                        "last_name": "Sarah Fitch",
+                        "email": "sarah.fitch@birkelandcurrent.com"
+                    }
+                }
+            ]
+        },
+        "required_header": {
+            "download_date": "ClinicalTrials.gov processed this data on May 05, 2021",
+            "link_text": "Link to the current ClinicalTrials.gov record.",
+            "url": "https://clinicaltrials.gov/show/NCT04871698"
+        },
+        "id_info": {
+            "org_study_id": "R44AG065118",
+            "nct_id": "NCT04871698"
+        },
+        "brief_title": "On Site Sensors Monitoring Impacts of Cognitive Decline on ADLs",
+        "official_title": "Improved AD/ADRD Assessment Sensitivities Using a Novel In-Situ Sensor System",
+        "sponsors": {
+            "lead_sponsor": {
+                "agency": "National Institute on Aging (NIA)",
+                "agency_class": "NIH"
+            },
+            "collaborator": [
+                {
+                    "agency": "Texas A&M University",
+                    "agency_class": "Other"
+                },
+                {
+                    "agency": "Baylor Research Institute",
+                    "agency_class": "Other"
+                },
+                {
+                    "agency": "Georgia Institute of Technology",
+                    "agency_class": "Other"
+                }
+            ]
+        },
+        "source": "National Institute on Aging (NIA)",
+        "oversight_info": {
+            "is_fda_regulated_drug": "No",
+            "is_fda_regulated_device": "No"
+        },
+        "brief_summary": {
+            "textblock": "The purpose of this research is to compare the effectiveness of a continuous monitoring\n      system to assess Activities of Daily Living (ADLs) over time compared to the traditional\n      assessments used by medical professionals as Alzheimer's Disease and Alzheimer's Disease\n      Related Dementias (AD/ADRD) progresses."
+        },
+        "overall_status": "Recruiting",
+        "start_date": {
+            "attributes": {
+                "type": "Actual"
+            },
+            "raw": "September 14, 2020",
+            "value": "2020-09-14T00:00:00+00:00"
+        },
+        "completion_date": {
+            "attributes": {
+                "type": "Anticipated"
+            },
+            "raw": "March 31, 2022",
+            "value": "2022-03-31T00:00:00+00:00"
+        },
+        "primary_completion_date": {
+            "attributes": {
+                "type": "Anticipated"
+            },
+            "raw": "March 31, 2022",
+            "value": "2022-03-31T00:00:00+00:00"
+        },
+        "study_type": "Observational [Patient Registry]",
+        "has_expanded_access": "No",
+        "study_design_info": {
+            "observational_model": "Case-Only",
+            "time_perspective": "Prospective"
+        },
+        "target_duration": "18 Months",
+        "primary_outcome": [
+            {
+                "measure": "Demonstrate equivalency of the proposed IoT system against ADCS-ADL/23 Assessment",
+                "time_frame": "18 months",
+                "description": "The ADCS-ADL/23 assessment will be utilized to measure changes in activities of daily living in the sample population while BC's system is also in place independently measuring the changes in activities of daily living."
+            },
+            {
+                "measure": "Identify improved sensitivities for detection of early and moderate-stage AD/ADRD activities of daily living changes",
+                "time_frame": "18 months",
+                "description": "AI techniques will search sensor data for subfactor and novel groupings for statistically significant improvements from what is measured by the ADCS/ADL-23 assessment of decline."
+            }
+        ],
+        "secondary_outcome": [
+            {
+                "measure": "Establish initial data sets and protocols for use of the developed ADL/IADL system data for integration with AD/ADRD research",
+                "time_frame": "18 months",
+                "description": "Database structures and meta-data will be established for anonymous data sets."
+            }
+        ],
+        "enrollment": {
+            "attributes": {
+                "type": "Anticipated"
+            },
+            "value": 140
+        },
+        "condition": [
+            "Dementia",
+            "Dementia Alzheimers"
+        ],
+        "eligibility": {
+            "study_pop": {
+                "textblock": "Adults 65 and older with mild to moderate dementia."
+            },
+            "sampling_method": "Non-Probability Sample",
+            "criteria": {
+                "textblock": "Inclusion Criteria:\n\n          -  Fluent in English to understand and sign the consent or assent documents.\n\n          -  Adult over 65 years of age with no children under 18 years old living in residence.\n\n          -  Adult anticipates they will be living primarily at designated residence over next 18\n             months.\n\n          -  Must receive caregiver interaction at least 6 hours/week.\n\n          -  Must undergo a Mini-Mental State Exam (MMSE) assessment at baseline during recruitment\n             as well as at the end of the study with a resulting score of 11-25 as part of the\n             recruitment phase of the study.\n\n          -  Must be willing to have home or facility equipped with sensors to obtain activity and\n             location data.\n\n        Exclusion Criteria:\n\n        -"
+            },
+            "gender": "Both",
+            "minimum_age": "65 Years",
+            "maximum_age": "N/A",
+            "healthy_volunteers": "No"
+        },
+        "overall_contact": {
+            "last_name": "Melissa SoRelle",
+            "phone": "254-742-6030",
+            "email": "melissa.sorelle@birkelandcurrent.com"
+        },
+        "overall_contact_backup": {
+            "last_name": "Sarah Fitch, MA",
+            "phone": "254-742-6034",
+            "email": "sarah.fitch@birkelandcurrent.com"
+        },
+        "location": [
+            {
+                "facility": {
+                    "name": "Birkeland Current",
+                    "address": {
+                        "city": "Waco",
+                        "state": "Texas",
+                        "zip": "76704",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting",
+                "contact": {
+                    "last_name": "Melissa SoRelle",
+                    "phone": "254-742-6030",
+                    "email": "melissa.sorelle@birkelandcurrent.com"
+                },
+                "contact_backup": {
+                    "last_name": "Sarah Fitch",
+                    "phone": "254-742-6034",
+                    "email": "sarah.fitch@birkelandcurrent.com"
+                }
+            }
+        ],
+        "location_countries": {
+            "country": [
+                "United States"
+            ]
+        },
+        "verification_date": {
+            "raw": "April 2021",
+            "value": "2021-04-01T00:00:00+00:00"
+        },
+        "study_first_submitted": {
+            "raw": "April 29, 2021",
+            "value": "2021-04-29T00:00:00+00:00"
+        },
+        "study_first_submitted_qc": {
+            "raw": "April 29, 2021",
+            "value": "2021-04-29T00:00:00+00:00"
+        },
+        "study_first_posted": {
+            "attributes": {
+                "type": "Actual"
+            },
+            "raw": "May 4, 2021",
+            "value": "2021-05-04T00:00:00+00:00"
+        },
+        "last_update_submitted": {
+            "raw": "April 29, 2021",
+            "value": "2021-04-29T00:00:00+00:00"
+        },
+        "last_update_submitted_qc": {
+            "raw": "April 29, 2021",
+            "value": "2021-04-29T00:00:00+00:00"
+        },
+        "last_update_posted": {
+            "attributes": {
+                "type": "Actual"
+            },
+            "raw": "May 4, 2021",
+            "value": "2021-05-04T00:00:00+00:00"
+        },
+        "responsible_party": {
+            "responsible_party_type": "Principal Investigator",
+            "investigator_affiliation": "National Institute on Aging (NIA)",
+            "investigator_full_name": "John Fitch",
+            "investigator_title": "Principal Investigator"
+        },
+        "condition_browse": {
+            "mesh_term": [
+                "Dementia",
+                "Alzheimer Disease"
+            ]
+        },
+        "patient_data": {
+            "sharing_ipd": "Undecided"
+        },
+        "antidote_last_updated": "2021-05-06",
+        "status_category": "Open",
+        "study_design": "Observational Model: Case-Only, Time Perspective: Prospective",
+        "derived_fields": {
+            "updated_at": "2021-05-06T11:05:58.883678",
+            "updated_by": "derived_fields_worker",
+            "last_patient_in": [
+                {
+                    "raw_text": "18 months",
+                    "values": [
+                        550
+                    ]
+                }
+            ]
+        },
+        "trial_alerts_change": "new"
+    }
+}

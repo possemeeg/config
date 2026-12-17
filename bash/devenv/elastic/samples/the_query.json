@@ -1,0 +1,1933 @@
+{
+    "query": {
+        "bool": {
+            "filter": [
+                {
+                    "bool": {
+                        "should": [
+                            {
+                                "nested": {
+                                    "path": "match.trial_conditions",
+                                    "query": {
+                                        "term": {
+                                            "match.trial_conditions.code": "M0001885"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "nested": {
+                                    "path": "match.trial_conditions",
+                                    "query": {
+                                        "term": {
+                                            "match.trial_conditions.code": "M0549616"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "nested": {
+                                    "path": "match.trial_conditions",
+                                    "query": {
+                                        "term": {
+                                            "match.trial_conditions.code": "M0523646"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "nested": {
+                                    "path": "match.trial_conditions",
+                                    "query": {
+                                        "term": {
+                                            "match.trial_conditions.code": "M0001886"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "nested": {
+                                    "path": "match.trial_conditions",
+                                    "query": {
+                                        "term": {
+                                            "match.trial_conditions.code": "M0020462"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "nested": {
+                                    "path": "match.patient_conditions",
+                                    "query": {
+                                        "term": {
+                                            "match.patient_conditions.code": "M0001885"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "nested": {
+                                    "path": "match.patient_conditions",
+                                    "query": {
+                                        "term": {
+                                            "match.patient_conditions.code": "M0549616"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "nested": {
+                                    "path": "match.patient_conditions",
+                                    "query": {
+                                        "term": {
+                                            "match.patient_conditions.code": "M0523646"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "nested": {
+                                    "path": "match.patient_conditions",
+                                    "query": {
+                                        "term": {
+                                            "match.patient_conditions.code": "M0001886"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "nested": {
+                                    "path": "match.patient_conditions",
+                                    "query": {
+                                        "term": {
+                                            "match.patient_conditions.code": "M0020462"
+                                        }
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "bool": {
+                        "must": {
+                            "term": {
+                                "match.uses_annotation": true
+                            }
+                        }
+                    }
+                },
+                {
+                    "bool": {
+                        "must": {
+                            "term": {
+                                "match.premium": true
+                            }
+                        }
+                    }
+                },
+                {
+                    "term": {
+                        "status_category": "Open"
+                    }
+                },
+                {
+                    "percolate": {
+                        "field": "match.query",
+                        "document": {
+                            "patient_attributes": [
+                                {
+                                    "ontology": "patient",
+                                    "code": "E",
+                                    "tense": "present",
+                                    "value": "other"
+                                },
+                                {
+                                    "ontology": "patient",
+                                    "code": "A01",
+                                    "tense": "present",
+                                    "qty": 33.0
+                                },
+                                {
+                                    "ontology": "patient",
+                                    "code": "A02",
+                                    "tense": "present",
+                                    "value": "f"
+                                },
+                                {
+                                    "ontology": "patient",
+                                    "code": "ambulatory_male",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "patient",
+                                    "code": "ambulatory",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "finding",
+                                    "code": "R26.2",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "L64",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "L64.9",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "L64.8",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "L64.0",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "L64",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "L64.9",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "L64.8",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "L64.0",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "atc",
+                                    "code": "WontMapMale",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "atc",
+                                    "code": "WontMapMale",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "atc",
+                                    "code": "WontMapMale",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "patient",
+                                    "code": "ambulatory_male",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "patient",
+                                    "code": "ambulatory_male",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "patient",
+                                    "code": "ambulatory",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "finding",
+                                    "code": "R26.2",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "patient",
+                                    "code": "ambulatory",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "finding",
+                                    "code": "R26.2",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.7",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.2",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.8",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.3",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.9",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.6",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.5",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.4",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.0",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.0",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.1",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "<C60-C63>",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C62",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C62.9",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C62.1",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C62.0",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C61",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C60",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C60.0",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C60.8",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C60.9",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C60.1",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C60.2",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C63",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C63.0",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C63.9",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C63.8",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C63.7",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C63.1",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C63.2",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "G71.01",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "<C60-C63>",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "<C60-C63>",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C60",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C60.9",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C60.2",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C60.0",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C60.8",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C60.1",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C62",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C62.9",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C62.1",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C62.0",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C63",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C63.8",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C63.9",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C63.1",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C63.0",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C63.7",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C63.2",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C61",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C60",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C60.0",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C60.2",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C60.9",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C60.1",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C60.8",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C62",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C62.1",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C62.0",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C62.9",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C61",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C63",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C63.2",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C63.1",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C63.8",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C63.7",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C63.9",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "C63.0",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.0",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.5",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.8",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.7",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.9",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.4",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.2",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.3",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.6",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.1",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "procedure",
+                                    "code": "A2A",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "patient",
+                                    "code": "willing_to_travel_if_compensation_male",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "patient",
+                                    "code": "willing_to_travel_if_compensation_male",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.9",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.4",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.6",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.1",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.7",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.2",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.5",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.8",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "Q98.3",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "<N40-N51>",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N44",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N46",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N47",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N43",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N43.2",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N43.0",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N43.1",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N43.4",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N43.3",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N51",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N51.0*",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N51.2*",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N51.8*",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N51.1*",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N45",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N45.9",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N45.0",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N42",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N42.8",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N42.3",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N42.0",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N42.2",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N42.1",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N42.9",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N41",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N41.2",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N41.3",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N41.9",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N41.1",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N41.0",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N41.8",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48.0",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48.3",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48.6",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48.2",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48.8",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48.5",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48.4",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48.9",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48.1",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N49",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N49.8",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N49.2",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N49.0",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N49.9",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N49.1",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N50",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N50.1",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N50.0",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N50.9",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N50.8",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N40",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "L64",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "L64.8",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "L64.0",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "L64.9",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "<N40-N51>",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N40",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N49",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N49.0",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N49.9",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N49.8",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N49.1",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N49.2",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N41",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N41.1",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N41.2",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N41.0",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N41.8",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N41.9",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N41.3",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N51",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N51.0*",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N51.2*",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N51.1*",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N51.8*",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N44",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N46",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N42",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N42.2",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N42.0",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N42.3",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N42.8",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N42.9",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N42.1",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N45",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N45.9",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N45.0",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48.4",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48.6",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48.8",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48.9",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48.2",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48.3",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48.0",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48.5",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48.1",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N47",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N50",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N50.9",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N50.1",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N50.0",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N50.8",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N43",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N43.2",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N43.0",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N43.1",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N43.4",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N43.3",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "patient",
+                                    "code": "willing_to_travel_if_compensation_male",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "G71.01",
+                                    "tense": "future",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "G71.01",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "procedure",
+                                    "code": "A2A",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "procedure",
+                                    "code": "A2A",
+                                    "tense": "present",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "<N40-N51>",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N43",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N43.2",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N43.1",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N43.4",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N43.0",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N43.3",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N49",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N49.1",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N49.8",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N49.9",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N49.2",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N49.0",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N44",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N51",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N51.1*",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N51.8*",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N51.2*",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N51.0*",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N42",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N42.9",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N42.2",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N42.0",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N42.3",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N42.1",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N42.8",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N47",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N40",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N50",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N50.9",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N50.0",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N50.8",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N50.1",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N45",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N45.9",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N45.0",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N46",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48.9",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48.0",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48.1",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48.4",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48.8",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48.2",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48.3",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48.6",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N48.5",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N41",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N41.8",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N41.1",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N41.3",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N41.9",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N41.0",
+                                    "tense": "past",
+                                    "value": "false"
+                                },
+                                {
+                                    "ontology": "icd",
+                                    "code": "N41.2",
+                                    "tense": "past",
+                                    "value": "false"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    },
+    "sort": [
+        {
+            "_geo_distance": {
+                "sites.location.facility.antidote_geo": {
+                    "lat": 40.7127753,
+                    "lon": -74.0059728
+                },
+                "mode": "min",
+                "order": "asc",
+                "unit": "km",
+                "distance_type": "plane",
+                "nested": {
+                    "path": "sites.location",
+                    "filter": {
+                        "term": {
+                            "sites.location.is_active": true
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    "aggregations": {
+        "study_type": {
+            "terms": {
+                "field": "study_type",
+                "size": 10
+            }
+        },
+        "phase": {
+            "terms": {
+                "field": "phase.keyword",
+                "size": 20
+            }
+        },
+        "trials_with_drugs": {
+            "filter": {
+                "nested": {
+                    "path": "derived_fields.drug_names",
+                    "query": {
+                        "exists": {
+                            "field": "derived_fields.drug_names"
+                        }
+                    }
+                }
+            },
+            "aggregations": {
+                "nctids": {
+                    "terms": {
+                        "field": "id_info.nct_id",
+                        "size": 1000,
+                        "order": {
+                            "_key": "desc"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

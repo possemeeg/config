@@ -1,0 +1,7 @@
+export PUBSUB_EMULATOR_HOST=localhost:8085
+export PUBSUB_PROJECT_ID=localgeotest
+#export OPENSSL_CONF=~/Development/devenv/openssl.cnf
+#export GRPC_VERBOSITY=DEBUG
+#export GRPC_TRACE=all
+unset GRPC_VERBOSITY
+unset GRPC_TRACE

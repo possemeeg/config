@@ -1,0 +1,15 @@
+
+namespace: 'default'
+ports:
+  - svc: concept-graph
+    port: 7687:7687
+  - svc: universe-api
+    port: 8002:80
+  - svc: encounter-api
+    port: 8001:80
+#  - svc: universe-api
+#    port: 5000:80
+#  - svc: atlas
+#    port: 3306:3306
+#  - svc: atlas
+#    port: 9200:9200

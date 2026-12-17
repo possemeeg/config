@@ -1,0 +1,24 @@
+# need antidote-common as sibling
+#
+# need to edit apps/acheron/settings/configs/index.json
+# environment = local
+# set Match app
+#
+# All ports are forwarded by app using kubectl
+
+
+# setting up
+# delete node_modules
+pushd ../antidote-common
+yarn install
+popd
+
+yarn install
+
+
+# to run 
+yarn dev acheron
+
+# nav to http://localhost:9000/match/search/?utm_source=quintiles
+# or  http://localhost:9000/match/search/
+

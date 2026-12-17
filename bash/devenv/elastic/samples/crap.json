@@ -1,0 +1,26 @@
+{
+    "query": {
+        "session": "db16cca1-24e4-459d-a808-882c591ce9d9",
+        "fields": [
+            "id",
+            "distance",
+            "trial.id_info",
+            "trial.phase",
+            "trial.study_design",
+            "trial.study_type",
+            "trial.brief_title",
+            "trial.eligibility.healthy_volunteers",
+            "protocol"
+        ]
+    },
+    "size": 10,
+    "from": 0,
+    "filters": [
+        {
+            "id": "premium",
+            "values": [
+                "true"
+            ]
+        }
+    ]
+}

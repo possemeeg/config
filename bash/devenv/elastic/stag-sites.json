@@ -1,0 +1,51 @@
+{"access_token":"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IlFqWkZPVGRCTmpWRFJEQTVPRUkxUmtWR05EazBSVEl5UVRrek9VRXhPVVl4TXpaRk0wWkNNUSJ9.eyJpc3MiOiJodHRwczovL3JlaWZ5LWFwaS1zdGFnaW5nLmF1dGgwLmNvbS8iLCJzdWIiOiJvazNDTlFJZjFLQlZpUGxBQ1NzYVF6akZsdnJzTUpnWkBjbGllbnRzIiwiYXVkIjoiaHR0cHM6Ly9zdGFnaW5nLmFwaS5zdHVkeXRlYW1hcHAuY29tL3JwaSIsImlhdCI6MTY3NTcwNTY2NCwiZXhwIjoxNjc1NzA2MjY0LCJhenAiOiJvazNDTlFJZjFLQlZpUGxBQ1NzYVF6akZsdnJzTUpnWiIsImd0eSI6ImNsaWVudC1jcmVkZW50aWFscyJ9.AN6NVQ1R_qg1jUKfUV_2AsB6rGsJAo9GnJAtCBqv3dJLmhFsy-hgGXPsO5QDB4cFni2r1a5cOxXjk5oZ4TVH3uPm5L7K7ibtkcnAj7Mu30AgpW_byKAUcwURqIunKrkOPkp0l1c6uicbJ6Cn9VPEwM4BopIafiXvk7UMioBpRpuivdb5alljMc-fKIlGjWXDatBJkHJRX17I2GcSVDMfOMexGmPHsv6454SlH5Jq2Dy7L1t9ScMBogGZWNXahyX80i1VQPzW_Ti3yIgMh85utVB5kQ08agvvdneb6aYJREF57tHx8QI5zaYLcPRoDsTt2l4wlQLCdtRZAgwVmt8kUw","expires_in":600,"token_type":"Bearer"}
+[
+  {
+    "postalCode": null,
+    "id": "3a71131a-6b95-422c-b55a-cc2a8e1d890d",
+    "siteName": "Antidote Test Site 1",
+    "trials": [
+      {
+        "publicTitle": "Antidote Test Trial 2",
+        "sponsorSiteId": "201",
+        "id": "b57523c3-ce38-46f5-abcf-dae8330eed1a",
+        "nctId": "NCT179234"
+      },
+      {
+        "publicTitle": "Antidote Test Trial 1",
+        "sponsorSiteId": "101",
+        "id": "c952abce-618d-4697-be73-25bbde185cbb",
+        "nctId": "NCT05562934"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "postalCode": null,
+    "id": "11ccfdd9-ceb7-4c3f-80f5-a463fc3d9609",
+    "siteName": "Antidote Test Site 3",
+    "trials": [
+      {
+        "publicTitle": "Antidote Test Trial 2",
+        "sponsorSiteId": "202",
+        "id": "b57523c3-ce38-46f5-abcf-dae8330eed1a",
+        "nctId": "NCT179234"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "postalCode": null,
+    "id": "cce48b06-2d60-42c5-8726-570145dad965",
+    "siteName": "Antidote Test Site 2",
+    "trials": [
+      {
+        "publicTitle": "Antidote Test Trial 1",
+        "sponsorSiteId": "102",
+        "id": "c952abce-618d-4697-be73-25bbde185cbb",
+        "nctId": "NCT05562934"
+      }
+    ],
+    "country": "US"
+  }
+]

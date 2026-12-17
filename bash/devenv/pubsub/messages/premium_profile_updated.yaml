@@ -1,0 +1,6 @@
+topic_name: patient-events
+payload:
+  data:
+    object_type: premium_profile
+    action: updated
+    object_id: 6bd67ad8-5ef9-5778-b4a7-8fed010d0c08

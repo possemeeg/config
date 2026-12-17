@@ -1,0 +1,14 @@
+@startuml
+Engage -> PWN: POST lab orders
+PWN -> Engage: placed
+Engage -> Engage: create lab record with order_status = placed
+PWN -> Engage: GET accepted
+Engage -> Engage: order_status = accepted
+Patient -> Quest Labs: 
+
+Premium API -> Premium Worker: Authentication Request
+Bob --> Alice: Authentication Response
+
+Alice -> Bob: Another authentication Request
+Alice <-- Bob: Another authentication Response
+@enduml

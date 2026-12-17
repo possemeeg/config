@@ -1,0 +1,11 @@
+project_id: antidote-production
+topics: 
+  - id: dev-patient-events
+    name: patient-events
+  - id: dev-unprocessable-messages
+    name: unprocessable-messages
+  - id: test-premium-worker
+    name: test-premium-worker
+subscriptions:
+  - id: dev-event-to-premium
+    topic_id: dev-patient-events

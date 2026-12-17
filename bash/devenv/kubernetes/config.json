@@ -1,0 +1,7 @@
+{
+    "cpus": 4,
+    "disk-size": "60g",
+    "driver": "kvm2",
+    "kubernetes-version": "1.16.15",
+    "memory": "8192"
+}

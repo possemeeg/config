@@ -1,0 +1,8 @@
+x 2021-01-22 Phone validated tile to be cumalative
+2021-01-22 check numbers for gsk reports (see notes)
+2021-01-22 drill down for astrazeneca report
+2021-01-22 astrazeneca report - put key for lab statuses somewhere (title tab status)
+2021-01-22 drill down for tiles (gsk)
+
+
+Total lab pending - total lab accepted

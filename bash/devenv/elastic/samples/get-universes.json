@@ -1,0 +1,14 @@
+{
+    "index": "trial-store",
+    "body":
+    {
+        "from" : 0,
+        "size": 1,
+        "query": {
+            "match_all": {}
+        },
+        "sort": "_id"
+    }
+}
+
+

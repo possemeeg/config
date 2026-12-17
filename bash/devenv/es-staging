@@ -1,0 +1,4 @@
+export ENV=staging
+export ES_USERNAME=match-client
+export ES_PASSWORD=$(kubectl -n staging get secrets match-ts -o json | jq .data.elastic_password -r | base64 -d)
+

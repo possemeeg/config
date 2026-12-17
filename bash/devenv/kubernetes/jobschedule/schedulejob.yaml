@@ -1,0 +1,16 @@
+apiVersion: batch/v1beta1
+kind: CronJob
+metadata:
+  name: check-schedule
+spec:
+  schedule: "*/1 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: check-schedule
+            image: check_schedule:latest
+            imagePullPolicy: IfNotPresent
+          restartPolicy: OnFailure
+

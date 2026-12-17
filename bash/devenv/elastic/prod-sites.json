@@ -1,0 +1,169 @@
+{"access_token":"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IlJUYzNSRE5HUkVJeU5FTkNRekZCUmtSRk5VUTBRMEZEUVRFek9FSXpNVE0wTnpBMU1rWkdRdyJ9.eyJpc3MiOiJodHRwczovL3JlaWZ5LWFwaS5hdXRoMC5jb20vIiwic3ViIjoidXdwUWZjS0gxT0hEdHVMWWk2S0VjS2tMYUZXMW1OSGtAY2xpZW50cyIsImF1ZCI6Imh0dHBzOi8vYXBpLnN0dWR5dGVhbWFwcC5jb20vcnBpIiwiaWF0IjoxNjc1NzA0NjMxLCJleHAiOjE2NzU3MDUyMzEsImF6cCI6InV3cFFmY0tIMU9IRHR1TFlpNktFY0trTGFGVzFtTkhrIiwiZ3R5IjoiY2xpZW50LWNyZWRlbnRpYWxzIn0.EL-SawCc6_s0BCmh7j7THD376xFybOQGxjqN4pICcmX3L7xoDDETTci3t3alfejAoLq0jAkQERXOV2Mm9BFCfxi2vJQj9vWmaomIm164E4Fk12aLWZPIaX4eHuTzrRTSZXPaYOTS9yGj4uEXrAs8krsLVnKvRdkta68FWtQ5pqfyHYuqBOfMF_yMsyvj6h3WCvz4sMOTKUJKfUhoQF5Vo7Cx1GTuc1sdVwPt0uu0nQiKRZOsl7g-gva8Udf6jjSF17yGLADVnVbIupyYna29E7gwksy5X-qhPQH3zoyw-MS_FRjcAmoNUd2Q50GMa8qokUQfbTCvEdH_lghm3mPoGg","expires_in":600,"token_type":"Bearer"}
+[
+  {
+    "postalCode": null,
+    "id": "eee26f65-0fe4-4869-b3a1-add4e6646ee8",
+    "siteName": "Antidote Example Site 2",
+    "trials": [
+      {
+        "publicTitle": "Antidote Example Trial 1",
+        "sponsorSiteId": "102",
+        "id": "6e169269-97b0-47af-921f-621352eefa0a",
+        "nctId": "NCT01234562"
+      },
+      {
+        "publicTitle": "Antidote Example Trial 2",
+        "sponsorSiteId": "102",
+        "id": "c7a5176b-0143-41c0-ac13-047288c7e062",
+        "nctId": null
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "postalCode": "23219",
+    "id": "8091b2f6-0f62-4a63-a819-3666b3a28f57",
+    "siteName": "Dominion Medical Associates, Inc.",
+    "trials": [
+      {
+        "publicTitle": "CXXB750B12201",
+        "sponsorSiteId": "5008",
+        "id": "970511b0-3818-4c2c-9cc5-224553eb35a5",
+        "nctId": "NCT05562934"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "postalCode": "35976",
+    "id": "3cbbfb92-4e19-440a-92c7-eaad66df1d53",
+    "siteName": "Lakeview Clinical Research",
+    "trials": [
+      {
+        "publicTitle": "CXXB750B12201",
+        "sponsorSiteId": "5010",
+        "id": "970511b0-3818-4c2c-9cc5-224553eb35a5",
+        "nctId": "NCT05562934"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "postalCode": "29662",
+    "id": "86d02178-ee84-4405-ba58-70203825a774",
+    "siteName": "The Research Center of the Upstate",
+    "trials": [
+      {
+        "publicTitle": "CXXB750B12201",
+        "sponsorSiteId": "5013",
+        "id": "970511b0-3818-4c2c-9cc5-224553eb35a5",
+        "nctId": "NCT05562934"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "postalCode": "95821",
+    "id": "bc26ad5a-3671-4147-a1d0-2dbe8fedfb96",
+    "siteName": "Clinical Trials Research - Sacramento ",
+    "trials": [
+      {
+        "publicTitle": "CXXB750B12201",
+        "sponsorSiteId": "5007",
+        "id": "970511b0-3818-4c2c-9cc5-224553eb35a5",
+        "nctId": "NCT05562934"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "postalCode": "20109",
+    "id": "d1ea12fc-0c21-4a75-81ca-1924ac449d8f",
+    "siteName": "Carient Heart and Vascular",
+    "trials": [
+      {
+        "publicTitle": "CXXB750B12201",
+        "sponsorSiteId": "5004",
+        "id": "970511b0-3818-4c2c-9cc5-224553eb35a5",
+        "nctId": "NCT05562934"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "postalCode": "20110",
+    "id": "290b4dbc-0ff9-4c5e-9d5d-a888b6f99e55",
+    "siteName": "Manassas Clinical Research Center",
+    "trials": [
+      {
+        "publicTitle": "CXXB750B12201",
+        "sponsorSiteId": "5014",
+        "id": "970511b0-3818-4c2c-9cc5-224553eb35a5",
+        "nctId": "NCT05562934"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "postalCode": "20745",
+    "id": "26badc46-928a-4a4e-b312-d677a29311bc",
+    "siteName": "MD Medical Research",
+    "trials": [
+      {
+        "publicTitle": "CXXB750B12201",
+        "sponsorSiteId": "5005",
+        "id": "970511b0-3818-4c2c-9cc5-224553eb35a5",
+        "nctId": "NCT05562934"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "postalCode": "36207",
+    "id": "f5519c54-1705-425a-aeac-0b185b080dda",
+    "siteName": "Pinnacle Research Group LLC",
+    "trials": [
+      {
+        "publicTitle": "CXXB750B12201",
+        "sponsorSiteId": "5018",
+        "id": "970511b0-3818-4c2c-9cc5-224553eb35a5",
+        "nctId": "NCT05562934"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "postalCode": null,
+    "id": "3a79fad4-f358-47da-950d-cf3e5d8d99dc",
+    "siteName": "Antidote Example Site",
+    "trials": [
+      {
+        "publicTitle": "Antidote Example Trial 1",
+        "sponsorSiteId": "101",
+        "id": "6e169269-97b0-47af-921f-621352eefa0a",
+        "nctId": "NCT01234562"
+      },
+      {
+        "publicTitle": "Antidote Example Trial 2",
+        "sponsorSiteId": "101",
+        "id": "c7a5176b-0143-41c0-ac13-047288c7e062",
+        "nctId": null
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "postalCode": "92780",
+    "id": "fb085884-6310-4175-a7b9-851a3312767e",
+    "siteName": "Orange County Research Center",
+    "trials": [
+      {
+        "publicTitle": "CXXB750B12201",
+        "sponsorSiteId": " 5003",
+        "id": "970511b0-3818-4c2c-9cc5-224553eb35a5",
+        "nctId": "NCT05562934"
+      }
+    ],
+    "country": "US"
+  }
+]

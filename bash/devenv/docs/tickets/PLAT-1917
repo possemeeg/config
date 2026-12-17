@@ -1,0 +1,24 @@
+WITH status AS (
+    SELECT * FROM (
+      VALUES
+          (1, 'Placed'),
+          (2, 'Accepted'),
+          (3, 'Rejected'),
+          (4, 'Completed'),
+          (5, 'Cancelled'),
+          (6, 'Resulted')
+    ) stats (ord, val)
+)
+SELECT
+  contract,
+  ord,
+  val,
+  count(*)
+FROM status
+INNER JOIN premium_v2.view_reconciliation_list vrl
+  ON vrl.lab_order_status = status.val
+GROUP BY contract, ord, val
+ORDER BY contract, ord
+
+
+

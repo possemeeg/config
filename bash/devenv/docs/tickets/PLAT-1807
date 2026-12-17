@@ -1,0 +1,58 @@
+PLAT-1807.todo.txt
+
+
+#Notes from Juline:
+## Note: the 7 digit number eg 4603166 is lab order number
+
+## GSK COPD
+
+I'm not sure that the phone validation (the step that we are using for this is Review Medical Records) is capturing correctly on the reporting.  
+
+Anyone who PASSES through the STEP should be counted cumulatively on the report.  The report shows 2 patients have passed through this step. From the tests I had created 2 days ago, it should be 6 or 7.
+
+Sent via email separately 2 days ago:
+Review Medical Records - 6 or 7 (the last profile I deleted, I don't know if it keeps the metric if I deleted the profile)
+Site Review - 2 (both went through Review Medical Records)
+Rejected post phone validation - 4
+Rejected pre phone validation - 3 (all 3 went through Review Medical Records)
+In review - 1
+
+The patients WILL NOT stay in this step but simply pass through it.  
+The move on to other lands, like Rejected - Ineligible, Rejected - Dropped out, Rejected - Unresponsive, etc...
+OR Site Review if we are LUCKY!
+
+## AZ COPD
+
+Lab totals box
+Ioanna, I know when we meant on this box we thought it was wrong, but it's not, the requisition numbers you got were wrong.  When I dug a little deeper into the profiles the EOS values at the bottom were the following:
+
+1 Complete/Fail (4460772) Ellen (EOS 499 < this is a PASS)
+1 Complete/Pass (4603166) Peter (EOS 200 < this is a FAIL)
+
+So the Labs total box is correct!
+
+When I click on Total lab failed it brings up Peter with requisition # 4603166
+When I click on Total lab passed it brings up Ellen with requisition # 4460772 
+When I click on the Total labs pending it brings up the 2 labs that are actually "Accepted" (could we change the wording to match that so it should read Total labs Accepted)
+
+This is what I was working off of:
+1 placed (4620139)
+1 Approved (4620139)
+1 Rejected (4480525) 
+1 Complete/Fail (4460772)
+1 Complete/Pass (4603166) 
+
+### Funnel View
+There is no drill-down available on the funnel but I'm guessing the 'Through lab test" number is for the 1 patient that passed.  So if it were drilled down I'd like to confirm that it's Peter (4503166).
+
+Here are the definitions that we have been given by Will:
+
+* Placed: the order has been created in PWN systems, and has not yet been approved by their physician. It is currently being reviewed by the physician.
+* Accepted: the order has been reviewed by the Physician on the PWN side, and has been approved. The patient can go to the Quest lab of their choice at that point. This is also the point where the patient will get the email with the lab order link, and the lab testing locations (TNP (tests not performed) will be listed as Incompletes)
+* Rejected: the order has been reviewed by the Physician, but has been rejected. I don’t see a reason why this would happen, and PWN should be contacted for more information at this point
+* Completed: the patient when for their test, the results came back and are now available. This is the “normal” flow
+* Cancelled: the order has been canceled [by us?] (a bit fuzzy on what this means though). For AZ, we have no agreement with regards to canceled labs, so
+* Resulted: the patient went for their test, some results came back, but are under review by someone in PWN because of some anomaly and are not available yet. I think this might be where the infamous “dry stick” would show up.
+
+
+

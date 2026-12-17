@@ -1,0 +1,14 @@
+export GEOLOCATION_DB_HOST=0.0.0.0
+export GEOLOCATION_DB_USERNAME=root
+export GEOLOCATION_DB_PASSWORD=password
+export GEOLOCATION_SUBSCRIPTION_TOPIC=test-trial-events
+export GEOLOCATION_LOG_LEVEL=DEBUG
+export GOOGLE_MAPS_KEY=AIzaSyAwhfR9ztYxUEjVSfOf2rXrsKzWAuLPUTk
+export ENV=production
+export ES_ENV=production
+export ES_PASSWORD=9r2VKfQ2DwHf
+export ES_USERNAME=geolocation
+export REDIS_HOST=0.0.0.0
+export REDIS_PORT=6379
+export PUBSUB_EMULATOR_HOST=localhost:8085
+export PUBSUB_PROJECT_ID=localgeotest

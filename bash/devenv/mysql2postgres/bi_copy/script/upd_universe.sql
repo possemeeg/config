@@ -1,0 +1,30 @@
+INSERT INTO universe(
+  id,
+  curated_only,
+  created_at,
+  updated_at,
+  agency,
+  description,
+  allow_premium_trials,
+  status,
+  patient_data_reusable,
+  universe_type,
+  contract,
+  zendesk_ticket_subject
+)
+VALUES(
+    %(id)s,
+    %(curated_only)s,
+    %(curated_only),
+    %(created_at),
+    %(updated_at),
+    %(agency),
+    %(description),
+    %(allow_premium_trials),
+    %(status),
+    %(patient_data_reusable),
+    %(universe_type),
+    %(contract),
+    %(zendesk_ticket_subject)
+)
+

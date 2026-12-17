@@ -1,0 +1,25 @@
+{
+    "index": "papi-store",
+    "body":
+    {
+        "from" : 0, "size" : 10,
+        "query": {
+            "nested": {
+                "path": "profiles",
+                "query": {
+                    "term": {
+                        "profiles.profile_id": "5aba3187-a665-57de-af67-88eb8d7fce50"
+                    }
+                }
+            }
+        },
+        "_source": [
+            "account.email",
+            "account.preferred_language"
+        ],
+        "sort": [
+            {"updated_at": "desc"}
+        ]
+    }
+}
+

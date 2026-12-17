@@ -1,0 +1,14 @@
+{
+    "index": "papi-store",
+    "body":
+    {
+        "from" : 0, "size" : 10,
+        "query": {
+            "terms": {
+                "account.account_id": ["00633b64-ab68-5edc-9aa4-bc2a18fd1a1c"]
+            }
+        }
+    }
+}
+
+

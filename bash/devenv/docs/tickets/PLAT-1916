@@ -1,0 +1,22 @@
+
+mysql> select * from shortid where id in (294579, 297060);
++--------+--------------------------------------+
+| id     | profile_id                           |
++--------+--------------------------------------+
+| 294579 | 25553a95-94bd-5708-8e2b-9c1294562457 |
+| 297060 | 176e4ea0-de5c-5c88-ae45-7572681baea5 |
++--------+--------------------------------------+
+
+
+mysql> select * from step where profile_id in ('25553a95-94bd-5708-8e2b-9c1294562457', '176e4ea0-de5c-5c88-ae45-7572681baea5')
+
+
+
+select * from step where profile_id = '176e4ea0-de5c-5c88-ae45-7572681baea5' and step_name = 'site_review' and created_at = '2020-12-10 17:05:06';
+
+update step set step_date = '2020-12-07' where profile_id = '176e4ea0-de5c-5c88-ae45-7572681baea5' and step_name = 'site_review' and created_at = '2020-12-10 17:05:06';
+
+
+select * from step where profile_id = '25553a95-94bd-5708-8e2b-9c1294562457' and step_name = 'site_review' and created_at = '2020-12-11 19:45:35';
+
+update step set step_date = '2020-11-25' where profile_id = '25553a95-94bd-5708-8e2b-9c1294562457' and step_name = 'site_review' and created_at = '2020-12-11 19:45:35';

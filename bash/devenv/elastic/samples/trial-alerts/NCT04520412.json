@@ -1,0 +1,2811 @@
+{
+    "_index": "trial-alerts",
+    "_type": "_doc",
+    "_id": "new_NCT04520412",
+    "_version": 1,
+    "_seq_no": 436,
+    "_primary_term": 1,
+    "found": true,
+    "_source": {
+        "match": {
+            "premium": false,
+            "uses_annotation": true,
+            "updated_at": "2020-11-24T03:00:38.235245",
+            "propositions": [
+                {
+                    "inferred": 2.0,
+                    "string_answers": [
+                        "true"
+                    ],
+                    "value": "icd:G30:present"
+                },
+                {
+                    "inferred": 2.0,
+                    "string_answers": [
+                        "m",
+                        "f"
+                    ],
+                    "value": "patient:A02:present"
+                },
+                {
+                    "numeric_answers": [
+                        {
+                            "min": 50.0
+                        },
+                        {
+                            "max": 85.0
+                        }
+                    ],
+                    "inferred": 2.0,
+                    "value": "patient:A01:present"
+                },
+                {
+                    "inferred": 1.0,
+                    "string_answers": [
+                        "true"
+                    ],
+                    "value": "icd:<G30-G32>:present"
+                },
+                {
+                    "inferred": 1.0,
+                    "string_answers": [
+                        "true"
+                    ],
+                    "value": "icd:F_RDM02:present"
+                },
+                {
+                    "inferred": 1.0,
+                    "string_answers": [
+                        "true"
+                    ],
+                    "value": "icd:06_RDM01:present"
+                },
+                {
+                    "inferred": 1.0,
+                    "string_answers": [
+                        "true"
+                    ],
+                    "value": "icd:<F00-F09>:present"
+                },
+                {
+                    "inferred": 1.0,
+                    "string_answers": [
+                        "true"
+                    ],
+                    "value": "icd:05_RDM01:present"
+                },
+                {
+                    "inferred": 1.0,
+                    "string_answers": [
+                        "true"
+                    ],
+                    "value": "icd:06:present"
+                },
+                {
+                    "inferred": 1.0,
+                    "string_answers": [
+                        "true"
+                    ],
+                    "value": "icd:05:present"
+                }
+            ],
+            "query": {
+                "bool": {
+                    "should": [
+                        {
+                            "bool": {
+                                "must_not": [
+                                    {
+                                        "nested": {
+                                            "path": "patient_attributes",
+                                            "query": {
+                                                "exists": {
+                                                    "field": "patient_attributes.code"
+                                                }
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "bool": {
+                                "must": [
+                                    {
+                                        "bool": {
+                                            "should": [
+                                                {
+                                                    "bool": {
+                                                        "must": [
+                                                            {
+                                                                "nested": {
+                                                                    "path": "patient_attributes",
+                                                                    "query": {
+                                                                        "bool": {
+                                                                            "must": [
+                                                                                {
+                                                                                    "term": {
+                                                                                        "patient_attributes.ontology": "icd"
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "term": {
+                                                                                        "patient_attributes.code": "G30"
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "term": {
+                                                                                        "patient_attributes.tense": "present"
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "term": {
+                                                                                        "patient_attributes.value": "true"
+                                                                                    }
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "bool": {
+                                                        "must_not": [
+                                                            {
+                                                                "nested": {
+                                                                    "path": "patient_attributes",
+                                                                    "query": {
+                                                                        "bool": {
+                                                                            "must": [
+                                                                                {
+                                                                                    "term": {
+                                                                                        "patient_attributes.ontology": "icd"
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "term": {
+                                                                                        "patient_attributes.code": "G30"
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "term": {
+                                                                                        "patient_attributes.tense": "present"
+                                                                                    }
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            ],
+                                            "minimum_should_match": 1
+                                        }
+                                    },
+                                    {
+                                        "bool": {
+                                            "should": [
+                                                {
+                                                    "bool": {
+                                                        "must": [
+                                                            {
+                                                                "nested": {
+                                                                    "path": "patient_attributes",
+                                                                    "query": {
+                                                                        "bool": {
+                                                                            "must": [
+                                                                                {
+                                                                                    "term": {
+                                                                                        "patient_attributes.ontology": "patient"
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "term": {
+                                                                                        "patient_attributes.code": "A01"
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "term": {
+                                                                                        "patient_attributes.tense": "present"
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "range": {
+                                                                                        "patient_attributes.qty": {
+                                                                                            "gte": 50.0
+                                                                                        }
+                                                                                    }
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "bool": {
+                                                        "must_not": [
+                                                            {
+                                                                "nested": {
+                                                                    "path": "patient_attributes",
+                                                                    "query": {
+                                                                        "bool": {
+                                                                            "must": [
+                                                                                {
+                                                                                    "term": {
+                                                                                        "patient_attributes.ontology": "patient"
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "term": {
+                                                                                        "patient_attributes.code": "A01"
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "term": {
+                                                                                        "patient_attributes.tense": "present"
+                                                                                    }
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            ],
+                                            "minimum_should_match": 1
+                                        }
+                                    },
+                                    {
+                                        "bool": {
+                                            "should": [
+                                                {
+                                                    "bool": {
+                                                        "must": [
+                                                            {
+                                                                "nested": {
+                                                                    "path": "patient_attributes",
+                                                                    "query": {
+                                                                        "bool": {
+                                                                            "must": [
+                                                                                {
+                                                                                    "term": {
+                                                                                        "patient_attributes.ontology": "patient"
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "term": {
+                                                                                        "patient_attributes.code": "A01"
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "term": {
+                                                                                        "patient_attributes.tense": "present"
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "range": {
+                                                                                        "patient_attributes.qty": {
+                                                                                            "lte": 85.0
+                                                                                        }
+                                                                                    }
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "bool": {
+                                                        "must_not": [
+                                                            {
+                                                                "nested": {
+                                                                    "path": "patient_attributes",
+                                                                    "query": {
+                                                                        "bool": {
+                                                                            "must": [
+                                                                                {
+                                                                                    "term": {
+                                                                                        "patient_attributes.ontology": "patient"
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "term": {
+                                                                                        "patient_attributes.code": "A01"
+                                                                                    }
+                                                                                },
+                                                                                {
+                                                                                    "term": {
+                                                                                        "patient_attributes.tense": "present"
+                                                                                    }
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            ],
+                                            "minimum_should_match": 1
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "minimum_should_match": 1
+                }
+            },
+            "updated_by": "buildbot",
+            "patient_conditions": [
+                {
+                    "code": "M0000842",
+                    "cui": "UNKNOWN",
+                    "ontology": "mesh"
+                },
+                {
+                    "code": "M0005797",
+                    "cui": "UNKNOWN",
+                    "ontology": "mesh"
+                },
+                {
+                    "code": "M0002874",
+                    "cui": "UNKNOWN",
+                    "ontology": "mesh"
+                },
+                {
+                    "code": "M0003805",
+                    "cui": "UNKNOWN",
+                    "ontology": "mesh"
+                },
+                {
+                    "code": "M0014667",
+                    "cui": "UNKNOWN",
+                    "ontology": "mesh"
+                },
+                {
+                    "code": "M0371891",
+                    "cui": "UNKNOWN",
+                    "ontology": "mesh"
+                },
+                {
+                    "code": "M0029135",
+                    "cui": "UNKNOWN",
+                    "ontology": "mesh"
+                },
+                {
+                    "code": "M000601698",
+                    "cui": "UNKNOWN",
+                    "ontology": "mesh"
+                },
+                {
+                    "code": "M0002289",
+                    "cui": "UNKNOWN",
+                    "ontology": "mesh"
+                }
+            ],
+            "trial_conditions": [
+                {
+                    "code": "M0000842",
+                    "cui": "UNKNOWN",
+                    "ontology": "mesh"
+                },
+                {
+                    "code": "M0005797",
+                    "cui": "UNKNOWN",
+                    "ontology": "mesh"
+                },
+                {
+                    "code": "M0002874",
+                    "cui": "UNKNOWN",
+                    "ontology": "mesh"
+                },
+                {
+                    "code": "M0003805",
+                    "cui": "UNKNOWN",
+                    "ontology": "mesh"
+                },
+                {
+                    "code": "M0014667",
+                    "cui": "UNKNOWN",
+                    "ontology": "mesh"
+                },
+                {
+                    "code": "M0371891",
+                    "cui": "UNKNOWN",
+                    "ontology": "mesh"
+                },
+                {
+                    "code": "M0029135",
+                    "cui": "UNKNOWN",
+                    "ontology": "mesh"
+                },
+                {
+                    "code": "M000601698",
+                    "cui": "UNKNOWN",
+                    "ontology": "mesh"
+                },
+                {
+                    "code": "M0002289",
+                    "cui": "UNKNOWN",
+                    "ontology": "mesh"
+                }
+            ]
+        },
+        "sites": {
+            "updated_at": "2021-05-04T11:04:18.099961",
+            "updated_by": "geolocation",
+            "location": [
+                {
+                    "facility": {
+                        "name": "Cognitive Clinical Trials, LLC/Site 1132",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "85297",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Arizona",
+                            "city": "Gilbert"
+                        },
+                        "antidote_geo": {
+                            "lon": -111.7316557,
+                            "lat": 33.2774819
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "Banner Alzheimer's Institute/Site 1163",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "85006",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Arizona",
+                            "city": "Phoenix"
+                        },
+                        "antidote_geo": {
+                            "lon": -112.0616634,
+                            "lat": 33.4631962
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "Dignity Health d/b/a St. Joseph's Hospital and Medical Center/Site 1161",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "85013",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Arizona",
+                            "city": "Phoenix"
+                        },
+                        "antidote_geo": {
+                            "lon": -112.0804046,
+                            "lat": 33.4821999
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "Banner Sun Health Research Institute/Site 1162",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "85351",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Arizona",
+                            "city": "Sun City"
+                        },
+                        "antidote_geo": {
+                            "lon": -112.2857174,
+                            "lat": 33.6026714
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "Pharmacology Research Institute/Site 1127",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "90720",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "California",
+                            "city": "Los Alamitos"
+                        },
+                        "antidote_geo": {
+                            "lon": -118.0583222,
+                            "lat": 33.8038138
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "Collier Neurologic Specialists/Site 1121",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "34105",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Florida",
+                            "city": "Naples"
+                        },
+                        "antidote_geo": {
+                            "lon": -81.7690223,
+                            "lat": 26.1903781
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "Quantum Laboratories Inc./Site 1140",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "33064",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Florida",
+                            "city": "Pompano Beach"
+                        },
+                        "antidote_geo": {
+                            "lon": -80.12252749999999,
+                            "lat": 26.2745807
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "Great Lakes Clinical Trials/Site 1166",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "60640",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Illinois",
+                            "city": "Chicago"
+                        },
+                        "antidote_geo": {
+                            "lon": -87.669208,
+                            "lat": 41.975817
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "Indiana University School of Medicine/Site 1151",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "46202",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Indiana",
+                            "city": "Indianapolis"
+                        },
+                        "antidote_geo": {
+                            "lon": -86.16517139999999,
+                            "lat": 39.7815613
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "AllianceMultispecialtyResearch/Site 1118",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "67207",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Kansas",
+                            "city": "Wichita"
+                        },
+                        "antidote_geo": {
+                            "lon": -97.2329255,
+                            "lat": 37.6614293
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "Activmed Practices&Research/Site 1164",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "01843",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Massachusetts",
+                            "city": "Lawrence"
+                        },
+                        "antidote_geo": {
+                            "lon": -71.1275303,
+                            "lat": 42.7479907
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "University of Nebraska Medical Center-Hematology/Oncology Section/Site 1109",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "68106",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Nebraska",
+                            "city": "Omaha"
+                        },
+                        "antidote_geo": {
+                            "lon": -95.9758802,
+                            "lat": 41.2542645
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "Altea Research Institute, Las Vegas/Site 1159",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "89102",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Nevada",
+                            "city": "Las Vegas"
+                        },
+                        "antidote_geo": {
+                            "lon": -115.1816511,
+                            "lat": 36.1608498
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "UBMD Neurology/Site 1170",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "14203",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "New York",
+                            "city": "Buffalo"
+                        },
+                        "antidote_geo": {
+                            "lon": -78.7352418,
+                            "lat": 42.97400500000001
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "Cleveland Clinic Foundation/Site 1169",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "44107",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Ohio",
+                            "city": "Lakewood"
+                        },
+                        "antidote_geo": {
+                            "lon": -81.806039,
+                            "lat": 41.4836446
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "MDH Research, LLC/Site 1145",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "43082",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Ohio",
+                            "city": "Westerville"
+                        },
+                        "antidote_geo": {
+                            "lon": -82.94418999999999,
+                            "lat": 40.13817340000001
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "Oregon Neurology Associates/Site 1168",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "97477",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Oregon",
+                            "city": "Springfield"
+                        },
+                        "antidote_geo": {
+                            "lon": -123.0311174,
+                            "lat": 44.0705653
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "Texas Health Presbyterian Hospital - Dallas/Site 1156",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "75231",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Texas",
+                            "city": "Dallas"
+                        },
+                        "antidote_geo": {
+                            "lon": -96.7624479,
+                            "lat": 32.881145
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "Clinical Trials of Texas; Inc/Site 1158",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "78229",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Texas",
+                            "city": "San Antonio"
+                        },
+                        "antidote_geo": {
+                            "lon": -98.56308539999999,
+                            "lat": 29.5074376
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "Velocity Clinical Research, Salt Lake City/Site 1128",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "84088",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Utah",
+                            "city": "West Jordan"
+                        },
+                        "antidote_geo": {
+                            "lon": -111.9762061,
+                            "lat": 40.5899928
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "Okanagan Clinical Trials/Site 1015",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "V1Y 1Z9",
+                            "country": "Canada",
+                            "country_code": "CA",
+                            "state": "British Columbia",
+                            "city": "Kelowna"
+                        },
+                        "antidote_geo": {
+                            "lon": -119.4933713,
+                            "lat": 49.8900523
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "MedicalArtsHealth Research Grp/Site 1012",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "V1Y 4N7",
+                            "country": "Canada",
+                            "country_code": "CA",
+                            "state": "British Columbia",
+                            "city": "Kelowna"
+                        },
+                        "antidote_geo": {
+                            "lon": -119.457291,
+                            "lat": 49.8795319
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "MedicalArtsHealth Research Grp/Site 1013",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "V2A 5L5",
+                            "country": "Canada",
+                            "country_code": "CA",
+                            "state": "British Columbia",
+                            "city": "Penticton"
+                        },
+                        "antidote_geo": {
+                            "lon": -119.5897542,
+                            "lat": 49.4938526
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "The Medical Arts Health Research Group/Site 1016",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "V2A 5L5",
+                            "country": "Canada",
+                            "country_code": "CA",
+                            "state": "British Columbia",
+                            "city": "Penticton"
+                        },
+                        "antidote_geo": {
+                            "lon": -119.5897542,
+                            "lat": 49.4938526
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "MedicalArtsHealth Research Grp/Site 1014",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "V7T 1C5",
+                            "country": "Canada",
+                            "country_code": "CA",
+                            "state": "British Columbia",
+                            "city": "West Vancouver"
+                        },
+                        "antidote_geo": {
+                            "lon": -123.131529,
+                            "lat": 49.3284054
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "TrueNorthClinicalResearch Inc/Site 1008",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "B3M 1N2",
+                            "country": "Canada",
+                            "country_code": "CA",
+                            "state": "Nova Scotia",
+                            "city": "Halifax"
+                        },
+                        "antidote_geo": {
+                            "lon": -63.6699773,
+                            "lat": 44.65514049999999
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "Recherches Neuro-Hippocampe Inc., d/b/a Ottawa Memory Clinic/Site 1006",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "K1Z 1G3",
+                            "country": "Canada",
+                            "country_code": "CA",
+                            "state": "Ontario",
+                            "city": "Ottawa"
+                        },
+                        "antidote_geo": {
+                            "lon": -75.7455391,
+                            "lat": 45.3798757
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "Toronto Memory Program/Site 1002",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "M3B 2S7",
+                            "country": "Canada",
+                            "country_code": "CA",
+                            "state": "Ontario",
+                            "city": "Toronto"
+                        },
+                        "antidote_geo": {
+                            "lon": -79.3537806,
+                            "lat": 43.7584999
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "Toronto Western Hospital/Site 1003",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "M5T 2S8",
+                            "country": "Canada",
+                            "country_code": "CA",
+                            "state": "Ontario",
+                            "city": "Toronto"
+                        },
+                        "antidote_geo": {
+                            "lon": -79.4055865,
+                            "lat": 43.6533546
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "Clinique de la Memoire de l'Outaouais/Site 1017",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "J8T 8J1",
+                            "country": "Canada",
+                            "country_code": "CA",
+                            "state": "Quebec",
+                            "city": "Gatineau"
+                        },
+                        "antidote_geo": {
+                            "lon": -75.68734599999999,
+                            "lat": 45.48272
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "Q & T Research Sherbrooke Inc./Site 1010",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "J1J 2G2",
+                            "country": "Canada",
+                            "country_code": "CA",
+                            "state": "Quebec",
+                            "city": "Sherbrooke"
+                        },
+                        "antidote_geo": {
+                            "lon": -71.9266659,
+                            "lat": 45.3984494
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "True North Clinical Research/Site 1011",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "B4N 3R7",
+                            "country": "Canada",
+                            "country_code": "CA",
+                            "city": "Nova Scotia"
+                        },
+                        "antidote_geo": {
+                            "lon": -64.4708146,
+                            "lat": 45.0687867
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "name": "ALPHA Recherche Clinique/Site 1004",
+                        "antidote_resolution": "name",
+                        "address": {
+                            "zip": "G3K 2P8",
+                            "country": "Canada",
+                            "country_code": "CA",
+                            "city": "Quebec"
+                        },
+                        "antidote_geo": {
+                            "lon": -71.4218416,
+                            "lat": 46.8567171
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -117.161088,
+                            "lat": 32.7369094
+                        },
+                        "name": "Pacific Research Network, Inc / Site 1101",
+                        "address": {
+                            "zip": "92103",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "California",
+                            "city": "San Diego"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -117.8336061,
+                            "lat": 33.7572627
+                        },
+                        "name": "Syrentis Clinical Research / Site 1146",
+                        "address": {
+                            "zip": "92705",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "California",
+                            "city": "Santa Ana"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -80.090638,
+                            "lat": 26.601848
+                        },
+                        "name": "JEM Research Institute / Site 1108",
+                        "address": {
+                            "zip": "33462",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Florida",
+                            "city": "Atlantis"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -80.09089750000001,
+                            "lat": 26.473155
+                        },
+                        "name": "Brain Matters Research / Site 1144",
+                        "address": {
+                            "zip": "33445",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Florida",
+                            "city": "Delray Beach"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -80.14555100000001,
+                            "lat": 26.6329681
+                        },
+                        "name": "Finlay Medical Research Corp / Site 1122",
+                        "address": {
+                            "zip": "33467",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Florida",
+                            "city": "Greenacres City"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -80.14837899999999,
+                            "lat": 25.9812024
+                        },
+                        "name": "Velocity Clinical Research, Hallandale Beach / Site 1114",
+                        "address": {
+                            "zip": "33009",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Florida",
+                            "city": "Hallandale Beach"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -81.601697,
+                            "lat": 30.282953
+                        },
+                        "name": "Jacksonville Center for Clinical Research / Site 1110",
+                        "address": {
+                            "zip": "32216",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Florida",
+                            "city": "Jacksonville"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -81.938751,
+                            "lat": 28.9163748
+                        },
+                        "name": "Charter Research, LLC / Site 1119",
+                        "address": {
+                            "zip": "32159",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Florida",
+                            "city": "Lady Lake"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -80.22655449999999,
+                            "lat": 26.1865098
+                        },
+                        "name": "Innovative Clinical Research, Inc. / Site 1107",
+                        "address": {
+                            "zip": "33319",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Florida",
+                            "city": "Lauderhill"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -81.36519559999999,
+                            "lat": 28.6428689
+                        },
+                        "name": "ClinCloud, LLC / Site 1139",
+                        "address": {
+                            "zip": "32751",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Florida",
+                            "city": "Maitland"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -80.6987224,
+                            "lat": 28.3545909
+                        },
+                        "name": "Merritt Island Medical Research, LLC / Site 1143",
+                        "address": {
+                            "zip": "32952",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Florida",
+                            "city": "Merritt Island"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -82.7218584,
+                            "lat": 28.2386
+                        },
+                        "name": "Suncoast Clinical Research Inc. / Site 1120",
+                        "address": {
+                            "zip": "34652",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Florida",
+                            "city": "New Port Richey"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -81.47531889999999,
+                            "lat": 28.4639511
+                        },
+                        "name": "Clinical Neuroscience Solutions, Inc. / Site 1111",
+                        "address": {
+                            "zip": "32801",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Florida",
+                            "city": "Orlando"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -81.1027735,
+                            "lat": 29.2657908
+                        },
+                        "name": "Neurology Associates of Ormond Beach / Site 1149",
+                        "address": {
+                            "zip": "32174",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Florida",
+                            "city": "Ormond Beach"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -80.9803537,
+                            "lat": 29.1294182
+                        },
+                        "name": "Progressive Medical Research / Site 1102",
+                        "address": {
+                            "zip": "32127",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Florida",
+                            "city": "Port Orange"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -82.4156184,
+                            "lat": 28.0796797
+                        },
+                        "name": "Stedman Clinical Trials, LLC / Site 1153",
+                        "address": {
+                            "zip": "33613",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Florida",
+                            "city": "Tampa"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -82.51289249999999,
+                            "lat": 28.0397225
+                        },
+                        "name": "Accel Research Site - Tampa Clinical Research Unit / Site 1129",
+                        "address": {
+                            "zip": "33634",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Florida",
+                            "city": "Tampa"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -84.2836813,
+                            "lat": 33.7913095
+                        },
+                        "name": "NeuroStudies.net, LLC / Site 1142",
+                        "address": {
+                            "zip": "30033",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Georgia",
+                            "city": "Decatur"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -83.3600281,
+                            "lat": 42.50790019999999
+                        },
+                        "name": "Quest Research Institute / Site 1136",
+                        "address": {
+                            "zip": "48334",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Michigan",
+                            "city": "Farmington Hills"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -96.2004383,
+                            "lat": 41.2395091
+                        },
+                        "name": "Cognitive Clinical Trials, LLC / Site 1133",
+                        "address": {
+                            "zip": "68130",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Nebraska",
+                            "city": "Omaha"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -74.655801,
+                            "lat": 40.373581
+                        },
+                        "name": "Global Medical Institutes, LLC / Site 1167",
+                        "address": {
+                            "zip": "08540",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "New Jersey",
+                            "city": "Princeton"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -74.316728,
+                            "lat": 40.705449
+                        },
+                        "name": "The Cognitive Research Center of New Jersey / Site 1157",
+                        "address": {
+                            "zip": "07081",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "New Jersey",
+                            "city": "Springfield"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -74.239167,
+                            "lat": 39.9716373
+                        },
+                        "name": "Advanced Memory Research Institute of NJ, PC / Site 1116",
+                        "address": {
+                            "zip": "08755",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "New Jersey",
+                            "city": "Toms River"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -73.95170800000001,
+                            "lat": 40.602885
+                        },
+                        "name": "Integrative Clinical Trials LLC / Site 1126",
+                        "address": {
+                            "zip": "11229",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "New York",
+                            "city": "Brooklyn"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "is_active": true,
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -76.0574239,
+                            "lat": 43.0764184
+                        },
+                        "name": "Clarity Clinical Research/ Site 1134",
+                        "address": {
+                            "zip": "13057",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "New York",
+                            "city": "East Syracuse"
+                        }
+                    },
+                    "contact": {
+                        "last_name": "Clarity Clinical Research/ S 1134, MA/LMHC"
+                    },
+                    "status": "Recruiting",
+                    "contact_backup": {
+                        "last_name": "Hall, MS/MEd"
+                    }
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -74.153981,
+                            "lat": 40.534699
+                        },
+                        "name": "Richmond Behavioral Associates / Site 1105",
+                        "address": {
+                            "zip": "10312",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "New York",
+                            "city": "Staten Island"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -80.73030709999999,
+                            "lat": 35.1272008
+                        },
+                        "name": "AMC Research, LLC / Site 1123",
+                        "address": {
+                            "zip": "28105",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "North Carolina",
+                            "city": "Matthews"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -81.5099654,
+                            "lat": 41.462684
+                        },
+                        "name": "Insight Clinical Trials LLC / Site 1137",
+                        "address": {
+                            "zip": "44122",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Ohio",
+                            "city": "Beachwood"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -84.3226488,
+                            "lat": 39.35857590000001
+                        },
+                        "name": "Velocity Clinical Research / 1131",
+                        "address": {
+                            "zip": "45040",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Ohio",
+                            "city": "Cincinnati"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -122.7083825,
+                            "lat": 45.53757479999999
+                        },
+                        "name": "Summit Research Network(Oregon)Inc. / Site 1112",
+                        "address": {
+                            "zip": "97210",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Oregon",
+                            "city": "Portland"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -75.1206588,
+                            "lat": 40.1157913
+                        },
+                        "name": "Abington Neurological Associates, LTD / Site 1138",
+                        "address": {
+                            "zip": "19001",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Pennsylvania",
+                            "city": "Abington"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                },
+                {
+                    "facility": {
+                        "antidote_geo": {
+                            "lon": -77.232308,
+                            "lat": 38.866437
+                        },
+                        "name": "Cognition Health / Site 1148",
+                        "address": {
+                            "zip": "22031",
+                            "country": "United States",
+                            "country_code": "US",
+                            "state": "Virginia",
+                            "city": "Fairfax"
+                        }
+                    },
+                    "is_active": true,
+                    "status": "Recruiting"
+                }
+            ]
+        },
+        "required_header": {
+            "download_date": "ClinicalTrials.gov processed this data on May 04, 2021",
+            "link_text": "Link to the current ClinicalTrials.gov record.",
+            "url": "https://clinicaltrials.gov/show/NCT04520412"
+        },
+        "id_info": {
+            "org_study_id": "GV971-007",
+            "nct_id": "NCT04520412"
+        },
+        "brief_title": "A Study of Sodium Oligomannate (GV-971) in Participants With Mild to Moderate Alzheimer's Disease",
+        "acronym": "GREEN MEMORY",
+        "official_title": "A Phase 3, Multi-center, Randomized, Double-blind, Parallel-group, Placebo-controlled Clinical Trial to Evaluate the Efficacy and Safety of Sodium Oligomannate (GV-971) in Treatment of Mild to Moderate Alzheimer's Disease (GREEN MEMORY: GREen Valley 971 EvaluatioN Memory)",
+        "sponsors": {
+            "lead_sponsor": {
+                "agency": "Shanghai Greenvalley Pharmaceutical Co., Ltd.",
+                "agency_class": "Industry"
+            }
+        },
+        "source": "Shanghai Greenvalley Pharmaceutical Co., Ltd.",
+        "oversight_info": {
+            "is_fda_regulated_drug": "Yes",
+            "is_fda_regulated_device": "No"
+        },
+        "brief_summary": {
+            "textblock": "The purpose of this study is to evaluate the safety, tolerability and efficacy of GV-971 in\n      mild to moderate Alzheimer's disease."
+        },
+        "overall_status": "Recruiting",
+        "start_date": {
+            "attributes": {
+                "type": "Actual"
+            },
+            "raw": "October 27, 2020",
+            "value": "2020-10-27T00:00:00+00:00"
+        },
+        "completion_date": {
+            "attributes": {
+                "type": "Anticipated"
+            },
+            "raw": "October 2026",
+            "value": "2026-10-01T00:00:00+00:00"
+        },
+        "primary_completion_date": {
+            "attributes": {
+                "type": "Anticipated"
+            },
+            "raw": "December 2025",
+            "value": "2025-12-01T00:00:00+00:00"
+        },
+        "phase": "Phase 3",
+        "study_type": "Interventional",
+        "has_expanded_access": "No",
+        "study_design_info": {
+            "allocation": "Randomized",
+            "intervention_model": "Parallel Assignment",
+            "primary_purpose": "Treatment",
+            "masking": "Quadruple (Participant, Care Provider, Investigator, Outcomes Assessor)"
+        },
+        "primary_outcome": [
+            {
+                "measure": "Change from baseline in the ADAS-cog/11 score",
+                "time_frame": "Baseline, 48 weeks and 52 weeks",
+                "description": "Change from baseline in Alzheimer's Disease Assessments Scale - cognitive (ADAS-cog/11) scale total score. The total score of ADAS-cog/11 is 0-70, with higher scores mean a worse outcome."
+            },
+            {
+                "measure": "Change from baseline in the ADCS-CGIC score",
+                "time_frame": "Baseline, 48 weeks and 52 weeks",
+                "description": "Change from baseline on Alzheimer's Disease Cooperative Study - Clinical Global Impression of Change (ADCS-CGIC) scale total score. The total score of ADCS-CGIC is 1-7, with higher scores mean a worse outcome."
+            }
+        ],
+        "secondary_outcome": [
+            {
+                "measure": "Change from baseline in NPI score",
+                "time_frame": "Baseline, 36 Weeks, 52 Weeks",
+                "description": "Change from baseline in Neuropsychiatric Inventory (NPI) score. The total score of NPI is 0-144, with higher scores mean a worse outcome."
+            },
+            {
+                "measure": "Change from baseline in MMSE score",
+                "time_frame": "Baseline, 52 Weeks",
+                "description": "Change from baseline in Mini Mental State Examination (MMSE) score. The total score of MMSE is 0-30, with higher scores mean a better outcome."
+            },
+            {
+                "measure": "Change from baseline in ADCS-ADL23 score",
+                "time_frame": "Baseline, 36 Weeks, 52 Weeks",
+                "description": "Change from baseline in Alzheimer's Disease Cooperative Study - Activities of Daily Living; 23-item Scale (ADCS-ADL23) score. The total score of ADCS-ADL23 is 0-78, with higher scores mean a better outcome."
+            },
+            {
+                "measure": "Change from baseline in NPI caregiver items",
+                "time_frame": "Baseline, 52 Weeks",
+                "description": "Change from baseline in Neuropsychiatric Inventory (NPI) caregiver items . The total score of NPI caregiver items is 0-60, with higher scores mean a worse outcome."
+            },
+            {
+                "measure": "Change from baseline in ZBI score",
+                "time_frame": "Baseline, 52 Weeks",
+                "description": "Change from baseline in Zarit Burden Interview (ZBI) score. The total score of ZBI is 0-88, with higher scores mean a worse outcome."
+            },
+            {
+                "measure": "Assess the efficacy of GV-971 throughout the OLE period",
+                "time_frame": "Baseline, 52 Weeks, 78 Weeks",
+                "description": "Change from baseline in Alzheimer's Disease Assessments Scale - cognitive (ADAS-cog/11) scale total score. The total score of ADAS-cog/11 is 0-70, with higher scores mean a worse outcome."
+            },
+            {
+                "measure": "Assess the efficacy of GV-971 throughout the OLE period",
+                "time_frame": "Baseline, 52 Weeks, 78 Weeks",
+                "description": "Change from baseline on Alzheimer's Disease Cooperative Study - Clinical Global Impression of Change (ADCS-CGIC) scale total score. The total score of ADCS-CGIC is 1-7, with higher scores mean a worse outcome."
+            }
+        ],
+        "other_outcome": [
+            {
+                "measure": "Evaluate the population PK",
+                "time_frame": "Baseline, 12 Weeks, 24 Weeks, 52 Weeks",
+                "description": "Determine serum levels of GV-971 in population PK"
+            },
+            {
+                "measure": "Evaluate the effect of GV-971 on brain structure neurodegeneration",
+                "time_frame": "Baseline, 52 Weeks",
+                "description": "Changes from baseline in volumetric magnetic resonance imaging (MRI)"
+            }
+        ],
+        "number_of_arms": 2,
+        "enrollment": {
+            "attributes": {
+                "type": "Anticipated"
+            },
+            "value": 2046
+        },
+        "condition": [
+            "Alzheimer Disease"
+        ],
+        "arm_group": [
+            {
+                "arm_group_label": "GV-971",
+                "arm_group_type": "Experimental"
+            },
+            {
+                "arm_group_label": "Placebo",
+                "arm_group_type": "Placebo Comparator"
+            }
+        ],
+        "intervention": [
+            {
+                "intervention_type": "Drug",
+                "intervention_name": "GV-971",
+                "description": "Administered PO",
+                "arm_group_label": [
+                    "GV-971"
+                ]
+            },
+            {
+                "intervention_type": "Drug",
+                "intervention_name": "Placebo",
+                "description": "Administered PO",
+                "arm_group_label": [
+                    "Placebo"
+                ]
+            }
+        ],
+        "eligibility": {
+            "criteria": {
+                "textblock": "Inclusion Criteria:\n\n          -  Mild to moderate AD per NIA-AA.\n\n          -  History of cognitive and functional decline over at least 1 year.\n\n          -  MMSE scores between 11 and 24 (inclusive) at baseline.\n\n          -  Brain MRI scan show the highest possibility of AD.\n\n          -  Have a study partner/caregiver.\n\n        Exclusion Criteria:\n\n          -  Diagnosis of a dementia-related central nervous system disease other than AD.\n\n          -  Major structural brain disease as judged by MRI.\n\n          -  A resting heart rate of < 50 beats per minute (bpm) after 5 minutes of rest in sitting\n             or supine position.\n\n          -  Major medical illness or unstable medical condition within 6 months of screening.\n\n          -  Concomitant use of AChEIs and/or memantine within 30 days before first MMSE score, and\n             during the study.\n\n          -  Inadequate hepatic function.\n\n          -  Inadequate organ and marrow function.\n\n          -  ECG clinically significant abnormalities."
+            },
+            "gender": "Both",
+            "minimum_age": "50 Years",
+            "maximum_age": "85 Years",
+            "healthy_volunteers": "No"
+        },
+        "overall_official": [
+            {
+                "last_name": "Study Director, Ph D",
+                "role": "Study Director",
+                "affiliation": "Shanghai Green Valley Pharmaceutical Co., Ltd."
+            }
+        ],
+        "overall_contact": {
+            "last_name": "Medical Director, Ph D",
+            "phone": "847-616-9715",
+            "email": "greenmemory@shgvp.com"
+        },
+        "overall_contact_backup": {
+            "last_name": "Operations Manager",
+            "phone": "847-616-9715",
+            "email": "greenmemory@shgvp.com"
+        },
+        "location": [
+            {
+                "facility": {
+                    "name": "Cognitive Clinical Trials, LLC/Site 1132",
+                    "address": {
+                        "city": "Gilbert",
+                        "state": "Arizona",
+                        "zip": "85297",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Banner Alzheimer's Institute/Site 1163",
+                    "address": {
+                        "city": "Phoenix",
+                        "state": "Arizona",
+                        "zip": "85006",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Dignity Health d/b/a St. Joseph's Hospital and Medical Center/Site 1161",
+                    "address": {
+                        "city": "Phoenix",
+                        "state": "Arizona",
+                        "zip": "85013",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Banner Sun Health Research Institute/Site 1162",
+                    "address": {
+                        "city": "Sun City",
+                        "state": "Arizona",
+                        "zip": "85351",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Pharmacology Research Institute/Site 1127",
+                    "address": {
+                        "city": "Los Alamitos",
+                        "state": "California",
+                        "zip": "90720",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Pacific Research Network, Inc / Site 1101",
+                    "address": {
+                        "city": "San Diego",
+                        "state": "California",
+                        "zip": "92103",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Syrentis Clinical Research / Site 1146",
+                    "address": {
+                        "city": "Santa Ana",
+                        "state": "California",
+                        "zip": "92705",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "JEM Research Institute / Site 1108",
+                    "address": {
+                        "city": "Atlantis",
+                        "state": "Florida",
+                        "zip": "33462",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Brain Matters Research / Site 1144",
+                    "address": {
+                        "city": "Delray Beach",
+                        "state": "Florida",
+                        "zip": "33445",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Finlay Medical Research Corp / Site 1122",
+                    "address": {
+                        "city": "Greenacres City",
+                        "state": "Florida",
+                        "zip": "33467",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Velocity Clinical Research, Hallandale Beach / Site 1114",
+                    "address": {
+                        "city": "Hallandale Beach",
+                        "state": "Florida",
+                        "zip": "33009",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Jacksonville Center for Clinical Research / Site 1110",
+                    "address": {
+                        "city": "Jacksonville",
+                        "state": "Florida",
+                        "zip": "32216",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Charter Research, LLC / Site 1119",
+                    "address": {
+                        "city": "Lady Lake",
+                        "state": "Florida",
+                        "zip": "32159",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Innovative Clinical Research, Inc. / Site 1107",
+                    "address": {
+                        "city": "Lauderhill",
+                        "state": "Florida",
+                        "zip": "33319",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "ClinCloud, LLC / Site 1139",
+                    "address": {
+                        "city": "Maitland",
+                        "state": "Florida",
+                        "zip": "32751",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Merritt Island Medical Research, LLC / Site 1143",
+                    "address": {
+                        "city": "Merritt Island",
+                        "state": "Florida",
+                        "zip": "32952",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Collier Neurologic Specialists/Site 1121",
+                    "address": {
+                        "city": "Naples",
+                        "state": "Florida",
+                        "zip": "34105",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Suncoast Clinical Research Inc. / Site 1120",
+                    "address": {
+                        "city": "New Port Richey",
+                        "state": "Florida",
+                        "zip": "34652",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Clinical Neuroscience Solutions, Inc. / Site 1111",
+                    "address": {
+                        "city": "Orlando",
+                        "state": "Florida",
+                        "zip": "32801",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Neurology Associates of Ormond Beach / Site 1149",
+                    "address": {
+                        "city": "Ormond Beach",
+                        "state": "Florida",
+                        "zip": "32174",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Quantum Laboratories Inc./Site 1140",
+                    "address": {
+                        "city": "Pompano Beach",
+                        "state": "Florida",
+                        "zip": "33064",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Progressive Medical Research / Site 1102",
+                    "address": {
+                        "city": "Port Orange",
+                        "state": "Florida",
+                        "zip": "32127",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Stedman Clinical Trials, LLC / Site 1153",
+                    "address": {
+                        "city": "Tampa",
+                        "state": "Florida",
+                        "zip": "33613",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Accel Research Site - Tampa Clinical Research Unit / Site 1129",
+                    "address": {
+                        "city": "Tampa",
+                        "state": "Florida",
+                        "zip": "33634",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "NeuroStudies.net, LLC / Site 1142",
+                    "address": {
+                        "city": "Decatur",
+                        "state": "Georgia",
+                        "zip": "30033",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Great Lakes Clinical Trials/Site 1166",
+                    "address": {
+                        "city": "Chicago",
+                        "state": "Illinois",
+                        "zip": "60640",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Indiana University School of Medicine/Site 1151",
+                    "address": {
+                        "city": "Indianapolis",
+                        "state": "Indiana",
+                        "zip": "46202",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "AllianceMultispecialtyResearch/Site 1118",
+                    "address": {
+                        "city": "Wichita",
+                        "state": "Kansas",
+                        "zip": "67207",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Activmed Practices&Research/Site 1164",
+                    "address": {
+                        "city": "Lawrence",
+                        "state": "Massachusetts",
+                        "zip": "01843",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Quest Research Institute / Site 1136",
+                    "address": {
+                        "city": "Farmington Hills",
+                        "state": "Michigan",
+                        "zip": "48334",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "University of Nebraska Medical Center-Hematology/Oncology Section/Site 1109",
+                    "address": {
+                        "city": "Omaha",
+                        "state": "Nebraska",
+                        "zip": "68106",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Cognitive Clinical Trials, LLC / Site 1133",
+                    "address": {
+                        "city": "Omaha",
+                        "state": "Nebraska",
+                        "zip": "68130",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Altea Research Institute, Las Vegas/Site 1159",
+                    "address": {
+                        "city": "Las Vegas",
+                        "state": "Nevada",
+                        "zip": "89102",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Global Medical Institutes, LLC / Site 1167",
+                    "address": {
+                        "city": "Princeton",
+                        "state": "New Jersey",
+                        "zip": "08540",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "The Cognitive Research Center of New Jersey / Site 1157",
+                    "address": {
+                        "city": "Springfield",
+                        "state": "New Jersey",
+                        "zip": "07081",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Advanced Memory Research Institute of NJ, PC / Site 1116",
+                    "address": {
+                        "city": "Toms River",
+                        "state": "New Jersey",
+                        "zip": "08755",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Integrative Clinical Trials LLC / Site 1126",
+                    "address": {
+                        "city": "Brooklyn",
+                        "state": "New York",
+                        "zip": "11229",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "UBMD Neurology/Site 1170",
+                    "address": {
+                        "city": "Buffalo",
+                        "state": "New York",
+                        "zip": "14203",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Clarity Clinical Research/ Site 1134",
+                    "address": {
+                        "city": "East Syracuse",
+                        "state": "New York",
+                        "zip": "13057",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting",
+                "contact": {
+                    "last_name": "Clarity Clinical Research/ S 1134, MA/LMHC"
+                },
+                "contact_backup": {
+                    "last_name": "Hall, MS/MEd"
+                }
+            },
+            {
+                "facility": {
+                    "name": "Richmond Behavioral Associates / Site 1105",
+                    "address": {
+                        "city": "Staten Island",
+                        "state": "New York",
+                        "zip": "10312",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "AMC Research, LLC / Site 1123",
+                    "address": {
+                        "city": "Matthews",
+                        "state": "North Carolina",
+                        "zip": "28105",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Insight Clinical Trials LLC / Site 1137",
+                    "address": {
+                        "city": "Beachwood",
+                        "state": "Ohio",
+                        "zip": "44122",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Velocity Clinical Research / 1131",
+                    "address": {
+                        "city": "Cincinnati",
+                        "state": "Ohio",
+                        "zip": "45040",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Cleveland Clinic Foundation/Site 1169",
+                    "address": {
+                        "city": "Lakewood",
+                        "state": "Ohio",
+                        "zip": "44107",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "MDH Research, LLC/Site 1145",
+                    "address": {
+                        "city": "Westerville",
+                        "state": "Ohio",
+                        "zip": "43082",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Summit Research Network(Oregon)Inc. / Site 1112",
+                    "address": {
+                        "city": "Portland",
+                        "state": "Oregon",
+                        "zip": "97210",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Oregon Neurology Associates/Site 1168",
+                    "address": {
+                        "city": "Springfield",
+                        "state": "Oregon",
+                        "zip": "97477",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Abington Neurological Associates, LTD / Site 1138",
+                    "address": {
+                        "city": "Abington",
+                        "state": "Pennsylvania",
+                        "zip": "19001",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Texas Health Presbyterian Hospital - Dallas/Site 1156",
+                    "address": {
+                        "city": "Dallas",
+                        "state": "Texas",
+                        "zip": "75231",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Clinical Trials of Texas; Inc/Site 1158",
+                    "address": {
+                        "city": "San Antonio",
+                        "state": "Texas",
+                        "zip": "78229",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Velocity Clinical Research, Salt Lake City/Site 1128",
+                    "address": {
+                        "city": "West Jordan",
+                        "state": "Utah",
+                        "zip": "84088",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Cognition Health / Site 1148",
+                    "address": {
+                        "city": "Fairfax",
+                        "state": "Virginia",
+                        "zip": "22031",
+                        "country": "United States",
+                        "country_code": "US"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Okanagan Clinical Trials/Site 1015",
+                    "address": {
+                        "city": "Kelowna",
+                        "state": "British Columbia",
+                        "zip": "V1Y 1Z9",
+                        "country": "Canada",
+                        "country_code": "CA"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "MedicalArtsHealth Research Grp/Site 1012",
+                    "address": {
+                        "city": "Kelowna",
+                        "state": "British Columbia",
+                        "zip": "V1Y 4N7",
+                        "country": "Canada",
+                        "country_code": "CA"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "MedicalArtsHealth Research Grp/Site 1013",
+                    "address": {
+                        "city": "Penticton",
+                        "state": "British Columbia",
+                        "zip": "V2A 5L5",
+                        "country": "Canada",
+                        "country_code": "CA"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "The Medical Arts Health Research Group/Site 1016",
+                    "address": {
+                        "city": "Penticton",
+                        "state": "British Columbia",
+                        "zip": "V2A 5L5",
+                        "country": "Canada",
+                        "country_code": "CA"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "MedicalArtsHealth Research Grp/Site 1014",
+                    "address": {
+                        "city": "West Vancouver",
+                        "state": "British Columbia",
+                        "zip": "V7T 1C5",
+                        "country": "Canada",
+                        "country_code": "CA"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "TrueNorthClinicalResearch Inc/Site 1008",
+                    "address": {
+                        "city": "Halifax",
+                        "state": "Nova Scotia",
+                        "zip": "B3M 1N2",
+                        "country": "Canada",
+                        "country_code": "CA"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Recherches Neuro-Hippocampe Inc., d/b/a Ottawa Memory Clinic/Site 1006",
+                    "address": {
+                        "city": "Ottawa",
+                        "state": "Ontario",
+                        "zip": "K1Z 1G3",
+                        "country": "Canada",
+                        "country_code": "CA"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Toronto Memory Program/Site 1002",
+                    "address": {
+                        "city": "Toronto",
+                        "state": "Ontario",
+                        "zip": "M3B 2S7",
+                        "country": "Canada",
+                        "country_code": "CA"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Toronto Western Hospital/Site 1003",
+                    "address": {
+                        "city": "Toronto",
+                        "state": "Ontario",
+                        "zip": "M5T 2S8",
+                        "country": "Canada",
+                        "country_code": "CA"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Clinique de la Memoire de l'Outaouais/Site 1017",
+                    "address": {
+                        "city": "Gatineau",
+                        "state": "Quebec",
+                        "zip": "J8T 8J1",
+                        "country": "Canada",
+                        "country_code": "CA"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "Q & T Research Sherbrooke Inc./Site 1010",
+                    "address": {
+                        "city": "Sherbrooke",
+                        "state": "Quebec",
+                        "zip": "J1J 2G2",
+                        "country": "Canada",
+                        "country_code": "CA"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "True North Clinical Research/Site 1011",
+                    "address": {
+                        "city": "Nova Scotia",
+                        "zip": "B4N 3R7",
+                        "country": "Canada",
+                        "country_code": "CA"
+                    }
+                },
+                "status": "Recruiting"
+            },
+            {
+                "facility": {
+                    "name": "ALPHA Recherche Clinique/Site 1004",
+                    "address": {
+                        "city": "Quebec",
+                        "zip": "G3K 2P8",
+                        "country": "Canada",
+                        "country_code": "CA"
+                    }
+                },
+                "status": "Recruiting"
+            }
+        ],
+        "location_countries": {
+            "country": [
+                "Canada",
+                "United States"
+            ]
+        },
+        "verification_date": {
+            "raw": "April 2021",
+            "value": "2021-04-01T00:00:00+00:00"
+        },
+        "study_first_submitted": {
+            "raw": "August 11, 2020",
+            "value": "2020-08-11T00:00:00+00:00"
+        },
+        "study_first_submitted_qc": {
+            "raw": "August 18, 2020",
+            "value": "2020-08-18T00:00:00+00:00"
+        },
+        "study_first_posted": {
+            "attributes": {
+                "type": "Actual"
+            },
+            "raw": "August 20, 2020",
+            "value": "2020-08-20T00:00:00+00:00"
+        },
+        "last_update_submitted": {
+            "raw": "April 29, 2021",
+            "value": "2021-04-29T00:00:00+00:00"
+        },
+        "last_update_submitted_qc": {
+            "raw": "April 29, 2021",
+            "value": "2021-04-29T00:00:00+00:00"
+        },
+        "last_update_posted": {
+            "attributes": {
+                "type": "Actual"
+            },
+            "raw": "May 3, 2021",
+            "value": "2021-05-03T00:00:00+00:00"
+        },
+        "responsible_party": {
+            "responsible_party_type": "Sponsor"
+        },
+        "condition_browse": {
+            "mesh_term": [
+                "Alzheimer Disease"
+            ]
+        },
+        "patient_data": {
+            "sharing_ipd": "Undecided"
+        },
+        "antidote_last_updated": "2021-05-05",
+        "status_category": "Open",
+        "study_design": "Allocation: Randomized, Intervention Model: Parallel Assignment, Masking: Quadruple (Participant, Care Provider, Investigator, Outcomes Assessor), Primary Purpose: Treatment",
+        "derived_fields": {
+            "updated_at": "2021-05-05T10:56:44.459726",
+            "updated_by": "derived_fields_worker",
+            "last_patient_in": [
+                {
+                    "raw_text": "baseline, 48 weeks and 52 weeks",
+                    "values": [
+                        336,
+                        364
+                    ]
+                }
+            ]
+        },
+        "trial_alerts_change": "changed location"
+    },
+    "translations": {
+        "es": {
+            "brief_title": "A Study of Sodium Oligomannate (GV-971) in Participants With Mild to Moderate Alzheimer's Disease",
+            "brief_summary": {
+                "textblock": "The purpose of this study is to evaluate the safety, tolerability and efficacy of GV-971 in\n      mild to moderate Alzheimer's disease."
+            },
+            "secondary_outcome": [
+                {
+                    "measure": "Change from baseline in NPI score",
+                    "time_frame": "Baseline, 36 Weeks, 52 Weeks",
+                    "description": "Change from baseline in Neuropsychiatric Inventory (NPI) score. The total score of NPI is 0-144, with higher scores mean a worse outcome."
+                },
+                {
+                    "measure": "Change from baseline in MMSE score",
+                    "time_frame": "Baseline, 52 Weeks",
+                    "description": "Change from baseline in Mini Mental State Examination (MMSE) score. The total score of MMSE is 0-30, with higher scores mean a better outcome."
+                },
+                {
+                    "measure": "Change from baseline in ADCS-ADL23 score",
+                    "time_frame": "Baseline, 36 Weeks, 52 Weeks",
+                    "description": "Change from baseline in Alzheimer's Disease Cooperative Study - Activities of Daily Living; 23-item Scale (ADCS-ADL23) score. The total score of ADCS-ADL23 is 0-78, with higher scores mean a better outcome."
+                },
+                {
+                    "measure": "Change from baseline in NPI caregiver items",
+                    "time_frame": "Baseline, 52 Weeks",
+                    "description": "Change from baseline in Neuropsychiatric Inventory (NPI) caregiver items . The total score of NPI caregiver items is 0-60, with higher scores mean a worse outcome."
+                },
+                {
+                    "measure": "Change from baseline in ZBI score",
+                    "time_frame": "Baseline, 52 Weeks",
+                    "description": "Change from baseline in Zarit Burden Interview (ZBI) score. The total score of ZBI is 0-88, with higher scores mean a worse outcome."
+                },
+                {
+                    "measure": "Assess the efficacy of GV-971 throughout the OLE period",
+                    "time_frame": "Baseline, 52 Weeks, 78 Weeks",
+                    "description": "Change from baseline in Alzheimer's Disease Assessments Scale - cognitive (ADAS-cog/11) scale total score. The total score of ADAS-cog/11 is 0-70, with higher scores mean a worse outcome."
+                },
+                {
+                    "measure": "Assess the efficacy of GV-971 throughout the OLE period",
+                    "time_frame": "Baseline, 52 Weeks, 78 Weeks",
+                    "description": "Change from baseline on Alzheimer's Disease Cooperative Study - Clinical Global Impression of Change (ADCS-CGIC) scale total score. The total score of ADCS-CGIC is 1-7, with higher scores mean a worse outcome."
+                }
+            ]
+        },
+        "fr": {
+        }
+    }
+}

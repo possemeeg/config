@@ -1,0 +1,17 @@
+{
+    "index": "trial-store",
+    "body":
+    {
+        "query": {
+            "patient_attributes": [
+                {
+                    "id": "dd3af86c-1506-58a0-a50b-50c69c8a3f7d",
+                    "value": "c6ffccb9-5a6e-52bd-8aa3-e98722bb0158"
+                }
+            ]
+        },
+        "size": 0,
+        "from": 0,
+        "session": "3536e15d-4b3f-4bd6-83b2-4ef1fecfb27f"
+    }
+}

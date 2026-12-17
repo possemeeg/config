@@ -1,0 +1,1 @@
+python publish.py -c config/premium-api.yaml -m messages/premium_profile_updated.yaml

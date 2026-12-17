@@ -1,0 +1,14 @@
+{
+    "index": "patient-store",
+    "body":
+    {
+        "from" : 0, "size" : 10,
+        "query": {
+            "terms": {
+                "ppi.email": ["johnny.booberly@antidote.me"]
+            }
+        }
+    }
+
+
+

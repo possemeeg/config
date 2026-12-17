@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: hello-node
+  name: hello-node
+  namespace: test-ns
+spec:
+  selector:
+    matchLabels:
+      app: hello-node
+  template:
+    metadata:
+      labels:
+        app: hello-node
+    spec:
+      containers:
+      - image: k8s.gcr.io/echoserver:1.4
+        imagePullPolicy: IfNotPresent
+        name: echoserver
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: hello-node
+  name: hello-node
+  namespace: test-ns
+spec:
+  ports:
+  - nodePort: 31462
+    port: 8080
+    protocol: TCP
+    targetPort: 8080
+  selector:
+    app: hello-node
+  type: LoadBalancer
+

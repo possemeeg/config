@@ -1,0 +1,16 @@
+{
+    "index": "trial-store",
+    "body":
+    {
+        "from" : 0,
+        "size": 10,
+        "query": {
+            "terms": {
+                "_id": ["faebd18d-c58a-4911-954c-abed57127070"]
+            }
+        },
+        "sort": "_id"
+    }
+}
+
+

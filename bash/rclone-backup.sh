@@ -3,19 +3,16 @@
 #
 # See find-lots-of-file-dirs.sh to edit ~/Documents/.rclone-ignore
 
-TEST_MODE=$1
-if [ "$TEST_MODE" == "1" ]
-then
-    TEST_FILES_TO_CP=files-to-cp.txt
-    TEST_EXCLUDED=excluded.txt
-    echo "Test mode: creating files $TEST_FILES_TO_CP and $TEST_EXCLUDED"
-else
-    if [ "$RCLONE_BACKUP_REMOTE" == "" ]
-    then
-        echo "Must set RCLONE_BACKUP_REMOTE - do: rclone listremotes"
-        exit 1
-    fi
-fi
+set -euo pipefail
+
+RCLONE_BACKUP_REMOTE=${1:?"Missing remote"}
+RCLONE_BACKUP_ROOT=${2:?"Missing backup root"}
+TEST_MODE=${3:-false}
+
+case "$TEST_MODE" in
+  true|false) ;;
+  *) echo "TEST_MODE must be 'true' or 'false' (got '$TEST_MODE')" >&2; exit 1 ;;
+esac
 
 HARD_EXCLUDE_FROM_FILE=$HOME/Documents/.rclone-ignore
 EXCLUDE_FROM_FILE="$(mktemp)"
@@ -56,10 +53,10 @@ then
     cp $EXCLUDE_FROM_FILE $TEST_EXCLUDED
     echo "Test mode: created $TEST_FILES_TO_CP and $TEST_EXCLUDED"
 else
-    REMOTE_ROOT="backup/`hostname`"
+    REMOTE_ROOT="${RCLONE_BACKUP_ROOT}`hostname`"
     STATS_ROOT="$REMOTE_ROOT/`printf '%(%Y-%m-%d %H:%M:%S)T' -1`"
     echo "Syncing (what about?) to $RCLONE_BACKUP_REMOTE:$REMOTE_ROOT."
-    rclone sync . $RCLONE_BACKUP_REMOTE:$REMOTE_ROOT/current/Document --progress --skip-links --exclude-from=$EXCLUDE_FROM_FILE --backup-dir $RCLONE_BACKUP_REMOTE:$REMOTE_ROOT/old/Document --log-file=$LOG_FILE --log-level INFO
+    rclone sync . $RCLONE_BACKUP_REMOTE:$REMOTE_ROOT/current/Document --progress --skip-links --exclude-from=$EXCLUDE_FROM_FILE --backup-dir $RCLONE_BACKUP_REMOTE:$REMOTE_ROOT/old/Document --log-file=$LOG_FILE --log-level INFO --drive-use-trash=false
     rclone copyto $EXCLUDE_FROM_FILE $RCLONE_BACKUP_REMOTE:$STATS_ROOT/excluded-from-backup.txt
     rclone copy $LOG_FILE $RCLONE_BACKUP_REMOTE:$STATS_ROOT
     rm $LOG_FILE

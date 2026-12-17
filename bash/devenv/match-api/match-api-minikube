@@ -1,0 +1,16 @@
+ve-match-api
+minikube start --kubernetes-version=v1.14.1 && minikube ssh "sudo sysctl -w vm.max_map_count=262144"
+
+export SOCRATES_DIR=/home/peter/Development/antidote/socrates
+export CONCEPT_CACHE_TEST_MODE=1
+unset ELASTIC_ENV
+export ELASTIC_USERNAME=match-client
+export ELASTIC_PASSWORD=password
+#export ELASTIC_PASSWORD=$(kubectl get secrets match-ts -o json | jq .data.elastic_password -r | base64 -d)
+
+kc-staging
+export GOOGLE_PLACES_KEY=$(kubectl get secrets match-ts -n staging -o json | jq .data.google_places_key -r | base64 -d)
+kc-minikube
+#export GOOGLE_PLACES_KEY=AIzaSyA5iNopUO66UW86WBfu0Utd-wh2mXefcmU
+
+export ES_HOST=0.0.0.0

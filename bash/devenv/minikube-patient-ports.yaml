@@ -1,0 +1,7 @@
+---
+namespace: 'default'
+ports:
+  - svc: atlas
+    port: '3306'
+  - svc: atlas
+    port: '9200'

@@ -1,0 +1,13 @@
+# PLAT-1672 
+#
+AstraZeneca Sponsor report
+https://trialreach.looker.com/dashboards/310?Prescreener=&Contract=Contract:%20Antidote%20Lab%20Test&Date=&filter_config=%7B%22Prescreener%22:%5B%7B%22type%22:%22%3D%22,%22values%22:%5B%7B%22constant%22:%22%22%7D,%7B%7D%5D,%22id%22:16%7D%5D,%22Contract%22:%5B%7B%22type%22:%22%3D%22,%22values%22:%5B%7B%22constant%22:%22Contract:%20Antidote%20Lab%20Test%22%7D,%7B%7D%5D,%22id%22:17%7D%5D,%22Date%22:%5B%7B%22type%22:%22anytime%22,%22values%22:%5B%7B%7D,%7B%7D%5D,%22id%22:18%7D%5D%7D
+new charts - they will select trial at top. Might restrict this by passing through 'labs' yes/no through
+
+
+mysql> use universe
+
+mysql> select * from universe u inner join premiumstep ps on ps.universe_id = u.id inner join premiumcomponent pc on pc.step_id = ps.id where pc.type = 'pwn_lab';
+
+
+premium - no labs is the sponsor report.

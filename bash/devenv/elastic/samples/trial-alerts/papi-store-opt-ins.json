@@ -1,0 +1,24 @@
+{
+  "index": "papi-store",
+  "body": {
+    "from": 0,
+    "size": 1,
+    "query": {
+      "nested": {
+        "path": "account.channels",
+        "query": {
+          "bool": {
+            "must": [
+              {
+                "match": {
+                  "account.channels.opt_in": false,
+                  "account.channels.name": "antidote_privacy_policy_5.0"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

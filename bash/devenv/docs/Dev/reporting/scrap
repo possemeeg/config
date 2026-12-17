@@ -1,0 +1,7 @@
+SELECT
+    profile_id,
+    order_status
+    ROW_NUMBER() OVER w as 'stuff'
+FROM lab
+LEFT JOIN labupdate ON labupdate.lab_id = lab.id
+WINDOW w AS (order by timestamp);

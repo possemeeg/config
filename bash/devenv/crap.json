@@ -1,0 +1,23 @@
+{
+    "query": {
+        "profile_id": "b30f1a71-c724-55de-b865-63bd90a494f1",
+        "fields": [
+            "id",
+            "distance",
+            "trial.id_info",
+            "trial.phase",
+            "trial.study_design",
+            "trial.study_type",
+            "trial.brief_title",
+            "trial.eligibility.healthy_volunteers",
+            "protocol"
+        ],
+        "trial_category": "PREMIUM"
+    },
+    "size": 10,
+    "from": 0,
+    "filters": []
+}
+
+
+eu.gcr.io/antidote-infrastructure/match:id-a1701da227

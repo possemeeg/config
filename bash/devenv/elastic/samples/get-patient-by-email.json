@@ -1,0 +1,13 @@
+{
+    "index": "papi-store",
+    "body":
+    {
+        "from" : 0, "size" : 10,
+        "query": {
+            "terms": {
+                "account.email": ["dan+225@testmail.antidote.me"]
+            }
+        }
+    }
+}
+

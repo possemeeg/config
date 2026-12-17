@@ -1,0 +1,12 @@
+2021-01-29 investigate GCP pub/sub, queues, notifications with k8s etc..... multiple workers a problem because pub/sub can deliver twice apparently gcp task queue not available to k8s
+2021-02-01 finish report stuff: steps and components 
+x 2021-01-19 Fix my PostgreSQL connections up for data studio
+x 2021-01-07 2020-11-09 Install docker +setup @newlaptop
+x 2021-01-07 2020-11-09 virtualvox VM +setup @newlaptop
+x 2021-01-07 2020-11-09 Install gcloud +setup @newlaptop
+x 2021-01-07 2020-11-09 Install kubectl, minikube, cloud_sql_proxy +setup @newlaptop
+x 2021-01-07 2020-11-09 Install mysql client and server +setup @newlaptop
+x 2021-01-07 2020-11-09 Helm +setup @newlaptop
+x 2021-01-07 2020-11-09 Account details for https://app.contentful.com/spaces/2ke744c0sqd2/home Will or Eve +setup
+x 2021-01-07 2020-11-09 Get antidote-sdk working - see antidote-sdk/requirements.txt
+x 2021-01-07 Will recommends the official MySQL graphical tool: https://www.mysql.com/products/workbench/

@@ -1,0 +1,13 @@
+{
+    "index": "trial-store",
+    "body":
+    {
+        "from" : 0, "size" : 2,
+        "query": {
+            "terms": {
+                "id_info.nct_id": ["NCT04102800"]
+            }
+        }
+    }
+}
+

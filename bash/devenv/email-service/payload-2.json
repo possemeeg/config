@@ -1,0 +1,48 @@
+{
+    "recipient": {
+        "email": "peter.metcalf@antidote.me",
+        "locale": "en-US"
+    },
+    "context": {
+        "is_first_email": false,
+        "studies": [
+            {
+                "id": "e89a34a4-438b-5820-a547-7a671ca44cd8",
+                "trial": {
+                    "id_info": {
+                        "nct_id": "NCT05377333"
+                    },
+                    "intervention": [
+                        {
+                            "intervention_type": "Drug",
+                            "intervention_name": "LY3457263"
+                        },
+                        {
+                            "intervention_type": "Drug",
+                            "intervention_name": "Placebo"
+                        },
+                        {
+                            "intervention_type": "Drug",
+                            "intervention_name": "Dulaglutide"
+                        }
+                    ],
+                    "brief_title": "A Study of LY3457263 Alone and in Combination With Dulaglutide (LY2189265) in Participants With Type 2 Diabetes"
+                },
+                "distance": 129.503
+            }
+        ],
+        "patient": {
+            "profile_id": "04505564-6e87-5ab8-9635-4f05f35e7663"
+        },
+        "campaign": {
+            "name": "trial-alerts-123",
+            "source": "antidote",
+            "medium": "email"
+        }
+    },
+    "categories": [
+        "source_app:trial-alerts-dev",
+        "recipient:patient",
+        "campaign:trial-alerts-123"
+    ]
+}

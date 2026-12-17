@@ -1,0 +1,13 @@
+{
+    "index": "papi-store",
+    "body":
+    {
+        "from" : 0, "size" : 10,
+        "query": {
+            "terms": {
+                "patient_id": ["215e4624-84fb-54d2-8804-48f9bb0a517d"]
+            }
+        }
+    }
+}
+

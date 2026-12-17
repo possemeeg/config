@@ -1,0 +1,16 @@
+httplib2
+google-auth
+protobuf
+websocket-client
+requests-oauthlib
+python-dateutil
+google-cloud-storage
+google-cloud-pubsub
+google-cloud-kms
+google-api-python-client
+jsonpath-ng
+
+elasticsearch_dsl
+
+
+

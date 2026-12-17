@@ -1,0 +1,13 @@
+{
+    "index": "papi-store",
+    "body":
+    {
+        "from" : 0,
+        "size": 10,
+        "query": {
+            "match_all": {}
+        },
+        "sort": "_id"
+    }
+}
+

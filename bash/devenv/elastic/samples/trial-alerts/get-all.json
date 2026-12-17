@@ -1,0 +1,143 @@
+{
+    "index": "trial-alerts",
+    "body":
+    {
+        "from" : 0,
+        "size" : 1,
+        "query": {
+            "bool": {
+                "filter": [
+                    {
+                        "bool": {
+                            "should": [
+                                {
+                                    "nested": {
+                                        "path": "match.trial_conditions",
+                                        "query": {
+                                            "term": {
+                                                "match.trial_conditions.code": "M0001885"
+                                            }
+                                        }
+                                    }
+                                },
+                                {
+                                    "nested": {
+                                        "path": "match.trial_conditions",
+                                        "query": {
+                                            "term": {
+                                                "match.trial_conditions.code": "M0020462"
+                                            }
+                                        }
+                                    }
+                                },
+                                {
+                                    "nested": {
+                                        "path": "match.trial_conditions",
+                                        "query": {
+                                            "term": {
+                                                "match.trial_conditions.code": "M0523646"
+                                            }
+                                        }
+                                    }
+                                },
+                                {
+                                    "nested": {
+                                        "path": "match.trial_conditions",
+                                        "query": {
+                                            "term": {
+                                                "match.trial_conditions.code": "M0549616"
+                                            }
+                                        }
+                                    }
+                                },
+                                {
+                                    "nested": {
+                                        "path": "match.trial_conditions",
+                                        "query": {
+                                            "term": {
+                                                "match.trial_conditions.code": "M0001886"
+                                            }
+                                        }
+                                    }
+                                },
+                                {
+                                    "nested": {
+                                        "path": "match.patient_conditions",
+                                        "query": {
+                                            "term": {
+                                                "match.patient_conditions.code": "M0001885"
+                                            }
+                                        }
+                                    }
+                                },
+                                {
+                                    "nested": {
+                                        "path": "match.patient_conditions",
+                                        "query": {
+                                            "term": {
+                                                "match.patient_conditions.code": "M0020462"
+                                            }
+                                        }
+                                    }
+                                },
+                                {
+                                    "nested": {
+                                        "path": "match.patient_conditions",
+                                        "query": {
+                                            "term": {
+                                                "match.patient_conditions.code": "M0523646"
+                                            }
+                                        }
+                                    }
+                                },
+                                {
+                                    "nested": {
+                                        "path": "match.patient_conditions",
+                                        "query": {
+                                            "term": {
+                                                "match.patient_conditions.code": "M0549616"
+                                            }
+                                        }
+                                    }
+                                },
+                                {
+                                    "nested": {
+                                        "path": "match.patient_conditions",
+                                        "query": {
+                                            "term": {
+                                                "match.patient_conditions.code": "M0001886"
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "bool": {
+                            "must_not": {
+                                "term": {
+                                    "match.premium": true
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "term": {
+                            "status_category": "Open"
+                        }
+                    },
+                    {
+                        "percolate": {
+                            "document": {
+                                "patient_attributes": []
+                            },
+                            "field": "match.query"
+                        }
+                    }
+                ]
+            }
+        }
+    }
+}
+

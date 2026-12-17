@@ -1,0 +1,8 @@
+/home/peter/Development/venv/elastic/lib/python3.10/site-packages/elasticsearch/connection/base.py:208: ElasticsearchWarning: [types removal] The parameter include_type_name should be explicitly specified in get mapping requests to prepare for 7.0. In 7.0 include_type_name will default to 'false', which means responses will omit the type name in mapping definitions.
+  warnings.warn(message, category=ElasticsearchWarning)
+/home/peter/Development/venv/elastic/lib/python3.10/site-packages/elasticsearch/connection/base.py:208: ElasticsearchWarning: [types removal] The parameter include_type_name should be explicitly specified in get indices requests to prepare for 7.0. In 7.0 include_type_name will default to 'false', which means responses will omit the type name in mapping definitions.
+  warnings.warn(message, category=ElasticsearchWarning)
+/home/peter/Development/venv/elastic/lib/python3.10/site-packages/elasticsearch/connection/base.py:208: ElasticsearchWarning: [types removal] The parameter include_type_name should be explicitly specified in create index requests to prepare for 7.0. In 7.0 include_type_name will default to 'false', and requests are expected to omit the type name in mapping definitions.
+  warnings.warn(message, category=ElasticsearchWarning)
+/home/peter/Development/venv/elastic/lib/python3.10/site-packages/elasticsearch/connection/base.py:208: ElasticsearchWarning: The [standard] token filter is deprecated and will be removed in a future version.
+  warnings.warn(message, category=ElasticsearchWarning)

@@ -1,0 +1,11 @@
+# locally
+- get es running locally (docker) ( see esup.sh )
+- get mysql running locally (docker) ( see dbup.sh )
+
+- env: 
+    export ENV=default
+    export ES_USERNAME=elastic
+    export ES_PASSWORD=password
+    export ES_HOST=0.0.0.0
+
+
